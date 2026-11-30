@@ -1145,7 +1145,7 @@
              * keeps going up through clicked_element's parents until it reaches one with with any of target_classes, returns false if it reached any of break_classes instead
              * probably not as efficient as a bunch of ifs, but much more manageable
              * @param {HTMLNode} clicked_element
-             * @param {String} target_class
+             * @param [String] target_classes
              * @param {Array} break_classes
              * 
              */
@@ -1195,9 +1195,14 @@
                     mouse_position = [event.clientX, event.clientY];
                 });
 
+                let event_ticks = 60;
+                let event_wait = 0;
                 document.querySelectorAll("[data-notificationable_tab]").forEach(elem => {
                     elem.addEventListener("mouseover", (event)=>{
-                        process_hovered_notificationable(event);
+                        if(Date.now() >= event_wait) {
+                            process_hovered_notificationable(event);
+                            event_wait = Date.now() + 1000 / event_ticks;
+                        }
                     });
                 });
 
@@ -1486,6 +1491,7 @@
                         element: achievement_list,
                         top_variable: "--achievement_tooltip_top",
                         left_variable: "--achievement_tooltip_left",
+                        target_classes: ["achievement_div"],
                     }
                 ];
 
@@ -1524,7 +1530,7 @@
                         element: hero_gender_selection,
                         top_variable: "--gender_choice_tooltip_top",
                         left_variable: "--gender_choice_tooltip_left",
-                    },              
+                    },
                 ];
 
                 const inventory_display_elements = [

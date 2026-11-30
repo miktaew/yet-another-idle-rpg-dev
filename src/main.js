@@ -3232,17 +3232,13 @@ function process_hovered_notificationable(event) {
         target = target.parentElement;
     }
 
-    if(target.querySelector("[data-notificationable_tab]")) {
+    if("notificationable_tab" in target.dataset || target.querySelector("[data-notificationable_tab]")) {
         return;
     }
 
     const source = notification_sources.get(target);
     if(!source) {
         console.warn('Failed to get source for element with notification!');
-        return;
-    }
-
-    if("notificationable_tab" in target.dataset) {
         return;
     }
 
