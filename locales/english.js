@@ -398,6 +398,7 @@ const dialogues = {
     "cat cafe special 2 answ": "Okay then. How about... Thrice as many cats, plus air filled with catnip vapors? It will cost 3 gold coins, because they might "
                                  + "spend rest of the day sleeping and be unavailable to other clients.",                             
     
+    //GALLOWS GUARD
     "gallows guard description": "The lonely guard is clearly bored beyond anything. The kind of person that is constantly pondering on whether she should just quit her job, "+
                                 "but knows she needs to have some kind of income and can't find anything else. She keeps glancing at you as if almost hoping that you would try doing anything "
                                 +"that could be an excuse to leave her post for even a moment. She's equipped with a typical for this town set of steel chainmail, spear, and sword.",
@@ -413,6 +414,36 @@ const dialogues = {
     "gallows guard what": "Sounds like this's who I was looking for. I was robbed some time ago and knocked out, lost my memories too. Honestly I don't know what to do now.",
     "gallows guard what answ": "Can't help you with that, sorry. However... It might be worth checking the local temple if you haven't done that yet, just ask for help "
                               +"with this specific issue and who knows, they might have some kind of healing magic or a ritual that would work for your problem.",
+    
+    "gallows guard hi 2": "So how's it going?",
+    "gallows guard hi 2 answ": "Believe it or not, but I'm really bored",
+
+    //TEMPLE PRIEST
+    "temple priest description": "The only priestess in here is a young woman with white hair, wearing a white kimono-like robe "
+                                +"paired with a long red skirt. She's smiling, but also seems to be on alert for anyone who could require her assistance.",
+    "mofu#temple priest description": "The only priestess in here is a young woman with white hair, wearing a white kimono-like robe "
+                                     +"paired with a long red skirt. She's a fox girl, with long pointy ears and a massive and fluffy tail. "
+                                     +"She's smiling, but also seems to be on alert for anyone who could require her assistance.",
+    "temple priest hi": "Hi.",
+    "temple priest hi answ": "Welcome visitor, welcome to our temple~!",
+    "temple priest services": "What services do you offer?",
+    "temple priest services answ": "Prayer, spiritual guidance, and of course blessings. Gods are plentiful and what they wish for in their followers varies, "
+                                 + "but most of them freely grant their blessings in exchange for a simple offering.",
+    "temple priest memory": "I was told that it might be possible to get help restoring my missing memories.",
+    "temple priest memory answ": "Oh, a memory issue? Why yes, it's certainly possible to fix, at least to some degree. Full success of the ritual cannot be guaranteed, but "
+                                +"you would recover at least some memories. It will cost you a bit, because it requires some very specialized magic equipment, "
+                                +"takes a while to ensure its safe, and then there's our fee. A total of... mhm... *[she pauses and looks at you]* ...40 silver coins. "
+                                +"It will also take five or six days to prepare, so if you decide that you want to proceed with it, best to pay as soon as you can~",
+    "temple priest agree": "I want to undergo the memory restoration ritual. Here's the money.",
+    "temple priest agree answ": "Mhm... Yes, it seems to be correct. Very well then, as I said, please come visit me in five or six days. Or any time in between, "
+                               +"we do have other services after all and most of preparations for the ritual don't require my presence.",
+
+    "temple priest remind": "Please remind me what's needed for the ritual",
+    "temple priest remind answ": "Oh my, issues with your memory seem serious. As I said earlier, it will cost you 40 silver coins and then you will have to wait "
+                                +"for the preparations to be completed.",
+    "temple priest ready": "Is the ritual ready?",
+    "temple priest ready answ": "My my, so impatient. Yes, it is ready, we can perform it whenever you wish~",
+
     //SWAMPCHIEF
     "swampchief description 1": "Looking around the encampment, you see a large hut framed by banners and lit torches. You approach the hut, calling out in greeting, but getting no response. "
                             +"As you step closer, you see a large man in thick scaly armor wielding a great trident emerge. He points the trident at you as he takes a firm stance.",

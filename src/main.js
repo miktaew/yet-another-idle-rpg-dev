@@ -144,6 +144,7 @@ const global_flags = {
     is_hero_created: false, //changed after going through hero creation panel
     is_registered_adventurer: false,
     are_temple_blessings_unlocked: false,
+    does_know_about_ritual: false,
 };
 const flag_unlock_texts = {
     is_gathering_unlocked: "You have gained the ability to gather new materials! Remember to equip your tools first <br>[Note: equipped tools do not appear in inventory as you will be swapping them very rarely]",

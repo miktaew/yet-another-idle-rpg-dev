@@ -879,6 +879,7 @@ const dialogues = {};
             }),
         }
     });
+
     dialogues["suspicious man"] = new DialogueComponent({
         name: "suspicious man",
         getName: function(context){
@@ -1409,12 +1410,18 @@ const dialogues = {};
                 text: "gallows guard what answ",
                 is_unlocked: false,
                 rewards: {
-                    textlines: [{dialogue: "temple priest", lines: ["memory"]}],
+                    textlines: [{dialogue: "gallows guard", lines: ["hi 2"]}],
                     quest_progress: [
                         {quest_id: "Lost memory", task_index: 4},
                     ],
+                    flags: ["does_know_about_ritual"],
                 },
                 locks_lines: ["what now"],
+            }),
+            "hi 2": new Textline({
+                name: "gallows guard hi 2",
+                text: "gallows guard hi 2",
+                is_unlocked: false,
             }),
         }
     });
@@ -1429,7 +1436,7 @@ const dialogues = {};
                 text: "temple priest hi answ",
                 is_unlocked: true,
                 rewards: {
-                    textlines: [{dialogue: "temple priest", lines: ["services"]}],
+                    textlines: [{dialogue: "temple priest", lines: ["services", "memory"]}],
                 },
                 locks_lines: ["hi"],
             }),
@@ -1438,7 +1445,7 @@ const dialogues = {};
                 text: "temple priest services answ",
                 is_unlocked: false,
                 rewards: {
-                    flags: ["are_temple_blessings_unlocked"], //better this way since they are likely to be expanded
+                    flags: ["are_temple_blessings_unlocked"], //better this way than direct unlock of a bunch of actions, since they are likely to be expanded
                 },
                 locks_lines: ["services"],
             }),
@@ -1446,9 +1453,12 @@ const dialogues = {};
                 name: "temple priest memory",
                 text: "temple priest memory answ",
                 is_unlocked: false,
+                display_conditions: {
+                    flags: ["does_know_about_ritual"],
+                },
                 rewards: new Rewards({
                     quest_progress: [
-                        {quest_id: "Lost memory", task_index: 4},
+                        {quest_id: "Lost memory", task_index: 5},
                     ],
                     textlines: [{dialogue: "temple priest", lines: ["remind", "agree"]}],
                 }),
@@ -1466,23 +1476,45 @@ const dialogues = {};
                 name: "temple priest agree",
                 text: "temple priest agree answ",
                 is_unlocked: false,
+                display_conditions: {
+                    money: 30000,
+                },
+                success_conditions: [{
+                    money: {
+                        number: 30000,
+                        remove: true,
+                    },
+                }],
                 delayed_rewards: [
                     {
-                        delay: 60*24*7,
+                        delay: 60*24*5,
                         id: "temple_ritual",
                     }
                 ],
                 locks_lines: ["agree"],
             }),
+             "ready": new Textline({
+                name: "temple priest ready",
+                text: "temple priest ready answ",
+                is_unlocked: false,
+                locks_lines: ["remind", "ready"],
+                rewards: new Rewards({
+                    textlines: [{dialogue: "temple priest", lines: ["restore"]}],
+                }),
+            }),
             "restore": new Textline({
+
+                //make an action instead?
+
                 name: "temple priest restore",
                 text: "temple priest restore answ",
                 is_unlocked: false,
-                locks_lines: ["remind", "restore"],
+                locks_lines: ["restore"],
                 rewards: new Rewards({
                     quest_progress: [
-                        {quest_id: "Lost memory", task_index: 5},
+                        {quest_id: "Lost memory", task_index: 6},
                     ],
+                    achievements: "Master of fate",
                 }),
             }),
         },
