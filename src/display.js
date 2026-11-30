@@ -4086,17 +4086,13 @@ function update_displayed_item_log() {
 }
 
 function sort_displayed_item_log() {
+    [...items_list.children].sort((a,b) => {
+        const text_a = a.querySelector(".data_entry_name").innerText;
+        const text_b = b.querySelector(".data_entry_name").innerText;
 
-    for(let i = 0; i < items_list.children.length; i++) {
-        
-        [...items_list.children].sort((a,b) => {
-            const text_a = a.querySelector(".data_entry_name").innerText;
-            const text_b = b.querySelector(".data_entry_name").innerText;
+        return text_a.localeCompare(text_b);
 
-            return text_a.localeCompare(text_b);
-    
-        }).forEach(node=>items_list.appendChild(node));
-    }
+    }).forEach(node=>items_list.appendChild(node));
 }
 
 
@@ -5564,12 +5560,14 @@ function add_achievement_to_display(achievement_id, do_sorting) {
         return;
     }
 
+    const achievement = achievements[achievement_id];
+
     const achievement_div = create_displayed_achievement_content(achievement_id);
     achievement_entry_divs[achievement_id] = achievement_div;
     achievement_div.classList.add("achievement_div");
     achievement_list.appendChild(achievement_div);
 
-    notification_sources.set(achievement_div, achievements[achievement_id]);
+    notification_sources.set(achievement_div, achievement);
 
     if(do_sorting) {
         sort_displayed_achievements();
@@ -5582,7 +5580,7 @@ function add_achievement_to_display(achievement_id, do_sorting) {
             controller.classList.remove("hidden");
         }
 
-        if(!achievements[achievement_id].getNotificationComponent().isFinished()) {
+        if(!achievement.getNotificationComponent().isFinished()) {
             controller.classList.add("active_notification");
             achievement_div.classList.add("active_notification");
             achievement_div.dataset.notification_source = true;
@@ -5591,12 +5589,23 @@ function add_achievement_to_display(achievement_id, do_sorting) {
 }
 
 function sort_displayed_achievements() {
+    [...achievement_list.children].sort((a,b) => {
+        
+        const text_a = a.querySelector(".achievement_name").innerText;
+        const text_b = b.querySelector(".achievement_name").innerText;
+
+        return text_a.localeCompare(text_b);
+
+    }).forEach(node=>achievement_list.appendChild(node));
     
 }
 
 function create_displayed_achievement_content(achievement_id) {
     const elem = document.createElement("div");
-    elem.innerText = translate(achievements[achievement_id].name);
+
+    const achievement_name = document.createElement("div");
+    achievement_name.innerText = translate(achievements[achievement_id].name);
+    achievement_name.classList.add("achievement_name");
 
     const tooltip = document.createElement("div");
     tooltip.classList.add("achievement_tooltip");
@@ -5613,6 +5622,7 @@ function create_displayed_achievement_content(achievement_id) {
     tooltip.appendChild(tooltip_desc);
     tooltip.appendChild(tooltip_bonuses);
 
+    elem.appendChild(achievement_name);
     elem.appendChild(tooltip);
     return elem;
 }
@@ -6032,7 +6042,6 @@ export {
     unassign_dynamic_messages,
     fill_character_bio, create_race_tooltip, create_height_tooltip, create_gender_tooltip,
     insert_HTML, clear_HTML_content,
-    add_achievement_to_display, update_displayed_achievements,
-    notification_sources,
-    remove_displayed_notification,
+    add_achievement_to_display, update_displayed_achievements, sort_displayed_achievements,
+    remove_displayed_notification, notification_sources
 }

@@ -94,6 +94,8 @@ import { end_activity_animation,
          update_displayed_achievements,
          notification_sources,
          remove_displayed_notification,
+         add_achievement_to_display,
+         sort_displayed_achievements,
         } from "./display.js";
 import { update_displayed_fighters_stats, update_displayed_health_of_fighter, } from "./ui/combat_display.js";
 import { compare_game_version, crafting_tags_to_skills, get_component_name, is_a_older_than_b, get_item_mapping, random_range, skill_consumable_tags, rtp, write_availability_status, npc_key_mapping } from "./misc.js";
@@ -1558,11 +1560,13 @@ function process_rewards({rewards = {}, source_type, source_name, is_first_clear
                 achievements[rewards.achievements[i]].setFinished();
                 any = true;
                 character.addAchievementBonus(achievements[rewards.achievements[i]].bonuses);
+                add_achievement_to_display(rewards.achievements[i]);
             }
         }
 
         if(any) {
             character.updateStatsAndDisplay();
+            sort_displayed_achievements();
         }
     }
 
