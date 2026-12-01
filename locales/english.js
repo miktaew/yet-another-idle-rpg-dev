@@ -446,9 +446,10 @@ const dialogues = {
     "temple priest ready answ": "My my, so impatient. Yes, it is ready. It also doesn't take long, maybe a quarter-hour, so we can perform it whenever you wish~",
     "temple priest restore": "Perform the memory restoration ritual",
     "temple priest restore answ": "You two move to a small side room. Priestess swears to keep anything she sees a secret, then you lie on the floor inside a perfectly drawn ritual circle with your "
-                                +" head on her lap. Next dozen minutes pass in a haze, until a series of memories flashes through your mind near the end. " 
+                                + "head on her lap. Next dozen minutes pass in a haze, until a series of memories flashes through your mind near the end. " 
                                 + "Childhood, travels, journey to this very city, random bandit attack on the way. It's much more mundane than anyone would have expected, "
-                                + "disappointing even, yet once it done, priestess makes a strange face and mumbles something about fate.",
+                                + "disappointing even, but it also leaves your heart free of this worry, the path forward belonging only to you. The future is yours to choose. The priestess meanwhile "
+                                + "makes a strange face and mumbles something about fate.",
     "temple priest fate": "What was it you said about fate?",
     "temple priest fate answ": "It's... twisted around you. I haven't seen much, but you shouldn't have survived that attack, it was supposed to be the end of you. Yet "
                               +"it's as if the fate suddenly broke and then remade itself, its flow even now uneven. Someone more skilled would need to read it further "
