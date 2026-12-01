@@ -71,6 +71,7 @@ class Textline {
                 otherUnlocks,
                 required_flags,
                 display_conditions = [],
+                start_conditions = {},
             }) 
     {
         this.name = name; // displayed option to click, don't make it too long
@@ -81,7 +82,7 @@ class Textline {
         this.getText = getText || function(){return this.text;};
         this.otherUnlocks = otherUnlocks || function(){return;};
 
-        this.#availability = new AvailabilityComponent({is_unlocked: is_unlocked ?? true, display_conditions});
+        this.#availability = new AvailabilityComponent({is_unlocked: is_unlocked ?? true, start_conditions, display_conditions});
         this.is_branch_only = is_branch_only; //if true, textline won't be displayed in overall view and instead will only be available as a branch dialogue
         this.rewards = rewards || {};
         this.branches_into = branches_into;

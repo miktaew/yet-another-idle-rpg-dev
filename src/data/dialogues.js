@@ -1012,7 +1012,7 @@ const dialogues = {};
                     actions: [{dialogue: "suspicious man", action: "headpat"}],
                     locks: {
                         textlines: {"gate guard": ["enter"]}, //for saves from before
-                    }
+                    },
                 }
             }),
             "tricks": new Textline({ 
@@ -1479,7 +1479,7 @@ const dialogues = {};
                 display_conditions: {
                     money: 30000,
                 },
-                success_conditions: [{
+                start_conditions: [{
                     money: {
                         number: 30000,
                         remove: true,

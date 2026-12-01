@@ -1556,7 +1556,7 @@ function process_rewards({rewards = {}, source_type, source_name, is_first_clear
 
     if(rewards.achievements) {
         let any = false;
-        for(let i = 0; i < rewards.achievements; i++) {
+        for(let i = 0; i < rewards.achievements.length; i++) {
             if(!achievements[rewards.achievements[i]].isFinished()) {
                 achievements[rewards.achievements[i]].setFinished();
                 any = true;
@@ -1859,12 +1859,18 @@ function reload_normal_location() {
 }
 
 /**
- * 
+ * @description called when textline in dialogue is clicked
  * @param {String} textline_key 
  */
 function start_textline(textline_key){
     const dialogue = NPCRegistry.get(current_dialogue).getDialogueComponent();
     const textline = dialogue.textlines[textline_key];
+
+    if(!textline.canBeStarted(get_context())) {
+        //this generally shouldn't be reachable:
+        //handle everything with display_conditions, only use start_conditions for things like taking money from player
+        return;
+    }
 
     process_rewards({rewards: textline.rewards, source_type: "textline", inform_textline: false, source_name: current_dialogue});
     prepare_delayed_rewards({delayed_rewards: textline.delayed_rewards, source_type: "textline", inform_textline: false, source_name: current_dialogue});
