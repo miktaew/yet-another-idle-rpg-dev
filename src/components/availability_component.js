@@ -16,6 +16,14 @@ class AvailabilityComponent {
         this.is_finished = is_finished ?? false;
         //completed, unlock rewards can be processed on every game loading
 
+        this.repeatable = repeatable ?? true;
+        //if true, it won't be marked as finished upon success
+
+        this.unlock_message = unlock_message;
+
+
+        //BELOW: CONDITIONS; SOME MAY MATTER FOR SPECIFIC CLASS, SOME MAY NOT BECAUSE IT WOULDN'T MAKE SENSE, SO THEY MIGHT NOT BE ALL SUPPORTED
+
         this.display_conditions = [display_conditions]; 
         //conditions for displaying, single element as it's not meant to be random; e.g. for a dialogue option 
         //can also be used for a game action, like carrying the grain cart in the Village which requires a rather high Weightlifting level 
@@ -34,11 +42,6 @@ class AvailabilityComponent {
         this.success_conditions = success_conditions;
         //conditions for succeeding, standard conditions array (either 1 or 2 elements);
         //used pretty much only for game actions
-
-        this.repeatable = repeatable ?? true;
-        //if true, it won't be marked as finished upon success
-
-        this.unlock_message = unlock_message;
     }
 
     getUnlockMessage() {
