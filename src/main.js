@@ -142,9 +142,10 @@ const global_flags = {
     is_mofu_mofu_enabled: true,
     is_guard_met: false, //village guard, for a few textlines
     is_hero_created: false, //changed after going through hero creation panel
-    is_registered_adventurer: false,
-    are_temple_blessings_unlocked: false,
+    is_registered_adventurer: false, //joining the guild, unlocks some stuff
+    are_temple_blessings_unlocked: false, //in case new blessings are added, easier to keep them available without redoing some dialogue
     does_know_about_ritual: false,
+    is_memory_restored: false, //no use yet
 };
 const flag_unlock_texts = {
     is_gathering_unlocked: "You have gained the ability to gather new materials! Remember to equip your tools first <br>[Note: equipped tools do not appear in inventory as you will be swapping them very rarely]",

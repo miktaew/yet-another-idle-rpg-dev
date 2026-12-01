@@ -1493,31 +1493,50 @@ const dialogues = {};
                 ],
                 locks_lines: ["agree"],
             }),
-             "ready": new Textline({
+            "ready": new Textline({
                 name: "temple priest ready",
                 text: "temple priest ready answ",
                 is_unlocked: false,
                 locks_lines: ["remind", "ready"],
                 rewards: new Rewards({
-                    textlines: [{dialogue: "temple priest", lines: ["restore"]}],
+                    actions: {dialogue: "temple priest", action: "restore"},
                 }),
             }),
-            "restore": new Textline({
-
-                //make an action instead?
-
-                name: "temple priest restore",
-                text: "temple priest restore answ",
+            "fate": new Textline({
+                name: "temple priest fate",
+                text: "temple priest fate answ",
                 is_unlocked: false,
-                locks_lines: ["restore"],
+                locks_lines: ["fate"],
+                rewards: new Rewards({
+                    achievements: "Twisted fate",
+                    textlines: [{dialogue: "temple priest", lines: ["fate 2"]}],
+                }),
+            }),
+            "fate 2": new Textline({
+                name: "temple priest fate 2",
+                text: "temple priest fate 2 answ",
+                is_unlocked: false,
+            }),
+        },
+        actions: {
+            "memory ritual": new DialogueAction({
+                action_id: "memory ritual",
+                starting_text: "temple priest restore",
+                description: "",
+                action_text: "",
+                success_text: "temple priest restore answ",
+                repeatable: false,
+                attempt_duration: 15,
+                success_chances: [1],
                 rewards: new Rewards({
                     quest_progress: [
                         {quest_id: "Lost memory", task_index: 6},
                     ],
-                    achievements: "Master of fate",
+                    textlines: [{dialogue: "temple priest", lines: ["fate"]}],
+                    flags: ["is_memory_restored"],
                 }),
             }),
-        },
+        }
     });
 
 

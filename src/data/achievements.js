@@ -19,7 +19,7 @@ const achievements = {};
             },
         },
     });
-    achievements["Master of fate"] = new Achievement({
+    achievements["Twisted fate"] = new Achievement({
         //for doing the memory restoration ritual
         name: "achievement fate name",
         description: "achievement fate desc",
