@@ -508,7 +508,7 @@ function create_item_tooltip_content({item, options={}, is_trade = false}) {
                 }
                 if(equip_stats_0[effect_key].multiplier != null) {
                     item_tooltip += 
-                    `<br>${capitalize_first_letter(effect_key).replace("_"," ")}: x${equip_stats_0[effect_key].multiplier} - ${equip_stats_1[effect_key].multiplier}`;
+                    `<br>${capitalize_first_letter(effect_key).replace("_"," ")}: x${equip_stats_0[effect_key].multiplier ?? 1} - ${equip_stats_1[effect_key].multiplier ?? 1}`;
                 }
             });
         } else {
