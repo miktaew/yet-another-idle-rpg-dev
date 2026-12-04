@@ -1464,10 +1464,9 @@ function process_rewards({rewards = {}, source_type, source_name, is_first_clear
     if(rewards.actions) {
         for(let i = 0; i < rewards.actions?.length; i++) {
             if(rewards.actions[i].dialogue) {
-                const dialogue = dialogues[rewards.actions[i].dialogue];
                 unlock_action({
-                                dialogue: dialogue.name,
-                                action: dialogue.actions[rewards.actions[i].action],
+                                dialogue: rewards.actions[i].dialogue,
+                                action: dialogues[rewards.actions[i].dialogue].actions[rewards.actions[i].action],
                                 skip_message: is_from_loading,
                             });
             } else if(rewards.actions[i].location){

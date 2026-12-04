@@ -740,7 +740,24 @@ const dialogues = {
     "swampscout help not": "I'm sorry, can you... show me what you're giving me?",
     "swampscout foraging": "I would actually be really interested in hearing about what things are growing in the swamp.",
     "swampscout foraging answ": "Alright... Sit down on the bed, and I'll tell you... about what I've seen over the years.",
-};
+
+    "rat 1 description": "You see a strangely short person, shorter than even a dwarf, wearing a way too oversized trenchcoat. At first you think it might be a kobold "
+                        +"in disguise, but then you notice whiskers on its face.",
+    "rat 1 who": "And who are you?",
+    "rat 1 who answ": "A nobody-nobody. You can ignorat me, yes-yes.",
+    "rat 1 expose": "Pull the trenchcoat and reveal the creature",
+    "rat 1 expose answ": "When you grab and pull the trenchcoat, it reveals three wolf rats, standing one atop the other. "
+                        +"The second their snouts are exposed, they skedaddle away before anyone could possibly catch them.",
+
+    "rat last description": "You see a strangely tall person, wearing a trenchcoat. At first you think it might be a group of three kobolds "
+                           +"in disguise, pretending to be a human, but then you notice whiskers on its face.",
+    "rat last expose": "Pull the trenchcoat and reveal the creature",
+    "rat last expose answ": "The moment you grab and pull the trenchcoat, it reveals a whopping nine wolf rats, standing one atop the other. "
+                        +"The second their snouts are exposed, they skedaddle away and disappear in a hole in the nearby wall. Right after that you hear some shouts, clang of weapons, "
+                        +"and then a few angry words. Sounds like they chose the worst possible place to escape to and were killed by some guards.",
+    
+
+    };
 
 const misc_texts = {
     "go back": "Go back",

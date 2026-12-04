@@ -96,4 +96,11 @@ NPCRegistry.add("swamplandTanner", new NPC({name: "swampland tanner", dialogue: 
 NPCRegistry.add("swamplandScout", new NPC({name: "swampland scout", dialogue: dialogues["swampland scout"]}));
 NPCRegistry.add("swamplandTrader", new NPC({name: "swampland trader", trader: traders["swampland trader"]}));
 
+
+//rats
+NPCRegistry.add("rat1", new NPC({name: "strange short person", dialogue: dialogues["rat 1"]}));
+NPCRegistry.add("rat2", new NPC({name: "strange short person", dialogue: dialogues["rat 2"]}));
+NPCRegistry.add("rat3", new NPC({name: "strange short person", dialogue: dialogues["rat 3"]}));
+NPCRegistry.add("rat4", new NPC({name: "strange tall person", dialogue: dialogues["rat 4"]}));
+
 export default NPCRegistry;

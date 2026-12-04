@@ -1526,6 +1526,7 @@ const dialogues = {};
                 action_text: "",
                 success_text: "temple priest restore answ",
                 repeatable: false,
+                is_unlocked: false,
                 attempt_duration: 15,
                 success_chances: [1],
                 rewards: new Rewards({
@@ -1534,6 +1535,147 @@ const dialogues = {};
                     ],
                     textlines: [{dialogue: "temple priest", lines: ["fate"]}],
                     flags: ["is_memory_restored"],
+                }),
+            }),
+        }
+    });
+
+    dialogues["rat 1"] = new DialogueComponent({
+        name: "Strange short person",
+        is_unlocked: true,
+        description: "rat 1 description",
+        textlines: {
+            "who": new Textline({
+                name: "rat 1 who",
+                text: "rat 1 who answ",
+                is_unlocked: true,
+                locks_lines: ["who"],
+                rewards: new Rewards({
+                    actions: [{dialogue: "rat 1", action: "expose rat"}],
+                }),
+            }),
+        },
+        actions: {
+            "expose rat": new DialogueAction({
+                action_id: "expose rat",
+                starting_text: "rat 1 expose",
+                description: "",
+                action_text: "",
+                success_text: "rat 1 expose answ",
+                repeatable: false,
+                is_unlocked: false,
+                attempt_duration: 0,
+                success_chances: [1],
+                rewards: new Rewards({
+                    skill_xp: {
+                        Perception: 100,
+                    },
+                    textlines: [{dialogue: "rat 2", lines: ["who"], skip_message: true}],
+                }),
+            }),
+        }
+    });
+    dialogues["rat 2"] = new DialogueComponent({
+        name: "Strange short person",
+        is_unlocked: true,
+        description: "rat 1 description",
+        textlines: {
+            "who": new Textline({
+                name: "rat 1 who",
+                text: "rat 1 who answ",
+                is_unlocked: false,
+                locks_lines: ["who"],
+                rewards: new Rewards({
+                    actions: [{dialogue: "rat 2", action: "expose rat"}],
+                }),
+            }),
+        },
+        actions: {
+            "expose rat": new DialogueAction({
+                action_id: "expose rat",
+                starting_text: "rat 1 expose",
+                description: "",
+                action_text: "",
+                success_text: "rat 1 expose answ",
+                repeatable: false,
+                is_unlocked: false,
+                attempt_duration: 0,
+                success_chances: [1],
+                rewards: new Rewards({
+                    skill_xp: {
+                        Perception: 150,
+                    },
+                    textlines: [{dialogue: "rat 3", lines: ["who"], skip_message: true}],
+                }),
+            }),
+        }
+    });
+    dialogues["rat 3"] = new DialogueComponent({
+        name: "Strange short person",
+        is_unlocked: true,
+        description: "rat 1 description",
+        textlines: {
+            "who": new Textline({
+                name: "rat 1 who",
+                text: "rat 1 who answ",
+                is_unlocked: false,
+                locks_lines: ["who"],
+                rewards: new Rewards({
+                    actions: [{dialogue: "rat 3", action: "expose rat"}],
+                }),
+            }),
+        },
+        actions: {
+            "expose rat": new DialogueAction({
+                action_id: "expose rat",
+                starting_text: "rat 1 expose",
+                description: "",
+                action_text: "",
+                success_text: "rat 1 expose answ",
+                repeatable: false,
+                is_unlocked: false,
+                attempt_duration: 0,
+                success_chances: [1],
+                rewards: new Rewards({
+                    skill_xp: {
+                        Perception: 200,
+                    },
+                    textlines: [{dialogue: "rat 4", lines: ["who"], skip_message: true}],
+                }),
+            }),
+        }
+    });
+    dialogues["rat 4"] = new DialogueComponent({
+        name: "Strange tall person",
+        is_unlocked: true,
+        description: "rat last description",
+        textlines: {
+            "who": new Textline({
+                name: "rat 1 who",
+                text: "rat 1 who answ",
+                is_unlocked: false,
+                locks_lines: ["who"],
+                rewards: new Rewards({
+                    actions: [{dialogue: "rat 4", action: "expose rat"}],
+                }),
+            }),
+        },
+        actions: {
+            "expose rat": new DialogueAction({
+                action_id: "expose rat",
+                starting_text: "rat last expose",
+                description: "",
+                action_text: "",
+                success_text: "rat last expose answ",
+                repeatable: false,
+                is_unlocked: false,
+                attempt_duration: 0,
+                success_chances: [1],
+                rewards: new Rewards({
+                    skill_xp: {
+                        Perception: 250,
+                    },
+                    achievements: ["Rats in trenchcoats"],
                 }),
             }),
         }

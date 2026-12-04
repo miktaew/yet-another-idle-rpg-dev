@@ -29,6 +29,16 @@ const achievements = {};
             }
         }
     });
+    achievements["Rats in trenchcoats"] = new Achievement({
+        //for finding all 4 rats
+        name: "achievement trenchcoats name",
+        description: "achievement trenchcoats desc",
+        bonuses: {
+            xp_multipliers: {
+                Perception: 1.2,
+            }
+        }
+    });
 })();
 
 
