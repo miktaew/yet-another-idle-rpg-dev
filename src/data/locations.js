@@ -410,7 +410,7 @@ const favourite_locations = {};
 
             return noises;
         },
-        npcs: ["villageElder", "villageGuard", "oldCraftsman", "villageTrader"],
+        npcs: ["villageElder", "villageGuard", "oldCraftsman", "villageTrader", "rat2"],
         market_region: "Village",
         name: "Village", 
         crafting: new LocationCrafting({
@@ -1166,7 +1166,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
         description: "Semi-private farms under jurisdiction of the city council. Full of life and sounds of heavy work",
         name: "Town farms",
         is_unlocked: true,
-        npcs: ["farmSupervisor"],
+        npcs: ["farmSupervisor", "rat3"],
         getBackgroundNoises: function() {
             let noises = [];
             if(current_game_time.hour > 4 && current_game_time.hour <= 20) {
@@ -1312,6 +1312,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
                     +"around, and there are a few larger roads that lead away from it. The less busy one seems to go towards a temple district, while "
                     +"the other, filled with people, clearly leads to artisans' quarter.",
         name: "Town square",
+        npcs: ["rat4"],
         is_unlocked: false,
         getBackgroundNoises: function() {
             let noises = [

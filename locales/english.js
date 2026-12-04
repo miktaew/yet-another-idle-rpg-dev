@@ -752,9 +752,9 @@ const dialogues = {
     "rat last description": "You see a strangely tall person, wearing a trenchcoat. At first you think it might be a group of three kobolds "
                            +"in disguise, pretending to be a human, but then you notice whiskers on its face.",
     "rat last expose": "Pull the trenchcoat and reveal the creature",
-    "rat last expose answ": "The moment you grab and pull the trenchcoat, it reveals a whopping nine wolf rats, standing one atop the other. "
-                        +"The second their snouts are exposed, they skedaddle away and disappear in a hole in the nearby wall. Right after that you hear some shouts, clang of weapons, "
-                        +"and then a few angry words. Sounds like they chose the worst possible place to escape to and were killed by some guards.",
+    "rat last expose answ": "When you grab and pull the trenchcoat, it reveals a whopping nine wolf rats, standing one atop the other. "
+                           +"The second their snouts are exposed, they skedaddle away and disappear in a hole in the nearby wall. Right after that you hear some shouts, clang of weapons, "
+                           +"and then a few angry words. Sounds like this stupid chase ended with them escaping in the worst possible place and getting killed by some startled guards.",
     
 
     };
@@ -1045,6 +1045,8 @@ const location_types = {
 const achievements = {
     "achievement rat name": "Rat",
     "achievement rat desc": "Rat? Rat. You got as close as possible to becoming a rat without receiving the Rat God's blessing",
+    "achievement trenchcoats name": "Were you expecting kobolds?",
+    "achievement trenchcoats desc": "Instead it was a bunch of rats in a trenchcoat~",
 }
 
 const english = {...dialogues, ...racial, ...ui, ...stats, ...skills, ...bio, ...misc_texts, ...locations, ...location_types, ...achievements};

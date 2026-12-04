@@ -1562,6 +1562,7 @@ function process_rewards({rewards = {}, source_type, source_name, is_first_clear
                 any = true;
                 character.addAchievementBonus(achievements[rewards.achievements[i]].bonuses);
                 add_achievement_to_display(rewards.achievements[i]);
+                log_message(`Unlocked a new achievement: "${translate(achievements[rewards.achievements[i]].name)}"`);
             }
         }
 
