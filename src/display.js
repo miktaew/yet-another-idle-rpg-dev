@@ -3904,7 +3904,7 @@ function update_displayed_effects() {
         displayText = "No active effects";
     }
 
-    active_effect_count.innerHTML = displayText;
+    set_HTML(active_effect_count, displayText);
 
     if(effect_count > 0) {
         //effects exist, refresh the whole displayed content

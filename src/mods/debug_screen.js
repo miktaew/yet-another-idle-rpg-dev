@@ -9,6 +9,7 @@ import { Material, Book, BookData, item_templates, book_stats, item_log } from "
 import { recipes, ItemRecipe } from "../crafting_recipes.js"
 import { material_properties } from "../crafting_component_filling.js";
 import { draw_map } from "./map.js";
+import { set_HTML } from "../display.js";
 
 class DataViewer {
     debug_window;
@@ -66,7 +67,7 @@ class DataViewer {
             return material_properties[key];
         });
 
-        this.window_content.innerHTML = this.tabulate_data("tier");
+        set_HTML(this.window_content, this.tabulate_data("tier"));
     }
 
     show_training() {
@@ -134,7 +135,7 @@ class DataViewer {
         this.current_keys = ["type", "skill", "xp", "zone", "description"];
         this.current_data = table;// Object.values(materials);
 
-        this.window_content.innerHTML = this.tabulate_data("skill");
+        set_HTML(this.window_content, this.tabulate_data("skill"));
 
     }
 
@@ -180,13 +181,13 @@ class DataViewer {
     }
 
     show_map() {
-        this.window_content.innerHTML += `
+        set_HTML(this.window_content, `
             <div style="position: absolute; top: 100px; left: 100px">
                 <canvas id="map_canvas" width="3000" height="3000" style="border: 1px solid white; position: absolute; background-color: #AE81DB; z-index:3; overflow: scroll">
                 </canvas>
                 <div id="map_labels" style="border: 1px solid white; width: 3000px; height: 3000px; position: absolute; left: 0; top: 0; z-index: 4"></div>
             </div>
-        `;
+        `);
         draw_map();
     }
 
@@ -283,7 +284,7 @@ class DataViewer {
     }
 
     sort(key) {
-        this.window_content.innerHTML = this.tabulate_data(key);
+        set_HTML(this.window_content, this.tabulate_data(key));
     }
 
     show_unlocks() {
@@ -401,7 +402,7 @@ class DataViewer {
 
         html += "</table>";
 
-        this.window_content.innerHTML = html;
+        set_HTML(this.window_content, html);
     }
 
     list_reqs_recursively(key, reqs, lookup) {
@@ -456,7 +457,7 @@ class DataViewer {
         }
 
         html += "</table>";
-        this.window_content.innerHTML = html;
+        set_HTML(this.window_content, html);
     }
 
     list_crafting_materials() {
@@ -494,7 +495,7 @@ class DataViewer {
         this.current_keys = ["key", "Crafting", "Smelting", "Forging", "Woodworking", "Butchering", "Cooking", "Alchemy"];
         this.current_data = Object.values(materials);
 
-        this.window_content.innerHTML = this.tabulate_data("key");
+        set_HTML(this.window_content, this.tabulate_data("key"));
 
     }
 
