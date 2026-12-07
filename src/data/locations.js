@@ -1138,6 +1138,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
         name: "Slums",
         is_unlocked: true,
         npcs: ["suspiciousMan", "oldWomanOfTheSlums", "suspiciousTrader", "rat1"],
+        interactables: ["test"],
         market_region: "Slums",
         entrance_rewards: {
             quests: ["Light in the darkness"],

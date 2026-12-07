@@ -15,6 +15,7 @@ import { translations_for_verifier } from "../locales/english.js";
 import NPCRegistry from "./data/npcs.js";
 import { traders } from "./data/traders.js";
 import inventory_templates from "./data/inventory_templates.js";
+import interactableRegistry from "./data/interactables.js";
 
 const trc = 1000000; //time rounding precision
 
@@ -462,6 +463,31 @@ function Verify_Game_Objects() {
         console.log(`Finished verifying recipes in: ${Math.round(trc*(end_time-start_time))/trc}s\nFound issue in ${recipes_results[1]} out of ${recipes_results[0]}`);
     } else {
         console.log(`Finished verifying ${recipes_results[0]} recipes in: ${Math.round(trc*(end_time-start_time))/trc}s\nNo issues were found.`);
+    }
+
+    start_time = performance.now();
+    let interactable_results = [0,0];
+    console.log("Began verifying interactables and npcs.");
+    const interactables = interactableRegistry.getAll();
+    const npcs = NPCRegistry.getAll();
+    Object.keys(interactables).forEach(interactable_id => {
+        let has_issue = false;
+        if(npcs[interactable_id]) {
+            has_issue = true;
+            console.error(`ID "${interactable_id}" is used both in Interactables and in NPCs. This will lead to serious issues with data handling.`);
+        }
+
+        recipes_results[0]++;
+        recipes_results[1]+=has_issue;
+        results[0]++;
+        results[1]+=has_issue;
+    });
+
+    end_time = performance.now();
+    if(interactable_results[1] > 0) {
+        console.log(`Finished verifying interactables in: ${Math.round(trc*(end_time-start_time))/trc}s\nFound issue in ${interactable_results[1]} out of ${interactable_results[0]}`);
+    } else {
+        console.log(`Finished verifying ${interactable_results[0]} interactables in: ${Math.round(trc*(end_time-start_time))/trc}s\nNo issues were found.`);
     }
 
 

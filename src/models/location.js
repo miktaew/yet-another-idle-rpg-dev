@@ -170,6 +170,7 @@ class SafeLocation extends BaseLocation {
                 connected_locations = [], 
                 is_unlocked = true, 
                 npcs = [],
+                interactables = [],
                 market_region = null,
                 types = [], //{type, xp per tick}
                 housing = null,
@@ -204,6 +205,7 @@ class SafeLocation extends BaseLocation {
         //for challenge zones, travel times are expected to be 0 and therefore not displayed, so setting them to something different would require display changes
 
         this.npcs = npcs;
+        this.interactables = interactables;
 
         this.market_region = market_region; //for separate regions for market saturation
         if(market_region) {

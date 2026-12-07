@@ -23,6 +23,8 @@ class NPCRegistryC {
     add(npc_id, npc) {
         this.#npcs[npc_id] = npc;
 
+        npc.id = npc_id;
+
         const dialogue = npc.getDialogueComponent();
 
         inventories["person"][npc_id] = npc.getInventoryComponent();
@@ -66,7 +68,6 @@ NPCRegistry.add("villageGuard", new NPC({name: "village guard", dialogue: dialog
 NPCRegistry.add("oldCraftsman", new NPC({name: "old craftsman", dialogue: dialogues["old craftsman"]}));
 NPCRegistry.add("villageMillers", new NPC({name: "village millers", dialogue: dialogues["village millers"]}));
 NPCRegistry.add("villageTrader", new NPC({name: "village trader", trader: traders["village trader"]}));
-
 
 //slums
 NPCRegistry.add("suspiciousMan", new NPC({name: "suspicious man", dialogue: dialogues["suspicious man"]}));

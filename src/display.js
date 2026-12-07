@@ -38,6 +38,7 @@ import { height_stats } from "./models/person.js";
 import NPCRegistry from "./data/npcs.js";
 import { stances } from "./combat_stances.js";
 import { achievements } from "./data/achievements.js";
+import interactableRegistry from "./data/interactables.js";
 let activity_anim; //for the activity and gameAction animation interval
 
 let location_choice_divs = {}; //for dropdowns
@@ -134,6 +135,9 @@ const items_list = document.getElementById("data_tab_item_log_div");
 const journal_box_to_controller = {
     achievement_box_div: "journal_show_achievements",
 }
+
+const dialogue_div_to_talkable = new WeakMap();
+//this has no need to clear entries if HTMLElement used as a key stops existing, because that will be handled automatically and it just feels illegal
 
 const notification_sources = new Map();
 
@@ -2161,6 +2165,27 @@ function update_displayed_normal_location(location) {
 
         location_choice_divs["traders"].append(...create_location_choices({location: location, category: "trade"}));
     }
+
+     ////////////////////////////////////
+    //add buttons for using interactables
+
+    const interactables = location.interactables.filter(interactable_id => {
+        const interactable = interactableRegistry.get(interactable_id);
+        if(!interactable.canBeDisplayed(get_context()) || !interactable.getDialogueComponent().canBeDisplayed(get_context())) {
+            return false;
+        } else {
+            let lines_available = Object.keys(interactable.getAvailableTextlines(get_context())).length;
+            let actions_available = Object.keys(interactable.getAvailableActions(get_context())).length;
+
+            return lines_available + actions_available > 0;
+        }
+    });
+
+    if(interactables.length > 0) {
+        location_choice_divs["dialogues"] = create_location_choice_dropdown({name: "Interact with something", icon: "question_answer", class_name: "choice_dialogue"});
+
+        location_choice_divs["dialogues"].append(...create_location_choices({location: location, category: "interact"}));
+    }
     
 
     ///////////////////////////
@@ -2300,8 +2325,8 @@ function create_location_choices({location, category, is_combat = false}) {
             
             insert_HTML(dialogue_div, `<i class="material-icons location_choice_icon">check_box_outline_blank</i> ` + dialogue.getStartingText({is_mofu_mofu_enabled: global_flags.is_mofu_mofu_enabled}));
             dialogue_div.classList.add("start_dialogue", "location_choice");
-            dialogue_div.setAttribute("data-dialogue", location.npcs[i]);
-            dialogue_div.setAttribute("onclick", "start_dialogue(this.getAttribute('data-dialogue'));");
+            dialogue_div.setAttribute("onclick", "start_dialogue(event);");
+            dialogue_div_to_talkable.set(dialogue_div, npc);
             choice_list.push(dialogue_div);
         }
     } else if (category === "trade") {
@@ -2324,6 +2349,35 @@ function create_location_choices({location, category, is_combat = false}) {
             trader_div.setAttribute("data-trader", location.npcs[i]);
             trader_div.setAttribute("onclick", "startTrade(this.getAttribute('data-trader'));");
             choice_list.push(trader_div);
+        }
+    } else if (category === "interact") {
+        for(let i = 0; i < location.interactables.length; i++) { 
+            const interactable = interactableRegistry.get(location.interactables[i]);
+            const dialogue = interactable.getDialogueComponent();
+
+            if(!interactable.canBeDisplayed(get_context()) || !dialogue.canBeDisplayed(get_context())) {
+                continue;
+            }
+
+            const lines_available = Object.values(dialogue.textlines).filter(textline => {
+                return textline.canBeDisplayed(get_context());
+            }).length;
+
+            const actions_available = Object.values(dialogue.actions).filter(action => {
+                return action.canBeDisplayed(get_context());
+            }).length;
+            
+            if(!lines_available && !actions_available) {
+                continue;
+            }
+            
+            const dialogue_div = document.createElement("div");
+            
+            insert_HTML(dialogue_div, `<i class="material-icons location_choice_icon">check_box_outline_blank</i> ` + dialogue.getStartingText({is_mofu_mofu_enabled: global_flags.is_mofu_mofu_enabled}));
+            dialogue_div.classList.add("start_dialogue", "location_choice");
+            dialogue_div.setAttribute("onclick", "start_dialogue(event);");
+            choice_list.push(dialogue_div);
+            dialogue_div_to_talkable.set(dialogue_div, interactable);
         }
     } else if (category === "work") {
         Object.keys(location.activities).forEach(key => {
@@ -4102,7 +4156,7 @@ function sort_displayed_item_log() {
  * @param {Object} textlines that still belong to the dialogue, but are to be displayed alone for some reason (i.e. because they are from dialogue branching)
  * @param {String} origin - the key of textline that created a dialogue branch, ignored if textlines is not passed
  */
-function update_displayed_dialogue({npc_id, textlines, origin}) {
+function update_displayed_dialogue({npc_id, interactable_id, textlines, origin}) {
     const npc = NPCRegistry.get(npc_id);
     const dialogue = npc.getDialogueComponent();
     
@@ -4221,7 +4275,13 @@ function update_displayed_dialogue({npc_id, textlines, origin}) {
 
         insert_HTML(backstep_dialogue_div, "<i class='material-icons'>arrow_back</i> " + default_dialogue_return_text);
         backstep_dialogue_div.classList.add("backstep_dialogue_button");
-        backstep_dialogue_div.setAttribute("onclick", `start_dialogue("${npc_id}")`);
+        if(npc_id) {
+            backstep_dialogue_div.setAttribute("onclick", `start_dialogue(event)`);
+        } else {
+            backstep_dialogue_div.setAttribute("onclick", `start_dialogue(event)`);
+        }
+
+        dialogue_div_to_talkable.set(backstep_dialogue_div,  npc_id ? NPCRegistry.get(npc_id) : interactableRegistry.get(interactable_id));
 
         action_div.appendChild(backstep_dialogue_div);
     }
@@ -4385,7 +4445,7 @@ function update_displayed_ongoing_activity(current_activity) {
     }
 }
 
-function start_game_action_display(npc_id, action_key) {
+function start_game_action_display({npc_id, interactable_id, action_key}) {
     clear_action_div();
 
     let action;
@@ -4448,27 +4508,29 @@ function fill_action_box({content_type, data}) {
     }
 
     if(content_type === "dialogue") {
-        update_displayed_dialogue({npc_id: data.npc_id});
+        update_displayed_dialogue({npc_id: data.npc_id, interactable_id: data.interactable_id});
         if(!text) {
-            text = NPCRegistry.get(data.npc_id).getDescription();
+            if(data.npc_id) {
+                text = NPCRegistry.get(data.npc_id).getDescription();
+            } else if(data.interactable_id) {
+                text = interactableRegistry.get(data.interactable_id).getDescription();
+            }
         }
-        //if(!document.getElementById("dialogue_answer_div").innerText) { //probably pointless to check?
         update_displayed_textline_answer({text, is_description: true});
-        //}
     } else if(content_type === "dialogue_answer") {
-        update_displayed_dialogue({npc_id: data.npc_id});
+        update_displayed_dialogue({npc_id: data.npc_id, interactable_id: data.interactable_id});
         if(!text) {
             text = data.text;
         }
         update_displayed_textline_answer({text});
     } else if(content_type === "dialogue_branch") {
-        update_displayed_dialogue({npc_id: data.npc_id, textlines: data.textlines});
+        update_displayed_dialogue({npc_id: data.npc_id, interactable_id: data.interactable_id, textlines: data.textlines});
         if(!text) {
             text = data.text;
         }
         update_displayed_textline_answer({text});
     } else if(content_type === "action") {
-        start_game_action_display(data.npc_id, data.action_key);
+        start_game_action_display({npc_id: data.npc_id, interactable_id: data.interactable_id, action_key: data.action_key});
     } else if(content_type === "activity") {
         start_activity_display(data.activity);
     } else {
@@ -6043,5 +6105,6 @@ export {
     fill_character_bio, create_race_tooltip, create_height_tooltip, create_gender_tooltip,
     insert_HTML, clear_HTML_content,
     add_achievement_to_display, update_displayed_achievements, sort_displayed_achievements,
-    remove_displayed_notification, notification_sources
+    remove_displayed_notification, notification_sources,
+    dialogue_div_to_talkable
 }

@@ -7,6 +7,9 @@ import { Rewards } from "../rewards.js";
 
 const dialogues = {};
 
+//One dialogue is only allowed to be used on single NPC or interactable; if it needs to be present in two locations, make the NPC/interactable present in both instead
+
+//Dialogues for NPCs
 (function(){
     dialogues["village elder"] = new DialogueComponent({
         //ram
@@ -2711,6 +2714,23 @@ const dialogues = {};
     */
 })();
 
+
+//Dialogues for interactables
+(function(){
+    dialogues["altar 1"] = new DialogueComponent({
+        name: "altar 1",
+        textlines: {
+            "closer look": new Textline({
+                name: "altar 1 look",
+                text: "altar 1 look answ",
+            }),
+        },
+        actions: {
+
+        },
+        description: "altar1 description",
+    });
+})();
 
 //setup ids in case they might be needed for something
 Object.keys(dialogues).forEach(dialogue_key => {

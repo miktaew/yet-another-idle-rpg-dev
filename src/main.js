@@ -96,6 +96,7 @@ import { end_activity_animation,
          remove_displayed_notification,
          add_achievement_to_display,
          sort_displayed_achievements,
+         dialogue_div_to_talkable,
         } from "./display.js";
 import { update_displayed_fighters_stats, update_displayed_health_of_fighter, } from "./ui/combat_display.js";
 import { compare_game_version, crafting_tags_to_skills, get_component_name, is_a_older_than_b, get_item_mapping, random_range, skill_consumable_tags, rtp, write_availability_status, npc_key_mapping } from "./misc.js";
@@ -1846,8 +1847,13 @@ function enough_time_for_earnings(selected_job) {
  * 
  * @param {String} npc_id 
  */
-function start_dialogue(npc_id) {
-    add_to_content_stack({content_type: "dialogue", data: {npc_id: npc_id}});
+function start_dialogue(event) {
+    const target = dialogue_div_to_talkable.get(event.target);
+    if(target.tags.npc) {
+        add_to_content_stack({content_type: "dialogue", data: {npc_id: target.id}});
+    } else {
+        add_to_content_stack({content_type: "dialogue", data: {interactable_id: target.id}});
+    }
 }
 
 function end_dialogue() {
