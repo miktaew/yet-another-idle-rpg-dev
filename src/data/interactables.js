@@ -9,6 +9,7 @@ import { availabilities, talkables } from "./component_references.js";
 import { dialogue_owners } from "../components/dialogue_component.js";
 import { dialogues } from "./dialogues.js";
 
+dialogue_owners["interactable"] = {};
 availabilities["interactable"] = {};
 availabilities["dialogue"] ||= {};
 availabilities["textline"] ||= {};
@@ -30,7 +31,7 @@ class InteractableRegistry {
             availabilities["textline"][interactable_id+":"+textline_key] = dialogue.textlines[textline_key].getAvailabilityComponent();
         });
 
-        dialogue_owners[dialogue.name] = interactable_id;
+        dialogue_owners["interactable"][dialogue.name] = interactable_id;
     }
 
     get(interactable_id) {

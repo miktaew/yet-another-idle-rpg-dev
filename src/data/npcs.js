@@ -10,6 +10,7 @@ import { levels } from "./component_references.js";
 import { dialogues } from "./dialogues.js";
 import { traders } from "./traders.js";
 
+dialogue_owners["npc"] = {};
 availabilities["person"] = {};
 availabilities["dialogue"] = {};
 availabilities["textline"] = {};
@@ -40,7 +41,7 @@ class NPCRegistryC {
             availabilities["textline"][npc_id+":"+textline_key] = dialogue.textlines[textline_key].getAvailabilityComponent();
         });
 
-        dialogue_owners[dialogue.name] = npc_id;
+        dialogue_owners["npc"][dialogue.name] = npc_id;
 
         if(npc.tags.trader) {
             inventories["trader"][npc_id] = npc.getTraderComponent().getInventoryComponent();

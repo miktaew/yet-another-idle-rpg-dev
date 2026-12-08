@@ -128,6 +128,7 @@ import { traders } from "./data/traders.js";
 import { dialogue_owners } from "./components/dialogue_component.js";
 import { delayed_rewards } from "./delayed_rewards.js";
 import { achievements } from "./data/achievements.js";
+import interactableRegistry from "./data/interactables.js";
 
 fill_availability_methods();
 
@@ -254,7 +255,10 @@ let time_adjustment = 0;
 let start_date;
 let end_date;
 
-let current_dialogue; //this actually holds key of current npc, todo
+/**
+ * {id, type}
+ */
+let current_dialogue_source = {};
 const active_effects = {};
 //e.g. health regen from food
 
@@ -624,6 +628,20 @@ function get_dynamic_translation(key) {
     }
 }
 
+function get_current_dialogue(alternative_source) {
+    let target_registry;
+    let source = alternative_source || current_dialogue_source;
+    if(source.type === "npc") {
+        target_registry = NPCRegistry;
+    } else if(source.type === "interactable") {
+        target_registry = interactableRegistry;
+    } else {
+        throw new Error(`Incorrect dialogue source type, "${source.type}" is not valid!`);
+    }
+
+    return target_registry.get(source.id).getDialogueComponent()
+}
+
 function update_pathing() {
     pathfinder = new Pathfinder();
     pathfinder.fill_connections(locations);
@@ -816,18 +834,23 @@ function end_activity() {
 function start_game_action(action_key, event) {
     current_game_action = action_key;
     let game_action;
-    if(current_dialogue) {
-        game_action = NPCRegistry.get(current_dialogue).getDialogueComponent().actions[action_key];
+    if(current_dialogue_source.id) {
+        game_action = get_current_dialogue().actions[action_key];
     } else{
         game_action = current_location.actions[action_key];
     }
     let conditions_status; //[0,...,1]
 
-    add_to_content_stack({content_type:"action", data: {npc_id: current_dialogue, action_key: action_key}});
+    if(current_dialogue_source.type === "npc") {
+        add_to_content_stack({content_type:"action", data: {npc_id: current_dialogue_source.id, action_key: action_key}});
+    } else if(current_dialogue_source.type === "interactable") {
+        add_to_content_stack({content_type:"action", data: {interactable_id: current_dialogue_source.id, action_key: action_key}});
+    }
+
     //start_game_action_display(selected_action);
 
     if(!game_action.canBeStarted(get_context())) {
-        finish_game_action({action_key, conditions_status: -1, dialogue_key: current_dialogue});
+        finish_game_action({action_key, conditions_status: -1, dialogue_source: current_dialogue_source});
         return;
     }
     
@@ -835,7 +858,7 @@ function start_game_action(action_key, event) {
         conditions_status = game_action.getConditionsStatus(get_context());
 
         if(conditions_status == 0) {
-            finish_game_action({action_key, conditions_status: 0, dialogue_key: current_dialogue});
+            finish_game_action({action_key, conditions_status: 0, dialogue_source: current_dialogue_source});
             return;
         }
     }
@@ -853,7 +876,7 @@ function start_game_action(action_key, event) {
         game_action_tick = ()=>{
             if(current_iterations >= total_iterations - 1) {
                 stop_game_action_interval();
-                finish_game_action({action_key, conditions_status, dialogue_key: current_dialogue});
+                finish_game_action({action_key, conditions_status, dialogue_source: current_dialogue_source});
             }
 
             current_iterations++;
@@ -865,7 +888,7 @@ function start_game_action(action_key, event) {
         game_action_interval = setInterval(game_action_tick, game_action_period());
     } else {
         update_game_action_progress_bar(1);
-        finish_game_action({action_key, conditions_status,dialogue_key: current_dialogue});
+        finish_game_action({action_key, conditions_status, dialogue_source: current_dialogue_source});
     }
 }
 
@@ -894,21 +917,22 @@ function rearm_game_action_interval() {
  * @param {Number} conditions_status
  * @param {String} dialogue_key optional, only passed if action is from dialogue instead of from location
  */
-function finish_game_action({action_key, conditions_status, dialogue_key}){
+function finish_game_action({action_key, conditions_status, dialogue_source}){
     end_activity_animation(true);
 
     let action;
     let dialogue_id;
-    if(dialogue_key) {
-        action = NPCRegistry.get(dialogue_key).getDialogueComponent().actions[action_key];
-        dialogue_id = NPCRegistry.get(dialogue_key).getDialogueComponent().id;
+    let dialogue = dialogue_source ? get_current_dialogue(dialogue_source) : null;
+    if(dialogue) {
+        action = dialogue.actions[action_key];
+        dialogue_id = dialogue.id;
     } else {
         action = current_location.actions[action_key];
     }
 
     if(typeof conditions_status === 'undefined') {
-        if(dialogue_key) {
-            conditions_status = NPCRegistry.get(dialogue_key).getDialogueComponent().actions[action_key].getConditionsStatus(get_context());
+        if(dialogue) {
+            conditions_status = dialogue.actions[action_key].getConditionsStatus(get_context());
         } else {
             conditions_status = current_location.actions[action_key].getConditionsStatus(get_context());
         }
@@ -923,7 +947,7 @@ function finish_game_action({action_key, conditions_status, dialogue_key}){
         //lost by failing to meet conditions, nothing to check, deal with it
         result_message = action.failure_texts.conditional_loss[Math.floor(action.failure_texts.conditional_loss.length * Math.random())];
     } else {
-        const action_result = get_game_action_result({action_key, conditions_status, dialogue_key});
+        const action_result = get_game_action_result({action_key, conditions_status, dialogue_source});
         let is_won = false;
         if(action_result > Math.random()) {
             //win
@@ -934,8 +958,8 @@ function finish_game_action({action_key, conditions_status, dialogue_key}){
             } else {
                 action.completion_count++;
             }
-            process_rewards({rewards: action.rewards, source_type: "action", source_name: dialogue_key || current_location.id});
-            process_mixed_rewards({mixed_rewards: action.mixed_rewards, source_type: "action", source_name: dialogue_key || current_location.id});
+            process_rewards({rewards: action.rewards, source_type: "action", source_name: dialogue_source.id || current_location.id});
+            process_mixed_rewards({mixed_rewards: action.mixed_rewards, source_type: "action", source_name: dialogue_source.id || current_location.id});
             is_won = true;
         } else {
             //random loss
@@ -945,8 +969,8 @@ function finish_game_action({action_key, conditions_status, dialogue_key}){
                 ? lines[Math.floor(lines.length * Math.random())]
                 : result_message;
 
-            process_rewards({rewards: action.failure_rewards, source_type: "action", source_name: dialogue_key || current_location.id});
-            process_mixed_rewards({mixed_rewards: action.mixed_failure_rewards, source_type: "action", source_name: dialogue_key || current_location.id});
+            process_rewards({rewards: action.failure_rewards, source_type: "action", source_name: dialogue_source.id || current_location.id});
+            process_mixed_rewards({mixed_rewards: action.mixed_failure_rewards, source_type: "action", source_name: dialogue_source.id || current_location.id});
         }
 
         const success_conditions = action.getAvailabilityComponent().success_conditions;
@@ -972,7 +996,7 @@ function finish_game_action({action_key, conditions_status, dialogue_key}){
 
     update_game_action_finish_button();
 
-    if(!dialogue_key) {
+    if(!dialogue_source.id) {
         set_game_action_finish_text(result_message);
     } else {
         pass_data_down_the_content_stack({data: {upstack_result_message: result_message}});
@@ -1380,9 +1404,12 @@ function process_rewards({rewards = {}, source_type, source_name, is_first_clear
                 }
             }
 
-            if(any_unlocked && inform_textline && inform_overall && !rewards.textlines[i].skip_message && source_name !== rewards.textlines[i].dialogue && dialogue_owners[dialogue.name]) {
-                log_message(`You should talk to ${NPCRegistry.get(dialogue_owners[dialogue.name]).getName({is_mofu_mofu_enabled: global_flags.is_mofu_mofu_enabled})}`, "dialogue_unlocked");
-                //maybe do this only when there's just 1 dialogue with changes?
+            if(any_unlocked && inform_textline && inform_overall && !rewards.textlines[i].skip_message && source_name !== rewards.textlines[i].dialogue) {
+                if(dialogue_owners["npc"][dialogue.name]) {
+                    log_message(`You should talk to ${NPCRegistry.get(dialogue_owners["npc"][dialogue.name]).getName({is_mofu_mofu_enabled: global_flags.is_mofu_mofu_enabled})}`, "dialogue_unlocked");
+                } else if(dialogue_owners["interactables"][dialogue.name]) {
+                    log_message(`You should check ${interactableRegistry.get(dialogue_owners["interactable"][dialogue.name]).getName({is_mofu_mofu_enabled: global_flags.is_mofu_mofu_enabled})}`, "dialogue_unlocked");
+                }
             }
         }
     }
@@ -1857,7 +1884,7 @@ function start_dialogue(event) {
 }
 
 function end_dialogue() {
-    current_dialogue = null;
+    current_dialogue_source = {};
     remove_from_content_stack(content_stack_removal_options.TOP);
 }
 
@@ -1870,7 +1897,10 @@ function reload_normal_location() {
  * @param {String} textline_key 
  */
 function start_textline(textline_key){
-    const dialogue = NPCRegistry.get(current_dialogue).getDialogueComponent();
+
+    //todo: it can be NPC or Interactable...
+
+    const dialogue = get_current_dialogue();
     const textline = dialogue.textlines[textline_key];
 
     if(!textline.canBeStarted(get_context())) {
@@ -1879,21 +1909,28 @@ function start_textline(textline_key){
         return;
     }
 
-    process_rewards({rewards: textline.rewards, source_type: "textline", inform_textline: false, source_name: current_dialogue});
-    prepare_delayed_rewards({delayed_rewards: textline.delayed_rewards, source_type: "textline", inform_textline: false, source_name: current_dialogue});
+    process_rewards({rewards: textline.rewards, source_type: "textline", inform_textline: false, source_name: current_dialogue_source.id});
+    prepare_delayed_rewards({delayed_rewards: textline.delayed_rewards, source_type: "textline", inform_textline: false, source_name: current_dialogue_source.id});
 
     if(textline.otherUnlocks) {
         textline.otherUnlocks();
     }
 
     
-    //start_dialogue(current_dialogue);
     let text = get_textline_answer(textline);
 
+    let data = {text: text};
+
+    if(current_dialogue_source.type === "npc") {
+        data.npc_id = current_dialogue_source.id;
+    } else if(current_dialogue_source.type === "interactable") {
+        data.interactable_id = current_dialogue_source.id;
+    }
+
     if(textline.branches_into?.length) {
-        fill_action_box({content_type: "dialogue_branch", data: {text: text, npc_id: current_dialogue, textlines: textline.branches_into}});
+        fill_action_box({content_type: "dialogue_branch", data: {...data, textlines: textline.branches_into}});
     } else {
-        fill_action_box({content_type: "dialogue_answer", data: {text: text, npc_id: current_dialogue}});
+        fill_action_box({content_type: "dialogue_answer", data});
     }
 }
 
@@ -2396,7 +2433,7 @@ function unlock_location({location, skip_message}) {
 
         //reloads the current location just in case it needs the new unlock to be added to current display
         //current action check most probably unnecessary
-        if(current_location && !current_dialogue && !current_game_action) {
+        if(current_location && !current_dialogue_source.id && !current_game_action) {
             change_location({location_id: current_location.id, skip_travel_time: true});
         }
     }
@@ -2855,8 +2892,8 @@ function pass_data_down_the_content_stack({data}) {
 
 function switch_action_box_content() {
     //cancel everything when switching
-    if(current_dialogue) {
-        current_dialogue = null;
+    if(current_dialogue_source) {
+        current_dialogue_source = {};
     } else if(current_activity) {
         current_activity = null;
         end_activity_animation();
@@ -2870,7 +2907,14 @@ function switch_action_box_content() {
         let {content_type, data} = content_stack[content_stack.length - 1];
 
         if(content_type.startsWith("dialogue")) {
-            current_dialogue = data.npc_id;
+            if(data.npc_id) {
+                current_dialogue_source.id = data.npc_id;
+                current_dialogue_source.type = "npc";
+            } else if(data.interactable_id) {
+                current_dialogue_source.id = data.interactable_id;
+                current_dialogue_source.type = "interactable";
+            }
+        
         }
         if(content_type === "dialogue") {
 
@@ -2881,7 +2925,13 @@ function switch_action_box_content() {
             //need to handle this one, to allow infinite depth branching?
         } else if(content_type === "action") {
             //everything else is handled in action code
-            current_dialogue = data.npc_id;
+            if(data.npc_id) {
+                current_dialogue_source.id = data.npc_id;
+                current_dialogue_source.type = "npc";
+            } else if(data.interactable_id) {
+                current_dialogue_source.id = data.interactable_id;
+                current_dialogue_source.type = "interactable";
+            }
             current_game_action = data.action_key;
         } else if(content_type === "activity") {
             current_activity = data.activity;

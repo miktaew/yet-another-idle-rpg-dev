@@ -38,6 +38,10 @@ class Interactable {
         this.#availability = new AvailabilityComponent({is_unlocked: data.is_unlocked ?? true});
     }
 
+    getName() {
+        return this.name;
+    }
+
     getAvailabilityComponent() {
         return this.#availability;
     }

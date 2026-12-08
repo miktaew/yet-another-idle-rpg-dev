@@ -243,7 +243,7 @@ function clear_HTML_content(element) {
 }
 
 /**
- * general function for inserting HTML content to an element, for easier management if approach changes
+ * general function for inserting (adding) HTML content to an element, for easier management if approach changes
  * @param {HTMLElement} element 
  * @param {String} html_string
  */
@@ -4157,12 +4157,13 @@ function sort_displayed_item_log() {
  * @param {String} origin - the key of textline that created a dialogue branch, ignored if textlines is not passed
  */
 function update_displayed_dialogue({npc_id, interactable_id, textlines, origin}) {
-    const npc = NPCRegistry.get(npc_id);
-    const dialogue = npc.getDialogueComponent();
+    const target_id = npc_id || interactable_id;
+    const target = npc_id ? NPCRegistry.get(npc_id) : interactableRegistry.get(interactable_id);
+    const dialogue = target.getDialogueComponent();
     
     clear_action_div();
     const dialogue_name_div = document.createElement("div");
-    insert_HTML(dialogue_name_div, capitalize_first_letter(npc.getName({is_mofu_mofu_enabled: global_flags.is_mofu_mofu_enabled})));
+    insert_HTML(dialogue_name_div, capitalize_first_letter(target.getName({is_mofu_mofu_enabled: global_flags.is_mofu_mofu_enabled})));
     dialogue_name_div.id = "dialogue_name_div";
     action_div.appendChild(dialogue_name_div);
 
@@ -4170,13 +4171,13 @@ function update_displayed_dialogue({npc_id, interactable_id, textlines, origin})
     dialogue_answer_div.id = "dialogue_answer_div";
     action_div.appendChild(dialogue_answer_div);
     if(!textlines) {
-        //no textlines specified => show all available + trade option (if npc is a trader)
+        //no textlines specified => show all available + trade option (if npc and a trader)
         Object.keys(dialogue.textlines).forEach(key => { //add buttons for textlines
             if(dialogue.textlines[key].canBeDisplayed(get_context()) && !dialogue.textlines[key].is_branch_only) { 
                 //do only if text_line is not unavailable and not a branch
                 if(dialogue.textlines[key].required_flags) {
                     if(dialogue.textlines[key].required_flags.yes && !Array.isArray(dialogue.textlines[key].required_flags.yes) || dialogue.textlines[key].required_flags.no && !Array.isArray(dialogue.textlines[key].required_flags.no)) {
-                        console.error(`Textline "${key}" in dialogue with "${npc_id}" has required flag passed as a single value but it should be an array!`)
+                        console.error(`Textline "${key}" in dialogue with "${target_id}" (${target.tags.npc?"npc":"interactable"}) has required flag passed as a single value but it should be an array!`)
                     }
                     if(dialogue.textlines[key].required_flags.yes) {
                         for(let i = 0; i < dialogue.textlines[key].required_flags.yes.length; i++) {
@@ -4216,13 +4217,13 @@ function update_displayed_dialogue({npc_id, interactable_id, textlines, origin})
             }
         });
 
-        if(npc.tags.trader) {
-            const trader = npc.getTraderComponent();
+        if(target.tags.trader) {
+            const trader = target.getTraderComponent();
             if(trader.canBeDisplayed(get_context())) {
                 const trade_div = document.createElement("div");
                 insert_HTML(trade_div, `<i class="material-icons">storefront</i>  ` + trader.trade_from_dialogue_text);
                 trade_div.classList.add("dialogue_trade")
-                trade_div.setAttribute("data-trader", npc_id);
+                trade_div.setAttribute("data-trader", target_id);
                 trade_div.setAttribute("onclick", "startTrade(this.getAttribute('data-trader'))")
                 action_div.appendChild(trade_div);
             }
@@ -4243,7 +4244,7 @@ function update_displayed_dialogue({npc_id, interactable_id, textlines, origin})
             if(dialogue.textlines[key].canBeDisplayed(get_context())) { //do only if text_line is not unavailable
                 if(dialogue.textlines[key].required_flags) {
                     if(dialogue.textlines[key].required_flags.yes && !Array.isArray(dialogue.textlines[key].required_flags.yes) || dialogue.textlines[key].required_flags.no && !Array.isArray(dialogue.textlines[key].required_flags.no)) {
-                        console.error(`Textline "${key}" in dialogue with "${npc_id}" has required flag passed as a single value but it should be an array!`)
+                        console.error(`Textline "${key}" in dialogue with "${target_id}" (${target.tags.npc?"npc":"interactable"}) has required flag passed as a single value but it should be an array!`)
                     }
                     if(dialogue.textlines[key].required_flags.yes) {
                         for(let i = 0; i < dialogue.textlines[key].required_flags.yes.length; i++) {
@@ -4275,13 +4276,9 @@ function update_displayed_dialogue({npc_id, interactable_id, textlines, origin})
 
         insert_HTML(backstep_dialogue_div, "<i class='material-icons'>arrow_back</i> " + default_dialogue_return_text);
         backstep_dialogue_div.classList.add("backstep_dialogue_button");
-        if(npc_id) {
-            backstep_dialogue_div.setAttribute("onclick", `start_dialogue(event)`);
-        } else {
-            backstep_dialogue_div.setAttribute("onclick", `start_dialogue(event)`);
-        }
+        backstep_dialogue_div.setAttribute("onclick", `start_dialogue(event)`);
 
-        dialogue_div_to_talkable.set(backstep_dialogue_div,  npc_id ? NPCRegistry.get(npc_id) : interactableRegistry.get(interactable_id));
+        dialogue_div_to_talkable.set(backstep_dialogue_div, target);
 
         action_div.appendChild(backstep_dialogue_div);
     }
