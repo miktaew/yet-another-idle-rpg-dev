@@ -48,7 +48,6 @@ class InteractableRegistry {
 
 const interactableRegistry = new InteractableRegistry();
 
-//interactableRegistry.add("altar1", new Interactable({name: "altar1", dialogue: dialogues["altar 1"]}));
-interactableRegistry.add("test", new Interactable({name: "test", dialogue: dialogues["altar 1"]}));
+interactableRegistry.add("altar1", new Interactable({name: "altar1", dialogue: dialogues["altar 1"]}));
 
 export default interactableRegistry;
