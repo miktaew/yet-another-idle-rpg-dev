@@ -9,7 +9,7 @@ import { Material, Book, BookData, item_templates, book_stats, item_log } from "
 import { recipes, ItemRecipe } from "../crafting_recipes.js"
 import { material_properties } from "../crafting_component_filling.js";
 import { draw_map } from "./map.js";
-import { set_HTML } from "../display.js";
+import { insert_HTML, set_HTML } from "../display.js";
 
 class DataViewer {
     debug_window;
@@ -181,7 +181,7 @@ class DataViewer {
     }
 
     show_map() {
-        set_HTML(this.window_content, `
+        insert_HTML(this.window_content, `
             <div style="position: absolute; top: 100px; left: 100px">
                 <canvas id="map_canvas" width="3000" height="3000" style="border: 1px solid white; position: absolute; background-color: #AE81DB; z-index:3; overflow: scroll">
                 </canvas>
