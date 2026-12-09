@@ -16,7 +16,8 @@ import { game_options,
     travel_times, 
     favourite_items,
     get_context,
-    translate} from "./main.js";
+    translate
+    } from "./main.js";
 import { activities } from "./activities.js";
 import { format_time, current_game_time, seasons } from "./game_time.js";
 import { book_stats, item_templates, Weapon, Armor, Shield, rarity_multipliers, getItemRarity, getItemFromKey, item_log } from "./items.js";
@@ -39,6 +40,7 @@ import NPCRegistry from "./data/npcs.js";
 import { stances } from "./combat_stances.js";
 import { achievements } from "./data/achievements.js";
 import interactableRegistry from "./data/interactables.js";
+import { content_stack_removal_options } from "./enums.js";
 let activity_anim; //for the activity and gameAction animation interval
 
 let location_choice_divs = {}; //for dropdowns
@@ -4154,9 +4156,9 @@ function sort_displayed_item_log() {
  * 
  * @param {String} npc_id 
  * @param {Object} textlines that still belong to the dialogue, but are to be displayed alone for some reason (i.e. because they are from dialogue branching)
- * @param {String} origin - the key of textline that created a dialogue branch, ignored if textlines is not passed
+ * @param {String} branching_textline - the key of textline that created a dialogue branch, ignored if textlines is not passed
  */
-function update_displayed_dialogue({npc_id, interactable_id, textlines, origin}) {
+function update_displayed_dialogue({npc_id, interactable_id, textlines, branching_textline}) {
     const target_id = npc_id || interactable_id;
     const target = npc_id ? NPCRegistry.get(npc_id) : interactableRegistry.get(interactable_id);
     const dialogue = target.getDialogueComponent();
@@ -4267,7 +4269,7 @@ function update_displayed_dialogue({npc_id, interactable_id, textlines, origin})
                 insert_HTML(textline_div, `"${translate(dialogue.textlines[key].name)}"`);
                 textline_div.classList.add("dialogue_textline");
                 textline_div.setAttribute("data-textline", key);
-                textline_div.setAttribute("onclick", `start_textline(this.getAttribute('data-textline'), ${origin})`); //additional param compared to when there's no textlines passed
+                textline_div.setAttribute("onclick", `start_textline(this.getAttribute('data-textline'), "${branching_textline}")`); //additional param compared to when there's no textlines passed
                 action_div.appendChild(textline_div);
             }
         }
@@ -4276,7 +4278,7 @@ function update_displayed_dialogue({npc_id, interactable_id, textlines, origin})
 
         insert_HTML(backstep_dialogue_div, "<i class='material-icons'>arrow_back</i> " + default_dialogue_return_text);
         backstep_dialogue_div.classList.add("backstep_dialogue_button");
-        backstep_dialogue_div.setAttribute("onclick", `start_dialogue(event)`);
+        backstep_dialogue_div.setAttribute("onclick", `remove_from_content_stack("${content_stack_removal_options.TOP}")`);
 
         dialogue_div_to_talkable.set(backstep_dialogue_div, target);
 
@@ -4521,7 +4523,7 @@ function fill_action_box({content_type, data}) {
         }
         update_displayed_textline_answer({text});
     } else if(content_type === "dialogue_branch") {
-        update_displayed_dialogue({npc_id: data.npc_id, interactable_id: data.interactable_id, textlines: data.textlines});
+        update_displayed_dialogue({npc_id: data.npc_id, interactable_id: data.interactable_id, textlines: data.textlines, branching_textline: data.branching_textline});
         if(!text) {
             text = data.text;
         }

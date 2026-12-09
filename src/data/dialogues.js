@@ -4,6 +4,7 @@ import DialogueAction from "../models/dialogue_action.js";
 
 import {DialogueComponent, Textline} from "../components/dialogue_component.js";
 import { Rewards } from "../rewards.js";
+import { branch_behaviors } from "../enums.js";
 
 const dialogues = {};
 
@@ -96,6 +97,7 @@ const dialogues = {};
                     textlines: [{dialogue: "village elder", lines: ["equipment", "dagger", "sword", "spear", "axe", "hammer", "none"]}],
                 },
                 branches_into: ["dagger", "sword", "spear", "axe", "hammer", "none"],
+                branch_behavior: branch_behaviors.DROP,
             }),
             "dagger": new Textline({
                 name: "elder dagger",

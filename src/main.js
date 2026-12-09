@@ -129,6 +129,7 @@ import { dialogue_owners } from "./components/dialogue_component.js";
 import { delayed_rewards } from "./delayed_rewards.js";
 import { achievements } from "./data/achievements.js";
 import interactableRegistry from "./data/interactables.js";
+import { branch_behaviors, content_stack_removal_options } from "./enums.js";
 
 fill_availability_methods();
 
@@ -310,8 +311,6 @@ let message_log_filters = {
 
 //holds the stack of dialogues/textlines and actions/activities
 const content_stack = [];
-const content_stack_removal_options = {TOP: "top", ALL: "all"};
-
 
 //character name
 const name_field = document.getElementById("character_name_field");
@@ -1896,10 +1895,7 @@ function reload_normal_location() {
  * @description called when textline in dialogue is clicked
  * @param {String} textline_key 
  */
-function start_textline(textline_key){
-
-    //todo: it can be NPC or Interactable...
-
+function start_textline(textline_key, origin){
     const dialogue = get_current_dialogue();
     const textline = dialogue.textlines[textline_key];
 
@@ -1928,9 +1924,25 @@ function start_textline(textline_key){
     }
 
     if(textline.branches_into?.length) {
-        fill_action_box({content_type: "dialogue_branch", data: {...data, textlines: textline.branches_into}});
+        add_to_content_stack({content_type: "dialogue_branch", data: {...data, textlines: textline.branches_into, branching_textline: textline_key}});
     } else {
+        if(origin) {
+
+            const dialogue = get_current_dialogue()
+            const origin_line = dialogue.textlines[origin];
+
+            if(origin_line.branch_behavior === branch_behaviors.DROP) {
+                remove_from_content_stack(content_stack_removal_options.TOP);
+            } else {
+                const possible_branches = origin_line.branches_into.map(x => dialogue.textlines[x]);
+                if(possible_branches.filter(x => x.canBeDisplayed(get_context())).length == 0) {
+                    remove_from_content_stack(content_stack_removal_options.TOP);
+                    //no branched lines available, drop down a level
+                }
+            } 
+        }
         fill_action_box({content_type: "dialogue_answer", data});
+        //answer needs to be written either way
     }
 }
 
@@ -6240,6 +6252,8 @@ function enable_dev_console() {
         list_flags: () => list(global_flags),
 
         set_speed: (multiplier) => set_game_speed(multiplier),
+
+        log_content_stack: () => console.log(content_stack),
     };
 
     Object.keys(helpers).forEach(name => { window[name] = helpers[name]; });
@@ -6436,5 +6450,5 @@ export {
     remove_location_from_favourites,
     change_location, change_current_location,
     process_rewards,
-    translate
+    translate,
 };
