@@ -1023,10 +1023,10 @@ function end_game_action() {
  * @param {String} dialogue_key
  * @returns {Boolean} did_succeed
  */
-function get_game_action_result({action_key, conditions_status, dialogue_key}) {
+function get_game_action_result({action_key, conditions_status, dialogue_source}) {
     let action;
-    if(dialogue_key) {
-        action = NPCRegistry.get(dialogue_key).getDialogueComponent().actions[action_key];
+    if(dialogue_source.id) {
+        action = get_current_dialogue().actions[action_key];
     } else {
         action = current_location.actions[action_key];
     }
