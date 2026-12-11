@@ -1503,6 +1503,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
                     +`next to it patiently.`,
         name: "Temple",
         npcs: ["templePriest"],
+        interactables: ["altar1"],
         is_unlocked: true,
         getBackgroundNoises: function() {
             let noises = [

@@ -914,7 +914,7 @@ function rearm_game_action_interval() {
  * Handles the finish, successful or not, of a game action. Not to be mistaken for end_game_action
  * @param {String} action_key 
  * @param {Number} conditions_status
- * @param {String} dialogue_key optional, only passed if action is from dialogue instead of from location
+ * @param {String} dialogue_source optional, only passed if action is from dialogue instead of from location
  */
 function finish_game_action({action_key, conditions_status, dialogue_source}){
     end_activity_animation(true);

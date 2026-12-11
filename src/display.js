@@ -2184,9 +2184,9 @@ function update_displayed_normal_location(location) {
     });
 
     if(interactables.length > 0) {
-        location_choice_divs["dialogues"] = create_location_choice_dropdown({name: "Interact with something", icon: "question_answer", class_name: "choice_dialogue"});
+        location_choice_divs["interactables"] = create_location_choice_dropdown({name: "Interact with something", icon: "question_answer", class_name: "choice_dialogue"});
 
-        location_choice_divs["dialogues"].append(...create_location_choices({location: location, category: "interact"}));
+        location_choice_divs["interactables"].append(...create_location_choices({location: location, category: "interact"}));
     }
     
 

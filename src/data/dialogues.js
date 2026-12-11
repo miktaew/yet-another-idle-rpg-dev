@@ -8,6 +8,88 @@ import { branch_behaviors } from "../enums.js";
 
 const dialogues = {};
 
+const dialogue_conditions = {
+
+
+    money_20s: {
+        money: {
+            number: 20000,
+        },
+    },
+    money_20s_remove: {
+        money: {
+            number: 20000,
+            remove: true,
+        },
+    },
+    money_50s: {
+        money: {
+            number: 50000,
+        },
+    },
+    money_50s_remove: {
+        money: {
+            number: 50000,
+            remove: true,
+        },
+    },
+};
+
+const money_condition_sets = {
+    money_2: {
+        display_conditions: {
+            money: {
+                number: 2000,
+            },
+        },
+        start_conditions: {
+            money: {
+                number: 2000,
+                remove: true,
+            },
+        },
+    },
+    money_5: {
+        display_conditions: {
+            money: {
+                number: 5000,
+            },
+        },
+        start_conditions: {
+            money: {
+                number: 5000,
+                remove: true,
+            },
+        },
+    },
+    money_15: {
+        display_conditions: {
+            money: {
+                number: 15000,
+            },
+        },
+        start_conditions: {
+            money: {
+                number: 15000,
+                remove: true,
+            },
+        },
+    },
+    money_50: {
+        display_conditions: {
+            money: {
+                number: 50000,
+            },
+        },
+        start_conditions: {
+            money: {
+                number: 50000,
+                remove: true,
+            },
+        },
+    },
+};
+
 //One dialogue is only allowed to be used on single NPC or interactable; if it needs to be present in two locations, make the NPC/interactable present in both instead
 
 //Dialogues for NPCs
@@ -863,7 +945,9 @@ const dialogues = {};
                 action_text: "",
                 success_text: "g guard entry money answ",
                 display_conditions: {
-                    money: 15000,
+                    money: {
+                        number: 15000
+                    },
                 },
                 success_conditions: [{
                     money: {
@@ -1482,7 +1566,9 @@ const dialogues = {};
                 text: "temple priest agree answ",
                 is_unlocked: false,
                 display_conditions: {
-                    money: 30000,
+                    money: {
+                        number: 30000
+                    },
                 },
                 start_conditions: [{
                     money: {
@@ -2721,16 +2807,46 @@ const dialogues = {};
 (function(){
     dialogues["altar 1"] = new DialogueComponent({
         name: "altar 1",
+        display_conditions: {
+            flags: ["are_temple_blessings_unlocked"],
+        },
         textlines: {
             "closer look": new Textline({
                 name: "altar 1 look",
                 text: "altar 1 look answ",
             }),
+            "offering": new Textline({
+                name: "altar 1 offering",
+                text: "altar 1 offering answ",
+                branches_into: ["offering 12", "offering 24", "offering 48", "offering 96"],
+                branch_behavior: branch_behaviors.DROP,
+            }),
+            "offering 12": new Textline({
+                name: "altar 1 offering 12",
+                text: "altar 1 offering general answ",
+                is_branch_only: true,
+                ...money_condition_sets.money_2,
+            }),
+            "offering 24": new Textline({
+                name: "altar 1 offering 24",
+                text: "altar 1 offering general answ",
+                is_branch_only: true,
+                ...money_condition_sets.money_5,
+            }),
+            "offering 48": new Textline({
+                name: "altar 1 offering 48",
+                text: "altar 1 offering general answ",
+                is_branch_only: true,
+                ...money_condition_sets.money_15,
+            }),
+            "offering 96": new Textline({
+                name: "altar 1 offering 96",
+                text: "altar 1 offering general answ",
+                is_branch_only: true,
+                ...money_condition_sets.money_50,
+            }),
         },
-        actions: {
-
-        },
-        description: "altar1 description",
+        description: "altar 1 description",
     });
 })();
 

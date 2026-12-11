@@ -20,6 +20,7 @@ class DialogueComponent {
         is_unlocked,
         textlines = {},
         actions = {},
+        display_conditions = {},
         description = "",
         getDescription = function(){return this.description},
         location_name
@@ -29,7 +30,7 @@ class DialogueComponent {
         this.starting_text = starting_text;
         this.getStartingText = getStartingText;
         this.ending_text = ending_text;
-        this.#availability = new AvailabilityComponent({is_unlocked: is_unlocked ?? true});
+        this.#availability = new AvailabilityComponent({is_unlocked: is_unlocked ?? true, display_conditions});
         this.textlines = textlines;
         this.actions = actions;
         this.description = description;

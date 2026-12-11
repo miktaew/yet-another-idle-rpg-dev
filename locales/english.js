@@ -271,7 +271,7 @@ const dialogues = {
     "g guard entry rep answ": "Yeah, well, I guess. Just go inside and don't stand here the all day.",
 
     "g guard entry money": '"This should cover the entry fee."',
-    "g guard entry money answ": "Guard quickly counts the money, then tells you to move.",
+    "g guard entry money answ": "Guard carefully counts the money, then nods and tells you to move.",
     
     //SUSPICIOUS GUY / PUPPY
     "sus description 1": "You see a young man in shabby clothes and with messy hair, who keeps looking around. He appears to have some nervous ticks, or maybe he's just really stressed. He notices you and stares.",
