@@ -975,10 +975,13 @@ function finish_game_action({action_key, conditions_status, dialogue_source}){
         const success_conditions = action.getAvailabilityComponent().success_conditions;
         const start_conditions = action.getAvailabilityComponent().start_conditions;
 
+        /*
+        handled in conditions processing instead...
         if(success_conditions[0]?.money?.remove) {
             character.money -= success_conditions[0].money.number;
             update_displayed_money();
         }
+        */
         Object.keys(success_conditions[0]?.items_by_id || {}).forEach(item_id => {
             //no need to check if they are in inventory, as without them action would have been conditionally failed before reaching here
             if(success_conditions[0].items_by_id[item_id].remove) {
@@ -1304,6 +1307,27 @@ function process_rewards({rewards = {}, source_type, source_name, is_first_clear
         progress_time({value: rewards.progress_timer});
         if(inform_overall) {
             log_message(`Some time has passed...`);
+        }
+    }
+
+    if(rewards.purge_debuffs) {
+        let purged = 0;
+
+        Object.keys(active_effects).forEach(key => {
+            if(active_effects[key].tags.debuff) {
+                delete active_effects[key];
+                purged++;
+            }
+        });
+
+        if(purged) {
+            update_displayed_effects();
+            character.addActiveEffectBonus(active_effects);
+            character.updateStatsAndDisplay();
+        }
+
+        if(inform_overall && purged) {
+            log_message(`You feel healthier`);
         }
     }
 
@@ -1968,7 +1992,15 @@ function get_context() {
         height_values,
         playable_races,
         locations,
-        quests
+        quests,
+        postcheck_function: process_conditions,
+    }
+}
+
+function process_conditions(conditions) {
+    if(conditions[0]?.money?.remove) {
+        character.money -= conditions[0].money.number;
+        update_displayed_money();
     }
 }
 

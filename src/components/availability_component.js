@@ -1,6 +1,6 @@
 "use strict";
 
-import { process_conditions } from "../conditions.js";
+import { check_conditions } from "../conditions.js";
 
 /**
  * generalized component class for use with anything that might be unlockable - things like locations, dialogues, textlines, traders, actions, activities, etc
@@ -57,7 +57,7 @@ class AvailabilityComponent {
      * @returns {Boolean}
      */
     canBeDisplayed(context) {
-        return this.is_unlocked && !this.is_locked && !this.is_finished && process_conditions(this.display_conditions, context);
+        return this.is_unlocked && !this.is_locked && !this.is_finished && check_conditions(this.display_conditions, context);
     }
 
     /**
@@ -65,7 +65,7 @@ class AvailabilityComponent {
      * @returns {Boolean}
      */
     canBeStarted(context) {
-        return this.is_unlocked && !this.is_locked && !this.is_finished && process_conditions(this.start_conditions, context);
+        return this.is_unlocked && !this.is_locked && !this.is_finished && check_conditions(this.start_conditions, context);
     }
 
     /**
@@ -74,7 +74,7 @@ class AvailabilityComponent {
      * @returns {Boolean}
      */
     canSucceed(context) {
-        return this.is_unlocked && !this.is_locked && !this.is_finished && process_conditions(this.success_conditions, context);
+        return this.is_unlocked && !this.is_locked && !this.is_finished && check_conditions(this.success_conditions, context);
     }
 
     /**
@@ -83,7 +83,7 @@ class AvailabilityComponent {
      * Fuzzy treatment applies to money, reputation, levels and stats, while other things are just 0 or 1
      */
     get_conditions_status(context) {
-        return process_conditions(this.success_conditions, context);
+        return check_conditions(this.success_conditions, context);
     }
 
     getStatus() {

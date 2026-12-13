@@ -757,7 +757,45 @@ const dialogues = {
                            +"and then a few angry words. Sounds like this stupid chase ended with them escaping in the worst possible place and getting killed by some startled guards.",
     
 
-    };
+    
+};
+
+const dialogues_for_interactables = {
+    "altar 1 description": "It's an altar with brown and red accents, carved in a shape that instantly makes you think of an old bookshelf",
+    "altar 1 pray": "Pray to the Keeper of Knowledge",
+    "altar 1 pray answ": "After praying for a short moment, you hear a sound of rustling paper coming from everywhere and nowhere",
+
+    "altar 2 description": "It's an altar with white and green accents, carved in smooth fluid shapes that make you think of a sprinting animal",
+    "altar 2 pray": "Pray to the Swift Hunter",
+    "altar 2 pray answ": "After praying for a short moment, you a wind breezes past you and your arms feel lighter",
+    
+    "altar 3 description": "It's a simple altar with black and purple accents. The moment you lay your eyes on it, you get a vague feeling that the one it's dedicated to "
+                          +"would accept your monetary offering much more happily than gods of all the other altars in the temple, while yet another feeling tells you "
+                          +"that for whatever reason making that offering would be much more complicated",
+    "altar 3 pray": "Pray at the altar a bit",
+    "altar 3 pray answ": "Once you start praying, a warm fuzzy feeling embraces you, as if you were cuddling with a purring cat, accompanied by a sensation of "
+                        +"a pair of soft paws gently brushing against your face",
+    
+    "altar 4 description": "It's a simple altar with monotone color, part of it covered in thick steel plates",
+    "altar 4 pray": "Pray to the Steel Defender",
+    "altar 4 pray answ": "After praying for a short moment, a sound of forging hammer echoes and your body suddenly feels sturdier",
+    
+    "altar 5 description": "It's a humble altar covered with white cloth, embroidered with symbols of medical herbs",
+    "altar 5 pray": "Pray to the Mother of Renewal",
+    "altar 5 pray answ": "After praying for a short moment, a sterile smell of disinfectants fills your nose and you suddenly feel a lot healthier",
+
+    "altar 6 description": "It's a rather unique altar that at first looks like it was split in two by an impossibly powerful punch",
+    "altar 6 pray": "Pray to the Mountainbreaker",
+    "altar 6 pray answ": "After praying for a short moment, a sound of stone being split apart rings in your ears and your arms suddenly feel much stronger",
+    
+    "altar offering": "Make an offering",
+    "altar offering answ": "Place your offering on the altar if you have enough for one...",
+    "altar offering 12": "Place a little offering of 2 silver coins, for a blessing that will last around half a day",
+    "altar offering 24": "Place a small offering of 5 silver coins,for a blessing that will last around a day",
+    "altar offering 48": "Place a medium offering of 15 silver coins, for a blessing that will last around two days",
+    "altar offering 96": "Place a proper offering of 50 silver coins, for a blessing that will last around four days",
+    "altar offering chosen answ": "Gentle warmth envelops you...",                    
+}
 
 const misc_texts = {
     "go back": "Go back",
@@ -1049,10 +1087,10 @@ const achievements = {
     "achievement trenchcoats desc": "Instead it was a bunch of rats in a trenchcoat~",
 }
 
-const english = {...dialogues, ...racial, ...ui, ...stats, ...skills, ...bio, ...misc_texts, ...locations, ...location_types, ...achievements};
+const english = {...dialogues, ...dialogues_for_interactables, ...racial, ...ui, ...stats, ...skills, ...bio, ...misc_texts, ...locations, ...location_types, ...achievements};
 //separation exists purely for easier management
 
-const translations_for_verifier = { dialogues, racial, ui, stats, skills, bio, misc_texts, locations, location_types, achievements };
+const translations_for_verifier = { dialogues, dialogues_for_interactables, racial, ui, stats, skills, bio, misc_texts, locations, location_types, achievements };
 //kept separately so that it's also possible to check for accidental overwrites
 
 export default english;

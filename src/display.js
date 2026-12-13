@@ -4450,6 +4450,8 @@ function start_game_action_display({npc_id, interactable_id, action_key}) {
     let action;
     if(npc_id) {
         action = NPCRegistry.get(npc_id).getDialogueComponent().actions[action_key];
+    } else if(interactable_id) {
+        action = interactableRegistry.get(interactable_id).getDialogueComponent().actions[action_key];
     } else {
         action = current_location.actions[action_key];
     }

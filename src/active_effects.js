@@ -538,6 +538,59 @@ class ActiveEffect {
         },
         tags: { "buff": true},
     });
+
+    effect_templates["Blessing of learning"] = new ActiveEffect({
+        name: "Blessing of learning",
+        effects: {
+            xp_multipliers: {
+                all: 1.10,
+            }
+        },
+        tags: { "buff": true},
+    });
+
+    effect_templates["Blessing of speed"] = new ActiveEffect({
+        name: "Blessing of speed",
+        effects: {
+            stats: {
+                attack_speed: {multiplier: 1.2},
+            }
+        },
+        tags: { "buff": true},
+    });
+
+    effect_templates["Blessing of protection"] = new ActiveEffect({
+        name: "Blessing of protection",
+        effects: {
+            stats: {
+                defense: {multiplier: 1.4},
+            }
+        },
+        tags: { "buff": true},
+    });
+    
+
+    effect_templates["Blessing of healing"] = new ActiveEffect({
+        name: "Blessing of healing",
+        effects: {
+            stats: {
+                health_regeneration_flat: {flat: 10, mulitplier: 2},
+                health_regeneration_percent: {flat: 1},
+            }
+        },
+        tags: { "buff": true},
+    });
+
+    effect_templates["Blessing of strength"] = new ActiveEffect({
+        name: "Blessing of strength",
+        effects: {
+            stats: {
+                strength: {multiplier: 1.3},
+            }
+        },
+        tags: { "buff": true},
+    });
+
 })();
 
 effect_templates["Recovering"] = new ActiveEffect({

@@ -153,6 +153,9 @@ class Rewards {
         }
         */
 
+        this.purge_debuffs = data.purge_debuffs;
+        //Boolean, removes all current debuffs
+
         warn_about_unread_reward_keys(data);
     }
 }
@@ -183,7 +186,7 @@ const reward_keys = [
     "actions", "activities", "crafting", "dialogues", "flags", "global_activities",
     "housing", "items", "locations", "locks", "messages", "money", "move_to", "npcs",
     "quest_progress", "quests", "recipes", "reputation", "skill_xp", "skills", "stances",
-    "textlines", "traders", "xp", "active_effects", "progress_timer", "achievements",
+    "textlines", "traders", "xp", "active_effects", "progress_timer", "achievements", "purge_debuffs",
 ];
 const special_keys = ["required_clear_count", "chance"];
 const lock_keys = ["actions", "locations", "npcs", "quests", "textlines"];
