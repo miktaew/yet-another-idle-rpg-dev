@@ -465,14 +465,15 @@ const dialogues = {
     "temple priest keeper answ": "Keeper of Knowledge is a mostly neutral entity. Unlike the name might suggest, they are not keeping the knowledge locked, rather their "
                                 +"main interest is said to be actually in spreading it. Many learning institutions choose them as a patron. They like it when people are curious, "
                                 +"so from certain point of view you are already following their path by simply asking those questions. Should I call you a "
-                                +"good {%dynamic(gendered teasing)%}? Anyway, their blessing should give your mind more clarity, making it easier to learn new things.",
+                                +"good {%dynamic(gendered teasing)%} for that? Anyway, their blessing should give your mind more clarity, making it easier to learn new things.",
     "temple priest hunter": "Tell me about Swift Hunter",
     "temple priest hunter answ": "Swift Hunter is said to be a formidabble warrior who is said to have, in ancient times, slain many evildoers, so fast that one wouldn't "
                                 +"even notice when their head was cut off, their body still standing for a few seconds. Their blessing will make your arms feel lighter, "
                                 +"allowing you to swing your weapons faster.",
     "temple priest cat": "Tell me about Fluffy Overlord",
-    "temple priest cat answ": "Who? There is no such being to my knowledge, and certainly no altar to them... But if you want to worship someone fluffy, I'm right here. "
-                             +"Uhm, I mean, do you have other questions?",
+    "temple priest cat answ": "Fluffy who now? There is no such being to my knowledge, and certainly no altar to them... Do you have other questions?",
+    "mofu#temple priest cat answ": "Fluffy who now? There is no such being to my knowledge, and certainly no altar to them... But if you want to worship someone fluffy, I'm right here. "
+                             +"Uhm, I mean, do you have other questions?",                         
     "temple priest healmommy": "Tell me about Mother of Mending",
     "temple priest healmommy answ": "Mother of Mending is a benevolent being. She could be said to be on the neutral side, but that's simply because she will heal anyone "
                                    +"who needs it, without making any judgement. Modern healers make similar oaths to honor her. And please, don't call her 'Healmommy' like "
