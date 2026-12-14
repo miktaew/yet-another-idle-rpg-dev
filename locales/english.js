@@ -781,7 +781,7 @@ const dialogues_for_interactables = {
     "altar 4 pray answ": "After praying for a short moment, a sound of forging hammer echoes and your body suddenly feels sturdier",
     
     "altar 5 description": "It's a humble altar covered with white cloth, embroidered with symbols of medical herbs",
-    "altar 5 pray": "Pray to the Mother of Renewal",
+    "altar 5 pray": "Pray to the Mother of Mending",
     "altar 5 pray answ": "After praying for a short moment, a sterile smell of disinfectants fills your nose and you suddenly feel a lot healthier",
 
     "altar 6 description": "It's a rather unique altar that at first looks like it was split in two by an impossibly powerful punch",

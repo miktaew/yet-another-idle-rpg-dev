@@ -52,7 +52,7 @@ interactableRegistry.add("altar1", new Interactable({id: "altar1", name: "altar 
 interactableRegistry.add("altar2", new Interactable({id: "altar2", name: "altar of the Swift Hunter", dialogue: dialogues["altar 2"]}));
 interactableRegistry.add("altar3", new Interactable({id: "altar3", name: "altar of the Fluffy Overlord", dialogue: dialogues["altar 3"]}));
 interactableRegistry.add("altar4", new Interactable({id: "altar4", name: "altar of the Steel Defender", dialogue: dialogues["altar 4"]}));
-interactableRegistry.add("altar5", new Interactable({id: "altar5", name: "altar of the Mother of Renewal", dialogue: dialogues["altar 5"]}));
+interactableRegistry.add("altar5", new Interactable({id: "altar5", name: "altar of the Mother of Mending", dialogue: dialogues["altar 5"]}));
 interactableRegistry.add("altar6", new Interactable({id: "altar6", name: "altar of the Mountainbreaker", dialogue: dialogues["altar 6"]}));
 
 
