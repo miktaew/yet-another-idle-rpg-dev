@@ -1497,6 +1497,7 @@ const money_condition_sets = {
     });
 
     dialogues["temple priest"] = new DialogueComponent({
+        //kitsune
         name: "priest",
         is_unlocked: true,
         description: "temple priest description",
@@ -1506,7 +1507,7 @@ const money_condition_sets = {
                 text: "temple priest hi answ",
                 is_unlocked: true,
                 rewards: {
-                    textlines: [{dialogue: "temple priest", lines: ["services", "memory"]}],
+                    textlines: [{dialogue: "temple priest", lines: ["services", "memory", "deities"]}],
                 },
                 locks_lines: ["hi"],
             }),
@@ -1589,6 +1590,50 @@ const money_condition_sets = {
                 text: "temple priest fate 2 answ",
                 is_unlocked: false,
             }),
+
+            "deities": new Textline({
+                name: "temple priest deities",
+                text: "temple priest deities answ",
+                is_unlocked: false,
+                branches_into: ["general", "keeper", "hunter", "cat", "defender", "healmommy", "breaker"],
+                branch_behavior: branch_behaviors.KEEP,
+            }),
+            "general": new Textline({
+                name: "temple priest general",
+                text: "temple priest general answ",
+                is_branch_only: true,
+            }),
+            "keeper": new Textline({
+                name: "temple priest keeper",
+                text: "temple priest keeper answ",
+                is_branch_only: true,
+            }),
+            "hunter": new Textline({
+                name: "temple priest hunter",
+                text: "temple priest hunter answ",
+                is_branch_only: true,
+            }),
+            "cat": new Textline({
+                name: "temple priest cat",
+                text: "temple priest cat answ",
+                is_branch_only: true,
+            }),
+            "defender": new Textline({
+                name: "temple priest defender",
+                text: "temple priest defender answ",
+                is_branch_only: true,
+            }),
+            "healmommy": new Textline({
+                name: "temple priest healmommy",
+                text: "temple priest healmommy answ",
+                is_branch_only: true,
+            }),
+            "breaker": new Textline({
+                name: "temple priest breaker",
+                text: "temple priest breaker answ",
+                is_branch_only: true,
+            }),
+
         },
         actions: {
             "memory ritual": new DialogueAction({

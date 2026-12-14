@@ -609,7 +609,7 @@ function translate(text_id, params = []) {
         if(name === "param") {
             return params[value] ?? "";
         } else if(name === "dynamic") {
-            return get_dynamic_translation(value);
+            return translationManager.getText("dynamic " + get_dynamic_translation(value), language);
         } else if(name === "translation") {
             return translationManager.getText(value, language);
         }
@@ -622,6 +622,8 @@ function get_dynamic_translation(key) {
     const bio = character.getBioComponent();
     if(key === "gendered playful") {
         return bio.gender === "male" ? (bio.age === "middle-aged" ? "Jii-san" : "Onii-san") : (bio.age === "middle-aged" ? "Baa-san" : "Onee-san");
+    } else if(key === "gendered teasing") {
+        return bio.gender === "male" ? "boy" : "girl";
     } else if(key === "HeroName") {
         return character.name;
     }
@@ -1965,8 +1967,9 @@ function start_textline(textline_key, origin){
                 }
             } 
         }
-        fill_action_box({content_type: "dialogue_answer", data});
-        //answer needs to be written either way
+
+        content_stack[content_stack.length-1].data.text = text;
+        switch_action_box_content();
     }
 }
 
@@ -2963,10 +2966,8 @@ function switch_action_box_content() {
         if(content_type === "dialogue") {
 
             //nothing?
-        } else if(content_type === "dialogue_answer") {
-            //no need to handle this one? (and it's expected to not appear here), as there's no need to put the answer to the stack
-        } else if(content_type === "dialogue_branch") {
-            //need to handle this one, to allow infinite depth branching?
+        } else if(content_type === "dialogue_branch" || content_type === "dialogue_answer") {
+            //need to handle those two?
         } else if(content_type === "action") {
             //everything else is handled in action code
             if(data.npc_id) {

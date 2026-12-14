@@ -4518,13 +4518,7 @@ function fill_action_box({content_type, data}) {
             }
         }
         update_displayed_textline_answer({text, is_description: true});
-    } else if(content_type === "dialogue_answer") {
-        update_displayed_dialogue({npc_id: data.npc_id, interactable_id: data.interactable_id});
-        if(!text) {
-            text = data.text;
-        }
-        update_displayed_textline_answer({text});
-    } else if(content_type === "dialogue_branch") {
+    } else if(content_type === "dialogue_answer" || content_type === "dialogue_branch") {
         update_displayed_dialogue({npc_id: data.npc_id, interactable_id: data.interactable_id, textlines: data.textlines, branching_textline: data.branching_textline});
         if(!text) {
             text = data.text;

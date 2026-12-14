@@ -419,9 +419,9 @@ const dialogues = {
     "gallows guard hi 2 answ": "Believe it or not, but I'm really bored",
 
     //TEMPLE PRIEST
-    "temple priest description": "The only priestess in here is a young woman with white hair, wearing a white kimono-like robe "
+    "temple priest description": "The only priestess in here is a young woman with pink hair and purple eyes, wearing a white kimono-like robe "
                                 +"paired with a long red skirt. She's smiling, but also seems to be on alert for anyone who could require her assistance.",
-    "mofu#temple priest description": "The only priestess in here is a young woman with white hair, wearing a white kimono-like robe "
+    "mofu#temple priest description": "The only priestess in here is a young woman with pink hair and purple eyes, wearing a white kimono-like robe "
                                      +"paired with a long red skirt. She's a fox girl, with long pointy ears and a massive and fluffy tail. "
                                      +"She's smiling, but also seems to be on alert for anyone who could require her assistance.",
     "temple priest hi": "Hi.",
@@ -455,7 +455,39 @@ const dialogues = {
                               +"it's as if the fate suddenly broke and then remade itself, its flow even now uneven. Someone more skilled would need to read it further "
                               +"to give a definite explanation.",
     "temple priest fate 2": "Is there anyone in the temple I could ask for a proper fate reading?",
-    "temple priest fate 2 answ": "No, not currently.",
+    "temple priest fate 2 answ": "No, not currently. Pity, I'm curious myself~",
+
+    "temple priest deities": "Can you tell me more about deities worshipped here?",
+    "temple priest deities answ": "Oh my, someone seems really curious. Who would you like to hear about?",
+    "temple priest general": "Tell me about deities in general",
+    "temple priest general answ": "",
+    "temple priest keeper": "Tell me about Keeper of Knowledge",
+    "temple priest keeper answ": "Keeper of Knowledge is a mostly neutral entity. Unlike the name might suggest, they are not keeping the knowledge locked, rather their "
+                                +"main interest is said to be actually in spreading it. Many learning institutions choose them as a patron. They like it when people are curious, "
+                                +"so from certain point of view you are already following their path by simply asking those questions. Should I call you a "
+                                +"good {%dynamic(gendered teasing)%}? Anyway, their blessing should give your mind more clarity, making it easier to learn new things.",
+    "temple priest hunter": "Tell me about Swift Hunter",
+    "temple priest hunter answ": "Swift Hunter is said to be a formidabble warrior who is said to have, in ancient times, slain many evildoers, so fast that one wouldn't "
+                                +"even notice when their head was cut off, their body still standing for a few seconds. Their blessing will make your arms feel lighter, "
+                                +"allowing you to swing your weapons faster.",
+    "temple priest cat": "Tell me about Fluffy Overlord",
+    "temple priest cat answ": "Who? There is no such being to my knowledge, and certainly no altar to them... But if you want to worship someone fluffy, I'm right here. "
+                             +"Uhm, I mean, do you have other questions?",
+    "temple priest healmommy": "Tell me about Mother of Mending",
+    "temple priest healmommy answ": "Mother of Mending is a benevolent being. She could be said to be on the neutral side, but that's simply because she will heal anyone "
+                                   +"who needs it, without making any judgement. Modern healers make similar oaths to honor her. And please, don't call her 'Healmommy' like "
+                                   +"some people do, that's highly disrespectful... Even a simple prayer at her altar will purge all diseases and other afflictions from your "
+                                   +"body, while her blessing will make you heal noticeably faster.",
+    "temple priest breaker": "Tell me about Mountainbreaker",
+    "temple priest breaker answ": "Mountainbreaker is said to have been able to, you won't believe that, crush a mountain with a bare physical punch even before their ascension, "
+                                 +"which remains a feat beyond the reach of anyone in modern times. A mighty and powerful warrior, whose blessing will make your strikes much "
+                                 +"more devastating.",
+    "temple priest defender": "Tell me about Steel Defender",
+    "temple priest defender answ": "Steel Defender is said to be a being whose entire fighting style is about being a living shield for their allies, and not in a "
+                                  +"suicidal way, though self sacrifice is also one of their attributes, but because they became so accustomed to pain that they know "
+                                  +"they can handle more. Their blessing will make you able to brush off much stronger strikes and will affect not just your bare body, "
+                                  +"but also any armor you are wearing.",
+
     //SWAMPCHIEF
     "swampchief description 1": "Looking around the encampment, you see a large hut framed by banners and lit torches. You approach the hut, calling out in greeting, but getting no response. "
                             +"As you step closer, you see a large man in thick scaly armor wielding a great trident emerge. He points the trident at you as he takes a firm stance.",
@@ -794,7 +826,17 @@ const dialogues_for_interactables = {
     "altar offering 24": "Place a small offering of 5 silver coins,for a blessing that will last around a day",
     "altar offering 48": "Place a medium offering of 15 silver coins, for a blessing that will last around two days",
     "altar offering 96": "Place a proper offering of 50 silver coins, for a blessing that will last around four days",
-    "altar offering chosen answ": "Gentle warmth envelops you...",                    
+    "altar offering chosen answ": "Gentle warmth envelops you...",              
+}
+
+const dynamic = {
+    "dynamic boy": "boy",
+    "dynamic girl": "girl",
+    "dynamic Jii-san": "Jii-san",
+    "dynamic Onii-san": "Onii-san",
+    "dynamic Baa-san": "Baa-san",
+    "dynamic Onee-san": "Onee-san",
+
 }
 
 const misc_texts = {
@@ -1087,10 +1129,10 @@ const achievements = {
     "achievement trenchcoats desc": "Instead it was a bunch of rats in a trenchcoat~",
 }
 
-const english = {...dialogues, ...dialogues_for_interactables, ...racial, ...ui, ...stats, ...skills, ...bio, ...misc_texts, ...locations, ...location_types, ...achievements};
+const english = {...dialogues, ...dialogues_for_interactables, ...dynamic, ...racial, ...ui, ...stats, ...skills, ...bio, ...misc_texts, ...locations, ...location_types, ...achievements};
 //separation exists purely for easier management
 
-const translations_for_verifier = { dialogues, dialogues_for_interactables, racial, ui, stats, skills, bio, misc_texts, locations, location_types, achievements };
+const translations_for_verifier = { dialogues, dialogues_for_interactables, dynamic, racial, ui, stats, skills, bio, misc_texts, locations, location_types, achievements };
 //kept separately so that it's also possible to check for accidental overwrites
 
 export default english;
