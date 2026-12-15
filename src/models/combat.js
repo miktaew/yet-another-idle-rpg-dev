@@ -260,6 +260,9 @@ class Combat {
      */
     doCombatAction({fighter_index, is_attacker, target, attack_power, target_count}) {
 
+        const is_hero_defending = !this.is_special_combat && target.tags.main_character;
+        const is_hero_attacking = !this.is_special_combat && fighter.tags.main_character;
+
         const fighters = is_attacker ? this.attackers : this.defenders;
         const fighter = fighters[fighter_index];
         const opponents = is_attacker ? this.defenders : this.attackers;
@@ -335,20 +338,20 @@ class Combat {
                     damages_dealt = damages_dealt.map(x => x*(1-target.getTotalSkillLevel("Shield blocking")/100));
                 }
                 
-                if(!this.is_special_combat && target.tags.main_character) {
+                if(is_hero_defending) {
                     add_xp_to_skill({skill: skills["Shield blocking"], xp_to_add: fighter.xp_value*fighter_count_xp_modifier});
                 }
 
                 const blocked = target.getEquipment()["off-hand"].getShieldStrength() * (target.getEquipment()["off-hand"].tags.ignore_skill?1:target.getStats().total_multiplier.block_strength);
 
                 if(blocked > damages_dealt[0]) {
-                    log_message(target.name + " blocked an attack", (!this.is_special_combat && target.tags.main_character ? "hero_blocked" : "hero_missed"));
+                    log_message(target.name + " blocked an attack", (target.tags.main_character ? "hero_blocked" : "hero_missed"));
                     return; //damage fully blocked, nothing more can happen 
                 } else {
                     damages_dealt = damages_dealt.map(val => Math.max(0,val-blocked));
                     partially_blocked = true;
                 }
-            } else if(!this.is_special_combat && target.tags.main_character){
+            } else if(is_hero_defending){
                 add_xp_to_skill({skill: skills["Shield blocking"], xp_to_add: fighter.xp_value*fighter_count_xp_modifier/2});
             }
         } else { // HAS NO SHIELD
@@ -356,19 +359,18 @@ class Combat {
                 get_hit_chance(fighter.getFullStats().attack_points * hit_chance_modifier, target.getFullStats().agility * evasion_chance_modifier * Math.sqrt(target.getFullStats().intuition ?? 1));
 
             const xp_to_add = target.isWearingArmor() ? fighter.xp_value : fighter.xp_value * 1.5;
+            //50% more evasion xp if going without armor
 
             if(hit_chance < Math.random()) { //EVADED ATTACK
-                log_message(target.name + " evaded an attack", (!this.is_special_combat && fighter.tags.main_character ? "hero_missed" : "enemy_missed"));
+                log_message(target.name + " evaded an attack", (is_hero_attacking ? "hero_missed" : "enemy_missed"));
 
-                if(!this.is_special_combat && target.tags.main_character) {
-                    const xp_to_add = target.isWearingArmor() ? fighter.xp_value : fighter.xp_value * 1.5;
-                    //50% more evasion xp if going without armor
+                if(is_hero_defending) {
                     add_xp_to_skill({skill: skills["Evasion"], xp_to_add: xp_to_add*fighter_count_xp_modifier});
                 }
                 
                 return; //damage fully evaded, nothing more can happen
             } else {
-                if(!this.is_special_combat && target.tags.main_character){
+                if(is_hero_defending){
                     add_xp_to_skill({skill: skills["Evasion"], xp_to_add: xp_to_add*fighter_count_xp_modifier/2});
                 }
             }
@@ -376,21 +378,21 @@ class Combat {
 
         //if this point is reached, attack has successfully struck its target, possibly partially blocked on the way
 
-        if(!this.is_special_combat && fighter.tags.main_character) {
+        if(is_hero_attacking) {
             const weapon = fighter.getEquipment().weapon;
             const skill_id = weapon ? weapon_type_to_skill[weapon.weapon_type] : "Unarmed";
             add_xp_to_skill({skill: skills[skill_id], xp_to_add: target.xp_value*target_count_xp_modifier});
         }
 
-        game_stats.total_hits_taken += (!this.is_special_combat && target.tags.main_character);
-        game_stats.total_hits_done += (!this.is_special_combat && fighter.tags.main_character);
+        game_stats.total_hits_taken += (is_hero_defending); //special combat would also be excluded, so is_hero_defending works for this too
+        game_stats.total_hits_done += (is_hero_attacking);
 
         if(fighter.getFullStats().crit_rate > Math.random()){
             damages_dealt = damages_dealt.map(val => val*fighter.getFullStats().crit_multiplier);
             critted = true;
-            game_stats.total_crits_taken += (!this.is_special_combat && target.tags.main_character);
+            game_stats.total_crits_taken += (is_hero_defending);
 
-            if(!this.is_special_combat && fighter.tags.main_character) {
+            if(is_hero_attacking) {
                 game_stats.total_crits_done++;
                 add_xp_to_skill({skill: skills['Perception'], xp_to_add: 1/target_count});
             }
@@ -400,7 +402,7 @@ class Combat {
             game_stats.strongest_hit = damages_dealt[0];
         }
 
-        let {damage_taken, fainted} = target.takeDamage({damage_values: damages_dealt, defense_modifier, give_skill_xp: (!this.is_special_combat && target.tags.main_character)});
+        let {damage_taken, fainted} = target.takeDamage({damage_values: damages_dealt, defense_modifier, give_skill_xp: is_hero_defending});
 
         let msg = target.on_damaged(fighter);
         if (msg) {
@@ -415,7 +417,7 @@ class Combat {
         }
 
 
-        if(!this.is_special_combat && target.tags.main_character) {
+        if(is_hero_defending) {
             
             if(!target.isWearingArmor()) {
                 //no armor so either completely naked or in things with 0 def
@@ -426,7 +428,7 @@ class Combat {
         }
 
         const hit_count_msg = damages_dealt.length > 1?` x${damages_dealt.length}`:"";
-        const condt = (!this.is_special_combat && target.tags.main_character);
+        const condt = is_hero_defending;
         if(critted) {
             if(partially_blocked) {
                 log_message(target.name + " partially blocked, was critically hit" + hit_count_msg + " for " + Math.ceil(10*damage_taken)/10 + " dmg", condt?"hero_attacked_critically":"enemy_attacked_critically");
@@ -464,7 +466,7 @@ class Combat {
 
                 log_message(target.name + " was defeated", "enemy_defeated");
 
-                if(!this.is_special_combat && fighter.tags.main_character && target.get_loot) {
+                if(is_hero_attacking && target.get_loot) {
                     add_xp_to_character(target.xp_value * target_count_xp_modifier, true);
 
                     let loot = target.get_loot({drop_chance_modifier: 1/target_count**0.6667});
@@ -479,7 +481,7 @@ class Combat {
                 this.clearAttackLoop({fighter_index: target_index, is_attacker: !is_attacker});
             }
         } else {
-            if(!this.is_special_combat && target.tags.main_character) {
+            if(is_hero_defending) {
                 update_displayed_health();
                 update_displayed_health_of_fighter({fighter_index: target_index, is_attacker: !is_attacker});
             } else {
