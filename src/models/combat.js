@@ -260,9 +260,6 @@ class Combat {
      */
     doCombatAction({fighter_index, is_attacker, target, attack_power, target_count}) {
 
-        const is_hero_defending = !this.is_special_combat && target.tags.main_character;
-        const is_hero_attacking = !this.is_special_combat && fighter.tags.main_character;
-
         const fighters = is_attacker ? this.attackers : this.defenders;
         const fighter = fighters[fighter_index];
         const opponents = is_attacker ? this.defenders : this.attackers;
@@ -271,6 +268,9 @@ class Combat {
         const fighter_count_xp_multiplier = this.is_special_combat? 1 : fighters.length**(1/3);
         //xp mult for fighting multiple targets, up to x2 at 8 (assuming standard combat size, since it's technically uncapped)
         //based on raw opponent count instead of only on living ones, because Mik sometimes is a benevolent cat
+
+        const is_hero_defending = !this.is_special_combat && target.tags.main_character;
+        const is_hero_attacking = !this.is_special_combat && fighter.tags.main_character;
 
         const target_count_xp_modifier = opponent_count_xp_multiplier/target_count;
         //penalty for xp from attacking, since multi-target attacks would be too powerful at farming xp otherwise
