@@ -838,41 +838,59 @@ class Armor extends Equippable {
             this.market_saturation_group = {group_key: group_key_prefix+"armor", group_tier: this.getItemTier()-1};
 
         } else {
-            //no components, assumed to be the internal part (clothing)
-            this.tags["component"] = true;
-            this.tags["armor component"] = true;
-            this.tags["clothing"] = true;
-            this.component_stats = item_data.component_stats || {};
-            this.component_bonus_skill_levels = item_data.component_bonus_skill_levels || {};
+
             delete this.components;
 
-            if(!item_data.name) {
-                throw new Error(`Component-less item needs to be provided a name!`);
-            }
             this.name = item_data.name;
+
             if(!item_data.value) {
-                throw new Error(`Component-less item "${this.getName()}" needs to be provided a monetary value!`);
+                throw new Error(`Equippable items with no components "${this.getName()}" need to be provided a monetary value!`);
             }
-
-            this.component_type = item_data.component_type;
             this.value = item_data.value;
-            this.component_tier = item_data.component_tier || 1;
-            this.base_defense = item_data.base_defense;
 
-            this.market_saturation_group = {group_key: group_key_prefix+"clothing", group_tier: this.getItemTier()-1};
+            if(this.tags.componentless) {
+                //componentless equippable, not an internal part
+                //no market saturation group and ignored quality, for now assumed to be limited to be unique items
 
-            if(item_data.component_type === "helmet interior") {
-                this.equip_slot = "head";
-            } else if(item_data.component_type === "chestplate interior") {
-                this.equip_slot = "torso";
-            } else if(item_data.component_type === "leg armor interior") {
-                this.equip_slot = "legs";
-            } else if(item_data.component_type === "glove interior") {
-                this.equip_slot = "arms";
-            } else if(item_data.component_type === "shoes interior") {
-                this.equip_slot = "feet";
+                this.equip_slot = item_data.equip_slot;
+
+                this.use_quality = item_data.use_quality ?? false;
+
+                this.stats = item_data.stats;
+                this.description = item_data.description;
+
+                if(!(["head", "torso", "legs", "arms", "feet"].includes(this.equip_slot))) {
+                    throw new Error(`Equippable "${this.name}" has an invalid armor slot of "${this.equip_slot}"!`);
+                }
+                
             } else {
-                throw new Error(`Component type "${item_data.component_type}" doesn't correspond to any armor slot!`);
+                //internal part (clothing?)
+                this.tags["component"] = true;
+                this.tags["armor component"] = true;
+                this.tags["clothing"] = true;
+                this.component_stats = item_data.component_stats || {};
+                this.component_bonus_skill_levels = item_data.component_bonus_skill_levels || {};
+
+                this.component_type = item_data.component_type;
+            
+                this.component_tier = item_data.component_tier || 1;
+                this.base_defense = item_data.base_defense;
+
+                this.market_saturation_group = {group_key: group_key_prefix+"clothing", group_tier: this.getItemTier()-1};
+
+                if(item_data.component_type === "helmet interior") {
+                    this.equip_slot = "head";
+                } else if(item_data.component_type === "chestplate interior") {
+                    this.equip_slot = "torso";
+                } else if(item_data.component_type === "leg armor interior") {
+                    this.equip_slot = "legs";
+                } else if(item_data.component_type === "glove interior") {
+                    this.equip_slot = "arms";
+                } else if(item_data.component_type === "shoes interior") {
+                    this.equip_slot = "feet";
+                } else {
+                    throw new Error(`Component type "${item_data.component_type}" doesn't correspond to any armor slot!`);
+                }
             }
         }
 
@@ -1256,157 +1274,158 @@ function getItemFromKey(key) {
 }
 
 //book stats
-book_stats["ABC for kids"] = new BookData({
-    required_time: 120,
-    literacy_xp_rate: 1,
-    bonuses: {
-        xp_multipliers: {
-            all: 1.2,
+(()=>{
+    book_stats["ABC for kids"] = new BookData({
+        required_time: 120,
+        literacy_xp_rate: 1,
+        bonuses: {
+            xp_multipliers: {
+                all: 1.2,
+            }
+        },
+    });
+
+    book_stats["Old combat manual"] = new BookData({
+        required_time: 320,
+        literacy_xp_rate: 1,
+        bonuses: {
+            xp_multipliers: {
+                Combat: 1.5,
+            }
+        },
+    });
+
+    book_stats["Twist liek a snek"] = new BookData({
+        required_time: 320,
+        literacy_xp_rate: 1,
+        bonuses: {
+            xp_multipliers: {
+                Evasion: 1.5,
+            },
+            stats: {
+                agility: {multiplier: 1.1},
+            }
+        },
+    });
+
+    book_stats["Medicine for dummies"] = new BookData({
+        required_time: 420,
+        literacy_xp_rate: 2,
+        rewards: {
+            recipes: [
+                {category: "alchemy", subcategory: "items", recipe_id: "Weak healing powder"},
+                {category: "alchemy", subcategory: "items", recipe_id: "Healing balm"},
+                {category: "alchemy", subcategory: "items", recipe_id: "Thick healing balm"},
+                {category: "alchemy", subcategory: "items", recipe_id: "Oneberry juice"},
+                {category: "alchemy", subcategory: "items", recipe_id: "Healing powder"},
+                {category: "alchemy", subcategory: "items", recipe_id: "Potent healing powder"},
+                {category: "alchemy", subcategory: "items", recipe_id: "Healing potion"},
+                {category: "alchemy", subcategory: "items", recipe_id: "Potion of sapping"}, //not a medicine, but has to be somewhere
+            ],
+            skill_xp: {
+                "Medicine": 20,
+            },
+        },
+        bonuses: {
+            xp_multipliers: {
+                Medicine: 1.5,
+            },
         }
-    },
-});
+    });
 
-book_stats["Old combat manual"] = new BookData({
-    required_time: 320,
-    literacy_xp_rate: 1,
-    bonuses: {
-        xp_multipliers: {
-            Combat: 1.5,
+    book_stats["Butchering and you"] = new BookData({
+        required_time: 240,
+        literacy_xp_rate: 2,
+        rewards: {
+            skills: ["Butchering"],
+            recipes: [
+                {category: "cooking", subcategory: "items", recipe_id: "Animal fat"}
+            ],
+        },
+    });
+
+    book_stats["Ode to Whimsy, and other poems"] = new BookData({
+        required_time: 120,
+        literacy_xp_rate: 4,
+        bonuses: {
+            xp_multipliers: {
+                all: 1.2,
+            }
+        },
+    });
+
+    book_stats["A Glint On The Sand"] = new BookData({
+        required_time: 420,
+        literacy_xp_rate: 4,
+        rewards: {
+            recipes: [
+                {category: "alchemy", subcategory: "items", recipe_id: "Potash"},
+                {category: "smelting", subcategory: "items", recipe_id: "Raw Glass"},
+                {category: "crafting", subcategory: "items", recipe_id: "Glass phial"},
+                {category: "crafting", subcategory: "items", recipe_id: "Glass bottle"},
+            ],
+            activities: [
+                {location: "Village", activity: "sand"},
+                {location: "Lake beach", activity: "sand"}
+            ]
+        },
+    });
+
+    book_stats["Shellfish desires"] = new BookData({
+        required_time: 420,
+        literacy_xp_rate: 6,
+        rewards: {
+            recipes: [
+                {category: "cooking", subcategory: "items", recipe_id: "Crab bisque"},
+                {category: "cooking", subcategory: "items", recipe_id: "Clam broth"},
+                {category: "cooking", subcategory: "items", recipe_id: "Turtle soup"},
+                {category: "cooking", subcategory: "items", recipe_id: "Basin gumbo"},
+            ],
+        },
+        bonuses: {
+            xp_multipliers: {
+                Cooking: 1.5,
+            },
         }
-    },
-});
+    });
 
-book_stats["Twist liek a snek"] = new BookData({
-    required_time: 320,
-    literacy_xp_rate: 1,
-    bonuses: {
-        xp_multipliers: {
-            Evasion: 1.5,
+    book_stats["Wood for Witches"] = new BookData({
+        required_time: 420,
+        literacy_xp_rate: 4,
+        rewards: {
+            recipes: [
+                {category: "alchemy", subcategory: "items", recipe_id: "Potash"},
+                {category: "alchemy", subcategory: "items", recipe_id: "Sulfur"},
+                {category: "smelting", subcategory: "items", recipe_id: "Alchemical Wood"},
+            ],
         },
-        stats: {
-            agility: {multiplier: 1.1},
+    });
+
+    book_stats["Counting Mice"] = new BookData({
+        required_time: 90,
+        literacy_xp_rate: 1,
+        bonuses: {
+            xp_multipliers: {
+                Sleeping: 1.25,
+                Haggling: 1.05,
+            },
         }
-    },
-});
-
-book_stats["Medicine for dummies"] = new BookData({
-    required_time: 420,
-    literacy_xp_rate: 2,
-    rewards: {
-        recipes: [
-            {category: "alchemy", subcategory: "items", recipe_id: "Weak healing powder"},
-            {category: "alchemy", subcategory: "items", recipe_id: "Healing balm"},
-            {category: "alchemy", subcategory: "items", recipe_id: "Thick healing balm"},
-            {category: "alchemy", subcategory: "items", recipe_id: "Oneberry juice"},
-            {category: "alchemy", subcategory: "items", recipe_id: "Healing powder"},
-            {category: "alchemy", subcategory: "items", recipe_id: "Potent healing powder"},
-            {category: "alchemy", subcategory: "items", recipe_id: "Healing potion"},
-            {category: "alchemy", subcategory: "items", recipe_id: "Potion of sapping"}, //not a medicine, but has to be somewhere
-        ],
-        skill_xp: {
-            "Medicine": 20,
-        },
-    },
-    bonuses: {
-        xp_multipliers: {
-            Medicine: 1.5,
-        },
-    }
-});
-
-book_stats["Butchering and you"] = new BookData({
-    required_time: 240,
-    literacy_xp_rate: 2,
-    rewards: {
-        skills: ["Butchering"],
-        recipes: [
-            {category: "cooking", subcategory: "items", recipe_id: "Animal fat"}
-        ],
-    },
-});
-
-book_stats["Ode to Whimsy, and other poems"] = new BookData({
-    required_time: 120,
-    literacy_xp_rate: 4,
-    bonuses: {
-        xp_multipliers: {
-            all: 1.2,
+    });
+    book_stats["Tragedy of the wise master"] = new BookData({
+        required_time: 240,
+        literacy_xp_rate: 5,
+        bonuses: {
+            stats: {
+                max_health: {multiplier: 1.1},
+            },
+            xp_multipliers: {
+                Regeneration: 1.2,
+                Fortitude: 1.2,
+                all: 1.1,
+            },
         }
-    },
-});
-
-book_stats["A Glint On The Sand"] = new BookData({
-    required_time: 420,
-    literacy_xp_rate: 4,
-    rewards: {
-        recipes: [
-            {category: "alchemy", subcategory: "items", recipe_id: "Potash"},
-            {category: "smelting", subcategory: "items", recipe_id: "Raw Glass"},
-            {category: "crafting", subcategory: "items", recipe_id: "Glass phial"},
-            {category: "crafting", subcategory: "items", recipe_id: "Glass bottle"},
-        ],
-        activities: [
-            {location: "Village", activity: "sand"},
-            {location: "Lake beach", activity: "sand"}
-		]
-    },
-});
-
-book_stats["Shellfish desires"] = new BookData({
-    required_time: 420,
-    literacy_xp_rate: 6,
-    rewards: {
-        recipes: [
-            {category: "cooking", subcategory: "items", recipe_id: "Crab bisque"},
-            {category: "cooking", subcategory: "items", recipe_id: "Clam broth"},
-            {category: "cooking", subcategory: "items", recipe_id: "Turtle soup"},
-            {category: "cooking", subcategory: "items", recipe_id: "Basin gumbo"},
-        ],
-    },
-    bonuses: {
-        xp_multipliers: {
-            Cooking: 1.5,
-        },
-    }
-});
-
-book_stats["Wood for Witches"] = new BookData({
-    required_time: 420,
-    literacy_xp_rate: 4,
-    rewards: {
-        recipes: [
-            {category: "alchemy", subcategory: "items", recipe_id: "Potash"},
-            {category: "alchemy", subcategory: "items", recipe_id: "Sulfur"},
-            {category: "smelting", subcategory: "items", recipe_id: "Alchemical Wood"},
-        ],
-    },
-});
-
-book_stats["Counting Mice"] = new BookData({
-    required_time: 90,
-    literacy_xp_rate: 1,
-    bonuses: {
-        xp_multipliers: {
-            Sleeping: 1.25,
-            Haggling: 1.05,
-        },
-    }
-});
-book_stats["Tragedy of the wise master"] = new BookData({
-    required_time: 240,
-    literacy_xp_rate: 5,
-    bonuses: {
-        stats: {
-            max_health: {multiplier: 1.1},
-        },
-        xp_multipliers: {
-            Regeneration: 1.2,
-            Fortitude: 1.2,
-            all: 1.1,
-        },
-    }
-});
-
+    });
+})();
 //books
 (()=>{
     item_templates["ABC for kids"] = new Book({
@@ -2887,6 +2906,58 @@ function add_gear() {
             }
         });
         
+    })();
+
+    //unique armors:
+    (function(){
+        item_templates["Metal gauntlets"] = new Armor({
+            name: "Metal gauntlets",
+            value: 2000,
+            equip_slot: "arms",
+            description: "Mighty weaponized gauntlets inspired by some fictional hero",
+            tags: {unique: true, unsellable: true, componentless: true},
+            stats: {
+                defense: {
+                    flat: 10,
+                },
+                unarmed_power: {
+                    multiplier: 1.5,
+                },
+            },
+        });
+        item_templates["Spiked metal gauntlets"] = new Armor({
+            //upgraded from metal gauntlets with 8 sharp bear claw
+            name: "Spiked metal gauntlets",
+            value: 4000,
+            equip_slot: "arms",
+            description: "It's not even their final form",
+            tags: {unique: true, unsellable: true, componentless: true},
+            stats: {
+                defense: {
+                    flat: 15,
+                },
+                unarmed_power: {
+                    multiplier: 2,
+                },
+            },
+        });
+        item_templates["Fists of Justice"] = new Armor({
+            //upgraded from spiked metal gauntlets with some black steel
+            //whole line + their source and related stuff are a reference to that one chaotic gremlin
+            name: "Fists of Justice",
+            value: 10000, //value doesn't really matter on unique gear but why not make it fancy
+            equip_slot: "arms",
+            description: "Powerful gauntlets worthy of a hero of justice",
+            tags: {unique: true, unsellable: true, componentless: true},
+            stats: {
+                defense: {
+                    flat: 30,
+                },
+                unarmed_power: {
+                    multiplier: 3,
+                },
+            },
+        });
     })();
 
     //shields:
