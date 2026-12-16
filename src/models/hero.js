@@ -256,6 +256,9 @@ class Hero extends Person {
             if(prev_item) {
                 this.manageChangedSkillBonuses(prev_item);
             }
+
+            this.addAllEquipmentBonus();
+            this.updateStatsAndDisplay();
         }
     }
 
