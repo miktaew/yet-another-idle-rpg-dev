@@ -553,41 +553,6 @@ const questManager = {
     });
 })();
 
-
-/*
-quests["Test quest"] = new Quest({
-    quest_name: "Test quest",
-    id: "Test quest",
-    quest_description: "Raaaaaaaaaaat ratratratratrat rat rat rat",
-    quest_tasks: [
-        new QuestTask({
-            task_description: "task 1 blah blah",
-            task_condition: {
-                any: {
-                    kill: {
-                        "Wolf rat": {target: 10}
-                    }
-                }
-            }
-        }),
-        new QuestTask({
-            task_description: "task 2 blah blah",
-            is_hidden: true,
-        }),
-        new QuestTask({
-            task_description: "task 3 blah blah",
-            task_condition: {
-                any: {
-                    kill: {
-                        "Wolf rat": {target: 20}
-                    }
-                }
-            }
-        }),
-    ]
-});
-*/
-
 Object.keys(quests).forEach(quest => {
     quests[quest].quest_id = quest;
 });
