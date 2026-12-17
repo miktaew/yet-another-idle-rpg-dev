@@ -2687,9 +2687,14 @@ function use_recipe(target, ammount_wanted_to_craft = 1) {
                 if(attempted_crafting_ammount < ammount_that_can_be_crafted) {
                     use_recipe(target, ammount_that_can_be_crafted - attempted_crafting_ammount);
                 }
-                
-                update_item_recipe_visibility();
-                update_item_recipe_tooltips();
+
+                if(selected_recipe.locks_itself) {
+                    selected_recipe.setFinished();
+                    update_item_recipe_visibility();
+                } else {
+                    update_item_recipe_visibility();
+                    update_item_recipe_tooltips();
+                }
                 
                 if(leveled) {
                     //reload all recipe tooltips of matching category, except it's kinda pointless if reload happens anyway?
@@ -2808,7 +2813,7 @@ function use_recipe(target, ammount_wanted_to_craft = 1) {
             const component_keys = {};
 
             //read the selected components, pass them as params
-            for (var i = 0; i < selected_recipe.components.length; i++) {
+            for (let i = 0; i < selected_recipe.components.length; i++) {
                 const component_1_key = recipe_div.children[1].children[i].children[1].querySelector(".selected_component")?.dataset.item_key;
                 if(!component_1_key) {
                     return;

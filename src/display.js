@@ -2961,7 +2961,7 @@ function add_crafting_recipe_to_display({ category, subcategory, recipe_id }) {
     }
 
     const recipe = recipes[category][subcategory][recipe_id];
-    if(!recipe.isUnlocked()) {
+    if(!recipe.canBeDisplayed(get_context())) {
         return;
     }
     const recipe_div = document.createElement("div");
@@ -3130,15 +3130,19 @@ function update_displayed_crafting_recipes() {
     Object.keys(recipes).forEach(recipe_category => {
         Object.keys(recipes[recipe_category]).forEach(recipe_subcategory => {
             Object.keys(recipes[recipe_category][recipe_subcategory]).forEach(recipe => {
-                if(recipes[recipe_category][recipe_subcategory][recipe].isUnlocked()){
+                if(recipes[recipe_category][recipe_subcategory][recipe].canBeDisplayed(get_context())){
                     if(crafting_pages[recipe_category][recipe_subcategory].querySelector(`[data-recipe_id="${recipe}"]`)) {
                         update_displayed_crafting_recipe({category: recipe_category, subcategory: recipe_subcategory, recipe_id: recipe});
                     } else {
                         add_crafting_recipe_to_display({category: recipe_category, subcategory: recipe_subcategory, recipe_id: recipe});
                     }
+                } else {
+                    if(crafting_pages[recipe_category][recipe_subcategory].querySelector(`[data-recipe_id="${recipe}"]`)) {
+                        crafting_pages[recipe_category][recipe_subcategory].querySelector(`[data-recipe_id="${recipe}"]`).remove();
+                    }
                 }
-            })
-        })
+            });
+        });
     });
 }
 
@@ -3490,7 +3494,12 @@ function update_item_recipe_visibility() {
                 return;
             }
             Object.keys(recipes[recipe_category][recipe_subcategory]).forEach(recipe => {
-                if(!recipes[recipe_category][recipe_subcategory][recipe].isUnlocked()) {
+                if(!recipes[recipe_category][recipe_subcategory][recipe].canBeDisplayed(get_context())) {
+
+                    if(crafting_pages[recipe_category][recipe_subcategory].querySelector(`[data-recipe_id="${recipe}"]`)) {
+                        crafting_pages[recipe_category][recipe_subcategory].querySelector(`[data-recipe_id="${recipe}"]`).remove();
+                    }
+
                     return;
                 }
                 const recipe_div = crafting_pages[recipe_category][recipe_subcategory].querySelector(`[data-recipe_id="${recipe}"`);
