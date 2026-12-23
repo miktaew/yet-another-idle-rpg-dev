@@ -67,7 +67,6 @@ function draw_location(location, x, y, angle) {
 
 
     if (location.connected_locations) {
-        let i = 0;
         let next_angle = angle - 135;
         for (let connection of location.connected_locations) {
 
