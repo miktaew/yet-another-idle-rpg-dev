@@ -468,7 +468,7 @@ class Person{
      * @param {*}
      * @returns [actual damage taken; Boolean if target should faint] 
      */
-    takeDamage({damage_values, can_faint = true, give_skill_xp = true, defense_modifier = 0}) {
+    takeDamage({damage_values, can_faint = true, give_skill_xp = true, defense_modifier = 0, unarmed_armor_penalty}) {
 
         //TODO: move this to levelable, only make a shortcut in Person?
 
@@ -480,14 +480,21 @@ class Person{
                 - resistance skills
         */
 
+        let defense_expo = unarmed_armor_penalty ? config.unarmed_armor_penalty : 1;
+        let defense_multi = unarmed_armor_penalty ? config.max_armor_penalty_multi : 1;
+
         const levelable = this.getLevelableComponent();
         let fainted;
+
+        const base_def = (levelable.stats.full.defense + defense_modifier);
+
+        const total_def = base_def < config.unarmed_penalty_cap_point? base_def**defense_expo : base_def*defense_multi;
     
         damage_values = damage_values.map(val => {
             if(val < 1) {
                 return Math.max(Math.ceil(10*val)/10, 0);
             } else {
-                return Math.ceil(10*Math.max(val - (levelable.stats.full.defense + defense_modifier), val*0.05, 1))/10;
+                return Math.ceil(10*Math.max(val - total_def, val*0.05, 1))/10;
             }
         });
         const damage_taken = damage_values.reduce((a,b)=>a+b);

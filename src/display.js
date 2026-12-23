@@ -4165,7 +4165,7 @@ function sort_displayed_item_log() {
  * 
  * @param {String} npc_id 
  * @param {Object} textlines that still belong to the dialogue, but are to be displayed alone for some reason (i.e. because they are from dialogue branching)
- * @param {String} branching_textline - the key of textline that created a dialogue branch, ignored if textlines is not passed
+ * @param {String} branching_textline the key of textline that created a dialogue branch, ignored if textlines are not passed
  */
 function update_displayed_dialogue({npc_id, interactable_id, textlines, branching_textline}) {
     const target_id = npc_id || interactable_id;

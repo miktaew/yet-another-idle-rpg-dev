@@ -279,7 +279,7 @@ const skill_category_crafting = "Crafting";
 Multiplies attack speed, EP and AP in unarmed combat by ${Math.round((character.getTotalSkillCoefficient({skill_id:"Unarmed",scaling_type:"multiplicative"})**0.3333)*1000)/1000}.
 Adds ${skills["Unarmed"].getCurrentLvl()/10} base damage to unarmed attacks`;
                                     },
-                                    max_level_coefficient: 64, //even with 8x more it's still gonna be worse than just using a weapon lol
+                                    max_level_coefficient: 32, //4x more than on weapons, shouldn't be too broken
                                     milestones: {
                                         2: {
                                             stats: {

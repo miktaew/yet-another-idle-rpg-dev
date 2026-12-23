@@ -1,8 +1,5 @@
 "use strict";
 
-import { achievements } from "../data/achievements.js";
-
-
 class StatHaver {
     constructor(data) {
         this.base_stats = {
@@ -41,6 +38,7 @@ class StatHaver {
             cold_tolerance: data.cold_tolerance ?? 0,
             unarmed_power: data.unarmed_power || 1, //base damage for unarmed, as it has no weapon dmg to scale with
             armor_penetration: data.armor_penetration ?? 0,
+            counterattack_chance: data.counterattack_chance ?? 0,
         };
 
         this.stats = {

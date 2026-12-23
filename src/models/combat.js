@@ -283,6 +283,8 @@ class Combat {
         let hit_chance_modifier = opponents.filter(x => x.is_alive).length**(-1/4); // down to ~ 60% if there's full 8 enemies
         let damage_modifier = 1;
 
+        let unarmed_armor_penalty = false; //defense is slightly boosted against unarmed attacks
+
         if(!this.is_special_combat) {
             if(fighter.tags.main_character){
                 add_xp_to_skill({skill: skills["Combat"], xp_to_add: target.xp_value*target_count_xp_modifier});
@@ -382,6 +384,10 @@ class Combat {
             const weapon = fighter.getEquipment().weapon;
             const skill_id = weapon ? weapon_type_to_skill[weapon.weapon_type] : "Unarmed";
             add_xp_to_skill({skill: skills[skill_id], xp_to_add: target.xp_value*target_count_xp_modifier});
+
+            if(skill_id === "Unarmed") {
+                unarmed_armor_penalty = true;
+            }
         }
 
         game_stats.total_hits_taken += (is_hero_defending); //special combat would also be excluded, so is_hero_defending works for this too
@@ -402,7 +408,7 @@ class Combat {
             game_stats.strongest_hit = damages_dealt[0];
         }
 
-        let {damage_taken, fainted} = target.takeDamage({damage_values: damages_dealt, defense_modifier, give_skill_xp: is_hero_defending});
+        let {damage_taken, fainted} = target.takeDamage({damage_values: damages_dealt, defense_modifier, unarmed_armor_penalty, give_skill_xp: is_hero_defending});
 
         let msg = target.on_damaged(fighter);
         if (msg) {
