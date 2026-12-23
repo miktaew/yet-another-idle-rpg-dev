@@ -1,7 +1,6 @@
 ﻿"use strict";
 
 import { locations } from "../data/locations.js";
-import { CombatZone } from "../models/location.js";
 
 class MapNode {
     x;
@@ -39,7 +38,7 @@ function draw_map() {
 
 function draw_location(location, x, y, angle) {
 
-    let is_combat = location instanceof CombatZone
+    let is_combat = location.tags.combat_zone
 
     if (!is_combat) {
         mark_location(x, y);
@@ -72,15 +71,14 @@ function draw_location(location, x, y, angle) {
         let next_angle = angle - 135;
         for (let connection of location.connected_locations) {
 
-            if (!show_combat && !(connection.location instanceof Location)) {
+            if (!show_combat && !connection.location.tags.safe_zone) {
                 continue;
             }
 
-            let next_is_combat = connection.location instanceof CombatZone;
+            let next_is_combat = connection.location.tags.combat_zone;
 
 
             if (!map_nodes[connection.location.id]) {
-                i++;
                 if (connection.azimuth) {
                     next_angle = (connection.azimuth + 360) % 360;
                 }
@@ -139,11 +137,6 @@ function draw_combat_connection(p1, p2) {
     ctx.lineTo(p2.x, p2.y);
     ctx.stroke();
 }
-
-
-
-
-
 
 export {
     draw_map
