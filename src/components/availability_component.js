@@ -61,7 +61,7 @@ class AvailabilityComponent {
      * @returns {Boolean}
      */
     canBeDisplayed(context) {
-        return this.is_unlocked && !this.is_locked && !this.is_finished && check_conditions(this.display_conditions, context) && !check_conditions(this.hide_conditions, context);
+        return this.is_unlocked && !this.is_locked && !this.is_finished && check_conditions(this.display_conditions, context);
     }
 
     /**
