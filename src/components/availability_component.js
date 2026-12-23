@@ -6,7 +6,7 @@ import { check_conditions } from "../conditions.js";
  * generalized component class for use with anything that might be unlockable - things like locations, dialogues, textlines, traders, actions, activities, etc
  */
 class AvailabilityComponent {
-    constructor({is_unlocked, is_finished, is_locked, display_conditions = {}, start_conditions = {}, success_conditions = [], repeatable, unlock_message} = {}) {
+    constructor({is_unlocked, is_finished, is_locked, display_conditions = {}, start_conditions = {}, success_conditions = [], hide_conditions = {}, repeatable, unlock_message} = {}) {
         this.is_unlocked = is_unlocked ?? false;
         //self-explanatory
 
@@ -33,6 +33,10 @@ class AvailabilityComponent {
         //conditions for starting (requirements) game actions, for entering a location, for starting a textline, etc.
         //in some cases their whole role may be to take a payment for entering/talking after first checking if player can even do that (by using display_conditions)
         //also for *adding* items to trader inventory
+
+        this.hide_conditions = [hide_conditions];
+        //if met, owner object is hidden from display
+        //e.g. for hiding something when hero is TOO GOOD in some aspect
         
 
         if(success_conditions?.length > 2) {
@@ -57,7 +61,7 @@ class AvailabilityComponent {
      * @returns {Boolean}
      */
     canBeDisplayed(context) {
-        return this.is_unlocked && !this.is_locked && !this.is_finished && check_conditions(this.display_conditions, context);
+        return this.is_unlocked && !this.is_locked && !this.is_finished && check_conditions(this.display_conditions, context) && !check_conditions(this.hide_conditions, context);
     }
 
     /**
