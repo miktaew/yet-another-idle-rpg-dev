@@ -1950,9 +1950,14 @@ function start_textline(textline_key, origin){
     }
 
     if(textline.branches_into?.length) {
+        //show branched textlines
+        edit_content_stack_top({content_type: "dialogue", drop_text: true});
         add_to_content_stack({content_type: "dialogue_branch", data: {...data, textlines: textline.branches_into, branching_textline: textline_key}});
     } else {
+        //show same level content
+
         if(origin) {
+            //if what's displayed is a branch
 
             const dialogue = get_current_dialogue()
             const origin_line = dialogue.textlines[origin];
@@ -1968,7 +1973,7 @@ function start_textline(textline_key, origin){
             } 
         }
 
-        content_stack[content_stack.length-1].data.text = text;
+        edit_content_stack_top({content_type: "dialogue_answer", text});
         switch_action_box_content();
     }
 }
@@ -2939,6 +2944,22 @@ function remove_from_content_stack() {
 function pass_data_down_the_content_stack({data}) {
     if(content_stack.length > 1) {
         content_stack[content_stack.length - 2].data.special = data;
+    }
+}
+
+/**
+ * 
+ * @param {Object} data 
+ * @param {String} data.content_type for overwrite
+ * @param {String} data.text for overwrite
+ * @param {Boolean} data.drop_text ignores text param, drop text property from stack entry
+ */
+function edit_content_stack_top({content_type, text, drop_text}) {
+
+    content_stack[content_stack.length-1].content_type = content_type;
+    content_stack[content_stack.length-1].data.text = text;
+    if(drop_text) {
+        delete content_stack[content_stack.length-1].data.text;
     }
 }
 
