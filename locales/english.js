@@ -514,7 +514,7 @@ const dialogues = {
                                  +"*[She sits down, then gestures towards her lap, very clearly wanting you to use it as a pillow]*",
     "temple priest lap refuse": "I'm not doing that",
     "temple priest lap refuse answ": "Suit yourself, I'm not teaching you anything without it, hmmmpf",
-    "temple priest lap 2 refuse answ": "Wait, are you serious? You had no issue keeping your head on my lap throughout the whole memory ritual but now you refuse? "
+    "temple priest lap refuse 2 answ": "Wait, are you serious? You had no issue keeping your head on my lap throughout the whole memory ritual but now you refuse? "
                                       +"Suit yourself, I'm not teaching you anything without it, hmmmpf",
     "temple priest lap": "Lap pillow it is",
     "temple priest lap answ": "*[You lay your head on priestess' soft lap and breath slowly. Her hand comes to gently fiddle with your hair]*",

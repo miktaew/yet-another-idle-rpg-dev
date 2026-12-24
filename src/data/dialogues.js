@@ -1678,16 +1678,11 @@ const money_condition_sets = {
                 name: "temple priest deities",
                 text: "temple priest deities answ",
                 is_unlocked: false,
-                branches_into: ["general", "keeper", "hunter", "cat", "defender", "healmommy", "breaker"],
+                branches_into: ["keeper", "hunter", "cat", "defender", "healmommy", "breaker"],
                 branch_behavior: branch_behaviors.KEEP,
                 rewards: {
                     textlines: [{dialogue: "temple priest", lines: ["teach"]}],
                 },
-            }),
-            "general": new Textline({
-                name: "temple priest general",
-                text: "temple priest general answ",
-                is_branch_only: true,
             }),
             "keeper": new Textline({
                 name: "temple priest keeper",
