@@ -83,7 +83,7 @@ NPCRegistry.add("nekomimiProprietress", new NPC({name: "nekomimi proprietress", 
 NPCRegistry.add("catCafeOwner", new NPC({name: "cat cafe owner", dialogue: dialogues["cat cafe owner"], trader: traders["cat cafe trader"]}));
 NPCRegistry.add("templePriest", new NPC({name: "temple priest", dialogue: dialogues["temple priest"]}));
 
-NPCRegistry.add("townSmith", new NPC({name: "town smith", dialogue: dialogues["town smith"]}));
+NPCRegistry.add("townSmith", new NPC({id:"town smith", name: "blacksmith", dialogue: dialogues["town smith"]}));
 NPCRegistry.add("resourceTrader", new NPC({name: "resource trader", trader: traders["resource trader"]}));
 NPCRegistry.add("processedResourceTrader", new NPC({name: "processed resource trader", trader: traders["processed resource trader"]}));
 NPCRegistry.add("townAlchemist", new NPC({name: "town alchemist", dialogue: dialogues["town alchemist"], trader: traders["town alchemist"]}));

@@ -48,6 +48,8 @@
             }
         }
 
+        location: String //for things like dialogues, because NPC can be assigned to multiple locations
+
         quests_completed: [String] //quest keys
         quests_not_completed: [String] //quest keys
 
@@ -201,6 +203,11 @@ const check_conditions = (conditions, context) => {
                 met = 0;
             }
         });
+    }
+
+    if(conditions[0].location && conditions[0].location !== context.current_location.id) {
+        met = 0;
+        return;
     }
 
     if(conditions[0].quests_completed) {

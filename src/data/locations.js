@@ -1499,7 +1499,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
     locations["Temple"] = new SafeLocation({
         connected_locations: [{location: locations["Temple district"], travel_time: 4}],
         description: `Insides of the temple are not as ornamented as outsides, with the entire internal structure organized to keep the focus on series of altars that `
-                    +`stretch equally spaced along the whole of the curved wall. There seems to be some kind of ritual circle in the middle, with a single priest standing `
+                    +`stretch equally spaced along the whole of the curved wall. There seems to be some kind of ritual circle in the middle, with a single priestess standing `
                     +`next to it patiently.`,
         name: "Temple",
         npcs: ["templePriest"],
@@ -1518,6 +1518,21 @@ There's another gate on the wall in front of you, but you have a strange feeling
     });
     locations["Temple district"].connected_locations.push(
         {location: locations["Temple"], travel_time: 4},
+    );
+
+    locations["Private alcove"] = new SafeLocation({
+        connected_locations: [{location: locations["Temple"], travel_time: 2}],
+        description: "A small private alcove in the temple, one you would have never noticed if you weren't told about it. The only furniture is a wooden bench, there's also some painting on the wall. "
+                    +"Soon you after you enter the priestess joins you.",
+        name: "Private alcove",
+        npcs: ["templePriest"],
+        is_unlocked: false,
+        is_under_roof: true,
+        is_temperature_static: true,
+        static_temperature: 20,
+    });
+    locations["Temple"].connected_locations.push(
+        {location: locations["Private alcove"], travel_time: 2},
     );
 
     locations["Artisans' quarter"] = new SafeLocation({

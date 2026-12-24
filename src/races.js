@@ -38,6 +38,7 @@ const race_tags = {
     RARE: "rare",
     EXOTIC: "exotic", //not another stage of rarity, rather something that would be uncommon in the main region (so outside of swamp)
     KEMONOMIMI: "kemonomimi",
+    SCALY: "scaly", //e.g. lizards
     DEFAULT: "default", //only use it for one race
 }
 
@@ -152,7 +153,7 @@ const playable_races = {
     "lizardkin": new Race({
         name: "lizard name",
         description: "lizard desc",
-        tags: [race_tags.EXOTIC, race_tags.KEMONOMIMI],
+        tags: [race_tags.EXOTIC, race_tags.KEMONOMIMI, race_tags.SCALY],
         stats: {
             agility: {multiplier: 1.1},
             dexterity: {multiplier: 0.9},

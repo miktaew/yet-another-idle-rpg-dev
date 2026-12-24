@@ -419,11 +419,11 @@ const dialogues = {
     "gallows guard hi 2 answ": "Believe it or not, but I'm really bored",
 
     //TEMPLE PRIEST
-    "temple priest description": "The only priestess in here is a young woman with pink hair and purple eyes, wearing a white kimono-like robe "
-                                +"paired with a long red skirt. She's smiling, but also seems to be on alert for anyone who could require her assistance.",
-    "mofu#temple priest description": "The only priestess in here is a young woman with pink hair and purple eyes, wearing a white kimono-like robe "
+    "temple priest description": "The priestess is a young woman with white hair and purple eyes, wearing a white kimono-like robe "
+                                +"paired with a long red skirt. She's smiling, but also seems to be on alert in case her assistance is suddenly needed somewhere.",
+    "mofu#temple priest description": "The priestess is a young woman with white hair and purple eyes, wearing a white kimono-like robe "
                                      +"paired with a long red skirt. She's a fox girl, with long pointy ears and a massive and fluffy tail. "
-                                     +"She's smiling, but also seems to be on alert for anyone who could require her assistance.",
+                                     +"She's smiling, but also seems to be on alert in case her assistance is suddenly needed somewhere.",
     "temple priest hi": "Hi.",
     "temple priest hi answ": "Welcome visitor, welcome to our temple~!",
     "temple priest services": "What services do you offer?",
@@ -488,7 +488,47 @@ const dialogues = {
                                   +"suicidal way, though self sacrifice is also one of their attributes, but because they became so accustomed to pain that they know "
                                   +"they can handle more. Their blessing will make you able to brush off much stronger strikes and will affect not just your bare body, "
                                   +"but also any armor you are wearing.",
+    "temple priest teach": "Can you teach me something?",
+    "mofu#temple priest teach answ": "*[Her tail slightly wraps itself around her legs.]*\n"
+                               +"My my, I can't believe you would actually ask me something like this and do it so openly. You could at least try to be smooth, this is "
+                               +" seriously...\n"
+                               +"*[She blinks quickly a few times, as if only now properly processing the question and realizing her blunder. Better not "
+                               +"to know how her mind operates...]*\n"
+                               +"I mean, oh my, someone is very eager to learn new things today. I guess I could tell you more about... uhm... theology and such?",
+    "temple priest teach answ": "My my, I can't believe you would actually ask me something like this and do it so openly. You could at least try to be smooth, this is "
+                               +" seriously...\n"
+                               +"*[She blinks quickly a few times, as if only now properly processing the question and realizing her blunder. Better not "
+                               +"to know how her mind operates...]*\n"
+                               +"I mean, oh my, someone is very eager to learn new things today. I guess I could tell you more about... uhm... theology and such?",
+    "temple priest celibacy": "Out of curiosity, do priests need to stay celibate?",
+    "temple priest celibacy answ": "My my, your curiosity might be a dangerous thing. There's this whole reasoning about focus on service to the deities "
+                                  +"being undistracted by lovers and family, and I'm not one to argue against it. However it doesn't apply to low rank priests and priestess, "
+                                  +"only being a strict rule when someone is at a more important position or wishes to be elevated for such. "
+                                  +"I'm a low rank priestess by the way, just saying~",
+    "temple priest teach 2": "So, about teaching me...",
+    "temple priest teach 2 answ": "Someone is really eager to spend some time with me, hoho~\n"
+                                 +"Well, there is that nice little alcove right oveeeeeer there, where no one will interrupt us, so you can just go there "
+                                 +"whenever you feel like it and I'll do my best to join you soon after, you curious {%dynamic(adjective playful)%} {%dynamic(gendered teasing)%}",
+    "temple priest teach 3": "Well then...",
+    "temple priest teach 3 answ": "It's cute how eager you are. But it might take time and the bench is hard, so how about...\n"
+                                 +"*[She sits down, then gestures towards her lap, very clearly wanting you to use it as a pillow]*",
+    "temple priest lap refuse": "I'm not doing that",
+    "temple priest lap refuse answ": "Suit yourself, I'm not teaching you anything without it, hmpf",
+    "temple priest lap 2 refuse answ": "Wait, are you serious? You had no issue keeping your head on my lap throughout the whole memory ritual but now you refuse? "
+                                      +"Suit yourself, I'm not teaching you anything without it, hmpf",
+    "temple priest lap": "Alright",
+    "temple priest lap answ": "",
+    "mofu#temple priest lap answ": "",
 
+    "town smith description": "The smith is a very short but bulky man, clearly a dwarf, wearing a leather smithing apron. He eyes you cautiously.",
+    "town smith hi": "Hello",
+    "town smith hi answ": "Hmpf, hello",
+    "town smith how": "How's it going?",
+    "town smith how answ": ".....yes",
+    "town smith trade": "Do you have anything for sale?",
+    "town smith trade answ": "Just ask the one outside... Fine. I always have a bunch of unused components around, might as well sell them",
+    "town smith teach 1": "Could you teach me something?",
+    "town smith teach 1 answ": "Teach you? Why would I waste my time on some amateur? But if you think you can impress me enough, you can use the spare anvil over there.",
     //SWAMPCHIEF
     "swampchief description 1": "Looking around the encampment, you see a large hut framed by banners and lit torches. You approach the hut, calling out in greeting, but getting no response. "
                             +"As you step closer, you see a large man in thick scaly armor wielding a great trident emerge. He points the trident at you as he takes a firm stance.",
@@ -837,6 +877,11 @@ const dynamic = {
     "dynamic Onii-san": "Onii-san",
     "dynamic Baa-san": "Baa-san",
     "dynamic Onee-san": "Onee-san",
+    "dynamic shiny": "shiny",
+    "dynamic fluffy": "fluffy",
+    "dynamic short": "short",
+    "dynamic sharp-eared": "sharp-eared",
+    "dynamic cute": "cute",
 
 }
 
@@ -887,7 +932,7 @@ const racial = {
                 +"They usually hang up in groups and are very cooperative, but are also rather easy to startle and don't have reputation for bravery.",
 
     "lizard name": "Lizardkin",
-    "lizard desc": "Lizardkin are a blend of humans and lizards. They have large lizard tails and tend to have patches of scales on their bodies, usually on face and/or near their hands "
+    "lizard desc": "Lizardkin are a blend of humans and lizards. They have large lizard tails and tend to have patches of shiny scales on their bodies, usually on face and/or near their hands "
                 + "(unlike kemonomimi, who are limited to ears and tails). Heavy tails often affect their posture, causing a tendency to stand on slightly bent legs. "
                 + "They are rare in the mainland and cities, usually living in some far-off marshes and on coasts, where weather is warm and water is plentiful, in tight-knit communities. "
                 +" They are good swimmers and hunters, eating whatever they can catch or scavenge.",

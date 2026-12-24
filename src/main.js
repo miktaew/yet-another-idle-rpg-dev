@@ -148,7 +148,7 @@ const global_flags = {
     is_registered_adventurer: false, //joining the guild, unlocks some stuff
     are_temple_blessings_unlocked: false, //in case new blessings are added, easier to keep them available without redoing some dialogue
     does_know_about_ritual: false,
-    is_memory_restored: false, //no use yet
+    is_memory_restored: false,
 };
 const flag_unlock_texts = {
     is_gathering_unlocked: "You have gained the ability to gather new materials! Remember to equip your tools first <br>[Note: equipped tools do not appear in inventory as you will be swapping them very rarely]",
@@ -620,12 +620,28 @@ function translate(text_id, params = []) {
 
 function get_dynamic_translation(key) {
     const bio = character.getBioComponent();
-    if(key === "gendered playful") {
-        return bio.gender === "male" ? (bio.age === "middle-aged" ? "Jii-san" : "Onii-san") : (bio.age === "middle-aged" ? "Baa-san" : "Onee-san");
-    } else if(key === "gendered teasing") {
-        return bio.gender === "male" ? "boy" : "girl";
-    } else if(key === "HeroName") {
-        return character.name;
+    const race = playable_races[bio.race];
+
+    //REMEMBER THAT RETURNED VALUES ARE KEYS, NOT RAW TEXT, SO RELEVANT TRANSLATION IS NEEDED IN LOCALES
+    switch(key) {
+        case "HeroName":
+            return character.name;
+        case "gendered playful":
+            return bio.gender === "male" ? (bio.age === "middle-aged" ? "Jii-san" : "Onii-san") : (bio.age === "middle-aged" ? "Baa-san" : "Onee-san");
+        case "gendered teasing":
+            return bio.gender === "male" ? "boy" : "girl";
+        case "adjective playful":
+            if(race.tags.scaly) {
+                return "shiny";
+            } else if(race.tags.kemonomimi) {
+                return "fluffy";
+            } else if(race.race_id === "dwarf") {
+                return "short";
+            } else if(race.race_id === "elf") {
+                return "sharp-eared";
+            } else {
+                return "cute";
+            }
     }
 }
 
@@ -2000,6 +2016,7 @@ function get_context() {
         height_values,
         playable_races,
         locations,
+        current_location,
         quests,
         postcheck_function: process_conditions,
     }

@@ -950,6 +950,90 @@ const money_condition_sets = {
         }
     });
 
+    dialogues["town smith"] = new DialogueComponent({
+        //dwarf
+        name: "town smith",
+        description: "town smith description",
+        textlines: {
+            "hi": new Textline({
+                name: "town smith hi",
+                text: "town smith hi answ",
+                rewards: {
+                    textlines: [{dialogue: "town smith", lines: ["teach 1", "trade", "how"]}],
+                }
+            }),
+            "how": new Textline({
+                name: "town smith how",
+                text: "town smith how answ",
+            }),
+            "trade": new Textline({
+                name: "town smith trade",
+                text: "town smith trade answ",
+                rewards: {
+                    traders: [{trader: "town smith"}],
+                }
+            }),
+            "teach 1": new Textline({
+                name: "town smith teach 1",
+                text: "town smith teach 1 answ",
+                rewards: {
+                    actions: [{dialogue: "town smith", action: "first test"}],
+                },
+            }),
+            "teach 2": new Textline({
+                name: "town smith teach 2",
+                text: "town smith teach 2 answ",
+                rewards: {
+                    //steel recipe?
+                },
+            }),
+        },
+        actions: {
+            "first test": new DialogueAction({
+                action_id: "first test",
+                starting_text: "town smith test 1",
+                description: "",
+                action_text: "",
+                failure_texts: {
+                    unable_to_begin: ["town smith test 1 not"],
+                    conditional_loss: ["town smith test 1 loss"],
+                },
+                success_texts: ["town smith test 1 bad", "town smith test 1 average", "town smith test 1 good"],
+                getSuccessText: function(context) {
+                    if(context.character.getTotalSkillLevel("Forging") > 26) {
+                        return this.success_texts[2];
+                    } else if(context.character.getTotalSkillLevel("Forging") > 17){
+                        return this.success_texts[1];
+                    } else {
+                        return this.success_texts[0];
+                    }
+                },
+                start_conditions: {
+                    skills: {
+                        "Forging": 8,
+                    }
+                },
+                success_conditions: [
+                    {
+                        skills: {
+                            "Forging": 8,
+                        }
+                    },
+                    {
+                        skills: {
+                            "Forging": 15,
+                        }
+                    }
+                ],
+                attempt_duration: 0,
+                success_chances: [0.1,1],
+                rewards: {
+                    textlines: [{dialogue: "town smith", lines: ["teach 2"]}],
+                },
+            }),
+        }
+    });
+
     dialogues["suspicious man"] = new DialogueComponent({
         name: "suspicious man",
         getName: function(context){
@@ -1590,13 +1674,15 @@ const money_condition_sets = {
                 text: "temple priest fate 2 answ",
                 is_unlocked: false,
             }),
-
             "deities": new Textline({
                 name: "temple priest deities",
                 text: "temple priest deities answ",
                 is_unlocked: false,
                 branches_into: ["general", "keeper", "hunter", "cat", "defender", "healmommy", "breaker"],
                 branch_behavior: branch_behaviors.KEEP,
+                rewards: {
+                    textlines: [{dialogue: "temple priest", lines: ["teach"]}],
+                },
             }),
             "general": new Textline({
                 name: "temple priest general",
@@ -1633,7 +1719,76 @@ const money_condition_sets = {
                 text: "temple priest breaker answ",
                 is_branch_only: true,
             }),
-
+            "teach": new Textline({
+                name: "temple priest teach",
+                text: "temple priest teach answ",
+                is_unlocked: false,
+                rewards: {
+                    textlines: [{dialogue: "temple priest", lines: ["celibacy", "teach 2"]}],
+                },
+                locks_lines: ["teach"],
+            }),
+            "celibacy": new Textline({
+                name: "temple priest celibacy",
+                text: "temple priest celibacy answ",
+                is_unlocked: false,
+                locks_lines: ["celibacy"],
+            }),
+            "teach 2": new Textline({
+                name: "temple priest teach 2",
+                text: "temple priest teach 2 answ",
+                is_unlocked: false,
+                rewards: {
+                    textlines: [{dialogue: "temple priest", lines: ["teach 3"]}],
+                    locations: [{location: "Private alcove"}],
+                },
+                locks_lines: ["teach 2"],
+            }),
+            "teach 3": new Textline({
+                name: "temple priest teach 3",
+                text: "temple priest teach 3 answ",
+                is_unlocked: false,
+                rewards: {
+                    textlines: [{dialogue: "temple priest", lines: ["lap", "lap refuse", "lap refuse 2"]}],
+                },
+                locks_lines: ["teach 3"],
+                display_conditions: {
+                    location: "Private alcove",
+                }
+            }),
+            "lap refuse": new Textline({
+                name: "temple priest lap refuse",
+                text: "temple priest lap refuse answ",
+                is_unlocked: false,
+                locks_lines: ["lap refuse", "lap refuse 2"],
+                required_flags: {
+                    no: ["is_memory_restored"],
+                },
+                display_conditions: {
+                    location: "Private alcove",
+                }
+            }),
+            "lap refuse 2": new Textline({
+                name: "temple priest lap refuse",
+                text: "temple priest lap refuse 2 answ",
+                is_unlocked: false,
+                locks_lines: ["lap refuse", "lap refuse 2"],
+                required_flags: {
+                    yes: ["is_memory_restored"],
+                },
+                display_conditions: {
+                    location: "Private alcove",
+                }
+            }),
+            "lap": new Textline({
+                name: "temple priest lap",
+                text: "temple priest lap answ",
+                is_unlocked: false,
+                locks_lines: ["lap refuse", "lap refuse 2"],
+                display_conditions: {
+                    location: "Private alcove",
+                }
+            }),
         },
         actions: {
             "memory ritual": new DialogueAction({

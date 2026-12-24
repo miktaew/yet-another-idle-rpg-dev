@@ -37,7 +37,7 @@ class AvailabilityComponent {
         this.hide_conditions = [hide_conditions];
         //if met, owner object is hidden from display
         //e.g. for hiding something when hero is TOO GOOD in some aspect
-        
+        //except they are currently ignored and not taken into account because it's a bit messy
 
         if(success_conditions?.length > 2) {
             throw new Error('Unlockables cannot have more than 2 sets of conditions for success!');

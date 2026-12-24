@@ -96,10 +96,11 @@
 
     - restructured a lot of code; dropped some inheritance in favour of composition;
         replaced all simple is_unlocked/is_finished values with Availability component, technically allowing display/start conditions on anything with them
-        (though it's not actually supported in many cases, as it wouldn't even make sense there)
+        (though it's not actually supported in many cases, as it wouldn't even make sense there);
     - conditions objects can now include:
         - having at least / at most a certain number of clears of a specified location
         - having finished / not-finished specified quests
+        - being in a specific location (useful for dialogues, since same NPC/interactable can be accessible in multiple locations)
     - implemented a mechanic of delayed rewards (does exactly what it sounds, rewards with a delay before being processed)
     - implemented a system of visual notifications for newly unlocked thingies
     - game actions can now have multiple success texts to choose from based on arbitrary logic
