@@ -1787,7 +1787,33 @@ const money_condition_sets = {
                 locks_lines: ["lap refuse", "lap refuse 2"],
                 display_conditions: {
                     location: "Private alcove",
-                }
+                },
+                branches_into: ["gods", "good", "world", "clergy"],
+                dialogue_return_text: "temple priest un-lap",
+            }),
+            "gods": new Textline({
+                name: "temple priest gods",
+                text: "temple priest gods answ",
+                is_unlocked: true,
+                is_branch_only: true,
+            }),
+            "good": new Textline({
+                name: "temple priest good",
+                text: "temple priest good answ",
+                is_unlocked: true,
+                is_branch_only: true,
+            }),
+            "world": new Textline({
+                name: "temple priest world",
+                text: "temple priest world answ",
+                is_unlocked: true,
+                is_branch_only: true,
+            }),
+            "clergy": new Textline({
+                name: "temple priest clergy",
+                text: "temple priest clergy answ",
+                is_unlocked: true,
+                is_branch_only: true,
             }),
         },
         actions: {

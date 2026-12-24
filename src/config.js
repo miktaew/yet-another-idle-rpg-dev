@@ -43,6 +43,12 @@ const config = {
 
     ui_element_for_enemy_display: "enemies_div",
     ui_element_for_hero_combat_display: "character_combat_management",
+
+
+    unarmed_armor_penalty: 1.1, //exponent
+    max_armor_penalty_multi: 4, //multiplier used instead of exponent, starting from the point they reach same value
+    unarmed_penalty_cap_point: 4**(1/(1.1-1)), //values are meant to be the ones from two properties above
+
 };
 
 

@@ -69,6 +69,7 @@ class Textline {
                 delayed_rewards = [],
                 branches_into = [],
                 branch_behavior = branch_behaviors.KEEP,
+                dialogue_return_text,
                 locks_lines = [], //for lines to be locked in >same< dialogue
                 //it's a simplified version of doing rewards: {locks: textlines: {...blah blah blah, values from it are actually autofilled in that form in a script at the end of this file
                 otherUnlocks,
@@ -90,6 +91,7 @@ class Textline {
         this.rewards = rewards || {};
         this.branches_into = branches_into;
         this.branch_behavior = branch_behavior; //obviously only used if branches_into is in use
+        this.dialogue_return_text = dialogue_return_text; //again, only used in branch, to quit it
 
         this.rewards = new Rewards(rewards);
         

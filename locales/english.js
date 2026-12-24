@@ -513,13 +513,63 @@ const dialogues = {
     "temple priest teach 3 answ": "It's cute how eager you are. But it might take time and the bench is hard, so how about...\n"
                                  +"*[She sits down, then gestures towards her lap, very clearly wanting you to use it as a pillow]*",
     "temple priest lap refuse": "I'm not doing that",
-    "temple priest lap refuse answ": "Suit yourself, I'm not teaching you anything without it, hmpf",
+    "temple priest lap refuse answ": "Suit yourself, I'm not teaching you anything without it, hmmmpf",
     "temple priest lap 2 refuse answ": "Wait, are you serious? You had no issue keeping your head on my lap throughout the whole memory ritual but now you refuse? "
-                                      +"Suit yourself, I'm not teaching you anything without it, hmpf",
-    "temple priest lap": "Alright",
-    "temple priest lap answ": "",
-    "mofu#temple priest lap answ": "",
-
+                                      +"Suit yourself, I'm not teaching you anything without it, hmmmpf",
+    "temple priest lap": "Lap pillow it is",
+    "temple priest lap answ": "*[You lay your head on priestess' soft lap and breath slowly. Her hand comes to gently fiddle with your hair]*",
+    "mofu#temple priest lap answ": "*[You lay your head on priestess' soft lap and breath slowly. Her hand comes to gently rest on top of your head, while her tail brushes "
+                                  +"against your back every now and then]*",
+    "temple priest gods": "What even are the gods?",
+    "temple priest gods answ": "My my, such basic questions are the most complicated. You should know the basics by now. They are beings that watch over us, desire our "
+                              +"commitment and reward it with boons and blessings. They are said to rule the fate itself, guiding the world to be peaceful in general, with no "
+                              +"significant bloodshed, be it by a tyrant with armies, or by a fallen adventurer who gained too much power, and well, those adventurers on the "
+                              +"very top are in fact quite powerful, enough to commit a terrific slaughter for sure, if any of them wished to and no one of similar capability "
+                              +"was there to stop them...\n"
+                              +"*[She pauses for a bit, fiddling with your hair again]*\n"
+                              +"The truth is, we don't really know what the gods are, not for certain. We know they are powerful beings that "
+                              +"don't exist on the physical plane. We assume they like being worshipped, but that's based on them giving something in exchange. "
+                              +"We assume they either exist in perfect harmony with each other or have some form of rule to prevent conflict, "
+                              +"since no god ever tried to gain dominance in the number "
+                              +"of worshippers and most of them don't seem to be jealous in any way. We are almost certain that their ability to interfere directly "
+                              +"is either non-existent or extremely limited, but it might as well be that they are powerful enough that when they do interfere, the entire "
+                              +"history is rewritten and no one is capable of noticing. That's just one of the possibilities though, it's impossible to know without asking them "
+                              +"personally, and I don't think I would believe anyone who claims to have done so.",
+    "temple priest good": "How do we know they are good?",
+    "temple priest good answ": "Oh my, that's almost heretical. Many will argue that the sole fact that people are even allowed to ask this question out loud is a proof that "
+                              +"at the very least gods are not 'evil', as one would expect a curse or something of that kind otherwise. Then there are those like Mother of "
+                              +"Mending, who will often cure all affliction in exchange for but a proper prayer. Would anyone call her evil? We also know that they do not "
+                              +"desire conflict in our world, sometimes even giving oracles to prevent it, though of course a war may still break out here and there. People "
+                              +"are faulty, after all. Are gods faulty? Who knows. I hope not, considering my choice of a lifestyle. I do believe that they want the best for us, "
+                              +"even if sometimes we fail to understand their plans, and sometimes it's simply that people choose differently than the gods would like.\n"
+                              +"*[She pokes your ear with a finger]*\n"
+                              +"Of course, it's not like they gave us a set of rules or something, the morality of our world is the making of people who live in it, and it "
+                              +"can change, for better or worse, while we don't even notice them, thinking that people a thousand years ago would have same approach to everything. "
+                              +"Maybe they liked the way of those times much better? Maybe they are gently guiding the way it changes towards the desirable results?",
+    "temple priest world": "Have they created our world?",
+    "temple priest world answ": "That's the belief. We know for sure they have at the very least been "
+                               +"responsible for world's current shape, so the question really is whether they are eternal beings or ones that have at some point "
+                               +"BECAME gods. If they are eternal, they may have created it, or they may have found it after it came into existence in some other way, "
+                               +"making it their domain afterwards. If they ascended to divinity, then that path is clearly closed from that point on, and maybe for the "
+                               +"better. You know the story of the Days of Avarice? It can be considered the creation myth, but it doesn't really answer whether the gods "
+                               +"existed before or ascended. We do know that they opposed a great evil at that time though. It's said that seas dried out, mountains turned "
+                               +"into flatlands and lakes were risen as mountains, with flames covering continents and clouds turning into gargantuan blocks of ice. It's "
+                               +"an ancient story, but supposed historical records still exist... Maybe that conflict is what birthed our world? And even if it technically didn't, "
+                               +"it surely made it the way it is now. If it were possible for a mortal to become a god or equal to a god, then wouldn't a repetition of Days of "
+                               +"Avarice be a risk we have to live with?",
+    "temple priest clergy": "Why worship them?",
+    "temple priest clergy answ": "Because people are thankful. I am thankful. The blessings, the boons, all in exchange for just a few minutes of your time and for some "
+                                +"words flowing from your heart. Even if the gods are truly indifferent and view us as no better than ants, I am still grateful.\n"
+                                +"*[She leans her face closer to you and while you cannot see her face, you have a feeling that she's smiling]*\n"
+                                +"Following that, it's only natural to want more people to embrace that feeling, to remember that there truly is someone who notices even "
+                                +"the most lonely of us. And in the worst case, that is if we are actually wrong and they simply do not care... well, is there anything "
+                                +"lost by serving them? Even priesthood, at least at low ranks, doesn't really require any changes in lifestyle, aside from a bit of "
+                                +"a pressure to be a good person that won't bring shame to the temple. Even then, I am far from holy in my behavior sometimes.\n"
+                                +"*[She does not bring up her mistake when you first asked for teachings. She doesn't need to.]*\n"
+                                +"That said, at the absolute least it's still a positive, right? Even if we are wrong and it's all useless, it still encourages the "
+                                +"best in us and in people around.",
+    "temple priest un-lap": "Get back up",
+    
     "town smith description": "The smith is a very short but bulky man, clearly a dwarf, wearing a leather smithing apron. He eyes you cautiously.",
     "town smith hi": "Hello",
     "town smith hi answ": "Hmpf, hello",
@@ -830,7 +880,7 @@ const dialogues = {
                            +"and then a few angry words. Sounds like this stupid chase ended with them escaping in the worst possible place and getting killed by some startled guards.",
     
 
-    
+    "default nevermind": "Nevermind",
 };
 
 const dialogues_for_interactables = {

@@ -233,7 +233,7 @@ const other_save_load_button = document.getElementById("import_other_save_button
 
 const export_button_tooltip = document.getElementById("export_button_tooltip");
 
-const default_dialogue_return_text = "Nevermind";
+const default_dialogue_return_text = "default nevermind";
 
 /**
  * general function for clearing HTML content of an element, for easier management if approach changes
@@ -4283,9 +4283,10 @@ function update_displayed_dialogue({npc_id, interactable_id, textlines, branchin
             }
         }
 
-        const backstep_dialogue_div = document.createElement("div");
 
-        insert_HTML(backstep_dialogue_div, "<i class='material-icons'>arrow_back</i> " + default_dialogue_return_text);
+        const backstep_dialogue_div = document.createElement("div");
+        const dialogue_return_text = translate(dialogue.textlines[branching_textline].dialogue_return_text || default_dialogue_return_text);
+        insert_HTML(backstep_dialogue_div, "<i class='material-icons'>arrow_back</i> " + dialogue_return_text);
         backstep_dialogue_div.classList.add("backstep_dialogue_button");
         backstep_dialogue_div.setAttribute("onclick", `remove_from_content_stack("${content_stack_removal_options.TOP}")`);
 
