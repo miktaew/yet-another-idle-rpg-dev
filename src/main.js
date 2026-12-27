@@ -97,6 +97,7 @@ import { end_activity_animation,
          add_achievement_to_display,
          sort_displayed_achievements,
          dialogue_div_to_talkable,
+         start_game_action_display,
         } from "./display.js";
 import { update_displayed_fighters_stats, update_displayed_health_of_fighter, } from "./ui/combat_display.js";
 import { compare_game_version, crafting_tags_to_skills, get_component_name, is_a_older_than_b, get_item_mapping, random_range, skill_consumable_tags, rtp, write_availability_status, npc_key_mapping } from "./misc.js";
@@ -860,11 +861,13 @@ function start_game_action(action_key, event) {
 
     if(current_dialogue_source.type === "npc") {
         add_to_content_stack({content_type:"action", data: {npc_id: current_dialogue_source.id, action_key: action_key}});
+        start_game_action_display({npc_id: current_dialogue_source.id, action_key: action_key});
     } else if(current_dialogue_source.type === "interactable") {
         add_to_content_stack({content_type:"action", data: {interactable_id: current_dialogue_source.id, action_key: action_key}});
+        start_game_action_display({interactable_id: current_dialogue_source.id, action_key: action_key});
+    } else {
+        start_game_action_display({action_key: action_key});
     }
-
-    //start_game_action_display(selected_action);
 
     if(!game_action.canBeStarted(get_context())) {
         finish_game_action({action_key, conditions_status: -1, dialogue_source: current_dialogue_source});
@@ -939,7 +942,7 @@ function finish_game_action({action_key, conditions_status, dialogue_source}){
 
     let action;
     let dialogue_id;
-    let dialogue = dialogue_source ? get_current_dialogue(dialogue_source) : null;
+    let dialogue = dialogue_source.id ? get_current_dialogue(dialogue_source) : null;
     if(dialogue) {
         action = dialogue.actions[action_key];
         dialogue_id = dialogue.id;
@@ -1034,7 +1037,11 @@ function end_game_action() {
     end_activity_animation();
     stop_game_action_interval();
     current_game_action = null;
-    remove_from_content_stack(content_stack_removal_options.TOP);
+    if(current_dialogue_source.id) {
+        remove_from_content_stack(content_stack_removal_options.TOP);
+    } else {
+        change_location({location_id: current_location.id, skip_travel_time: true});
+    }
 }
 
 /**
@@ -1110,9 +1117,10 @@ function unlock_action(action_data) {
             
         if(!action_data.skip_message) {
             let message = "";
+            console.log(action_data.action)
             if(action_data.location) {
-                if(locations[action_data.location].actions[action_data.action.action_id].unlock_text) {
-                    message = locations[action_data.location].actions[action_data.action.action_id].unlock_text+":\n";
+                if(action_data.action.unlock_text) {
+                    message = action_data.action.unlock_text+":\n";
                     log_message(message + `Unlocked action "${action_data.action.action_name}" in location "${action_data.location}"`, "activity_unlocked");
                 }
             } else if(action_data.dialogue) {
@@ -1676,6 +1684,12 @@ function process_rewards({rewards = {}, source_type, source_name, is_first_clear
                             location_key: rewards.locks.actions[i].location,
                             action_key: rewards.locks.actions[i].action
                         });
+            }
+        }
+        if(rewards.locks.recipes) {
+            for(let i = 0; i < rewards.locks.recipes.length; i++) {
+                const locked = rewards.locks.recipes[i];
+                recipes[locked.category][locked.subcategory][locked.recipe_id].setFinished();
             }
         }
     }

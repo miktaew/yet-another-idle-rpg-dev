@@ -1266,6 +1266,17 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
         is_unlocked: false,
     });
 
+    smelting_recipes.items["Steel ingot"] = new ItemRecipe({
+        name: "Steel ingot",
+        recipe_type: "material",
+        materials: [{material_id: "Iron ore", count: 5}, {material_id: "Atratan ore", count: 2}, {material_type: "coal", count: 1}],
+        result: {result_id: "Steel ingot", count: 1},
+        success_chance: [0.3,1],
+        recipe_level: [10,20],
+        recipe_skill: "Smelting",
+        is_unlocked: false,
+    });
+
     smelting_recipes.items["Raw Glass"] = new ItemRecipe({
         name: "Raw Glass",
         is_unlocked: false,

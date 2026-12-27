@@ -148,7 +148,9 @@ class Rewards {
                     dialogue_key: String
 
                 }
-
+            ],
+            recipes: [ //for when a better recipe is unlocked; recipes for unique items should use locks_itself property instead of this
+                {category, subcategory, recipe_id}
             ]
         }
         */
@@ -189,7 +191,7 @@ const reward_keys = [
     "textlines", "traders", "xp", "active_effects", "progress_timer", "achievements", "purge_debuffs",
 ];
 const special_keys = ["required_clear_count", "chance"];
-const lock_keys = ["actions", "locations", "npcs", "quests", "textlines"];
+const lock_keys = ["actions", "locations", "npcs", "quests", "textlines", "recipes"];
 
 function warn_about_unread_reward_keys(rewards, source_type, source_name) {
     const where = source_name ? ` (${source_type} "${source_name}")` : "";

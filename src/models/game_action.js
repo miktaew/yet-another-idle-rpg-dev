@@ -71,7 +71,6 @@ class GameAction{
         this.tags = data.tags || {};
 
         this.#availability = new AvailabilityComponent({...data, repeatable: data.repeatable ?? false});
-        availabilities["action"][this.action_id] = this.getAvailabilityComponent();
         game_actions.push(this);
     }
 

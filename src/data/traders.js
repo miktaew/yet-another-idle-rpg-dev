@@ -55,6 +55,11 @@ const traders = {};
         is_unlocked: true,
         profit_margin: 20,
     });
+    traders["town smith"] = new TraderComponent({
+        inventory_template: "Blacksmith",
+        is_unlocked: false,
+        profit_margin: 20,
+    });
 })();
 
 

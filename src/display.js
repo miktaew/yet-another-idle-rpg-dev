@@ -4465,6 +4465,7 @@ function start_game_action_display({npc_id, interactable_id, action_key}) {
     } else {
         action = current_location.actions[action_key];
     }
+
     const action_status_div = document.createElement("div");
     action_status_div.innerText = action.action_text;
     action_status_div.id = "action_status_div";

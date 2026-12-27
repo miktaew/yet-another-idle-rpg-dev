@@ -589,6 +589,11 @@ const dialogues = {
     "town smith trade answ": "Just ask the one outside... Fine. I always have a bunch of unused components around, might as well sell them",
     "town smith teach 1": "Could you teach me something?",
     "town smith teach 1 answ": "Teach you? Why would I waste my time on some amateur? But if you think you can impress me enough, you can use the spare anvil over there.",
+    "town smith test 1": "Go to the anvil and try to impress the smith somehow",
+    "town smith test 1 not": "You give up before you even start. Your knowledge of forging is so basic that no ammount of creativity or willpower could help you here, "
+                            +"you just need more practical experience first.",
+    "town smith test 1 loss": "You try your best, but soon it's clear that it is a total failure, not even worth showing to the smith",
+
     //SWAMPCHIEF
     "swampchief description 1": "Looking around the encampment, you see a large hut framed by banners and lit torches. You approach the hut, calling out in greeting, but getting no response. "
                             +"As you step closer, you see a large man in thick scaly armor wielding a great trident emerge. He points the trident at you as he takes a firm stance.",

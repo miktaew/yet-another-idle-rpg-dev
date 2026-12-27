@@ -1556,7 +1556,6 @@ There's another gate on the wall in front of you, but you have a strange feeling
             return noises;
         },
         npcs: [
-            "townSmith",
             "resourceTrader",
             "weaponTrader",
             "armorTrader",
@@ -1565,6 +1564,22 @@ There's another gate on the wall in front of you, but you have a strange feeling
     });
     locations["Town square"].connected_locations.push(
         {location: locations["Artisans' quarter"], travel_time: 30},
+    );
+
+    locations["Smithy"] = new SafeLocation({
+        connected_locations: [{location: locations["Artisans' quarter"], travel_time: 5}],
+        description: "A smithy nested among taller buildings, with some free space on both sides as if to prevent the risk of fire spreading if something goes wrong. Sounds of "
+                    +"work are a constant thing here, and blazing flames cause the temperature to be quite high",
+        name: "Smithy",
+        npcs: ["townSmith"],
+        is_unlocked: true,
+        is_under_roof: true,
+        temperature_modifier: 6,
+        temperature_range_modifier: 0.1,
+    });
+
+    locations["Artisans' quarter"].connected_locations.push(
+        {location: locations["Smithy"], travel_time: 5},
     );
 
     locations["Dungeon entrance"] = new SafeLocation({
@@ -4189,6 +4204,51 @@ You almost muster the courage to venture in, but hesitate at the last moment`],
             },
         }),
     };
+    locations["Smithy"].actions = {
+        "first test": new GameAction({
+            action_id: "first test",
+            is_unlocked: false,
+            starting_text: "Try to impress the smith",
+            description: "Swing your hammer a bit",
+            action_text: "Forging...",
+            failure_texts: {
+                unable_to_begin: ["town smith test 1 not"],
+                conditional_loss: ["town smith test 1 loss"],
+            },
+            success_texts: ["town smith test 1 bad", "town smith test 1 average", "town smith test 1 good"],
+            getSuccessText: function(context) {
+                if(context.character.getTotalSkillLevel("Forging") > 26) {
+                    return this.success_texts[2];
+                } else if(context.character.getTotalSkillLevel("Forging") > 17){
+                    return this.success_texts[1];
+                } else {
+                    return this.success_texts[0];
+                }
+            },
+            start_conditions: {
+                skills: {
+                    "Forging": 8,
+                }
+            },
+            success_conditions: [
+                {
+                    skills: {
+                        "Forging": 8,
+                    }
+                },
+                {
+                    skills: {
+                        "Forging": 15,
+                    }
+                }
+            ],
+            attempt_duration: 30,
+            success_chances: [0.1,1],
+            rewards: {
+                textlines: [{dialogue: "town smith", lines: ["teach 2"]}],
+            },
+        }),
+    }
 
 })();
 
@@ -4200,6 +4260,12 @@ You almost muster the courage to venture in, but hesitate at the last moment`],
 
             availabilities["activity"][location_key+":"+activity_key] = locations[location_key].activities[activity_key].getAvailabilityComponent();
         });
+        Object.keys(locations[location_key].actions || {}).forEach(action_key => {
+            locations[location_key].actions[action_key].action_id = action_key;
+
+            availabilities["action"][location_key+"-"+action_key] = locations[location_key].actions[action_key].getAvailabilityComponent();
+        });
+
         locations[location_key].id = location_key;
     });
 })();

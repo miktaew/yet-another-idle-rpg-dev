@@ -5,6 +5,7 @@ import DialogueAction from "../models/dialogue_action.js";
 import {DialogueComponent, Textline} from "../components/dialogue_component.js";
 import { Rewards } from "../rewards.js";
 import { branch_behaviors } from "../enums.js";
+import { availabilities } from "./component_references.js";
 
 const dialogues = {};
 
@@ -992,78 +993,59 @@ const money_condition_sets = {
                 text: "town smith hi answ",
                 rewards: {
                     textlines: [{dialogue: "town smith", lines: ["teach 1", "trade", "how"]}],
-                }
+                },
+                locks_lines: ["hi"],
             }),
             "how": new Textline({
                 name: "town smith how",
                 text: "town smith how answ",
+                is_unlocked: false,
             }),
             "trade": new Textline({
                 name: "town smith trade",
                 text: "town smith trade answ",
-                rewards: {
+                rewards: new Rewards({
                     traders: [{trader: "town smith"}],
-                }
+                }),
+                is_unlocked: false,
+                locks_lines: ["trade"],
             }),
             "teach 1": new Textline({
                 name: "town smith teach 1",
                 text: "town smith teach 1 answ",
-                rewards: {
-                    actions: [{dialogue: "town smith", action: "first test"}],
-                },
+                rewards: new Rewards({
+                    actions: [{location: "Smithy", action: "first test"}],
+                }),
+                is_unlocked: false,
+                locks_lines: ["teach 1"],
             }),
+            "test result": new Textline({
+                name: "town smith test result",
+                text: "town smith test result answ",
+                rewards: new Rewards({
+                    
+                }),
+                is_unlocked: false,
+                locks_lines: ["test result"],
+            }),
+
             "teach 2": new Textline({
                 name: "town smith teach 2",
                 text: "town smith teach 2 answ",
-                rewards: {
-                    //steel recipe?
-                },
+                rewards: new Rewards({
+                    recipes: [
+                        {category: "smelting", subcategory: "items", recipe_id: "Steel ingot"},
+                    ],
+                    locks: {
+                        recipes: [
+                            {category: "smelting", subcategory: "items", recipe_id: "Steel ingot (inefficient)"},
+                        ],
+                    }
+                }),
+                is_unlocked: false,
+                locks_lines: ["teach 2"],
             }),
         },
-        actions: {
-            "first test": new DialogueAction({
-                action_id: "first test",
-                starting_text: "town smith test 1",
-                description: "",
-                action_text: "",
-                failure_texts: {
-                    unable_to_begin: ["town smith test 1 not"],
-                    conditional_loss: ["town smith test 1 loss"],
-                },
-                success_texts: ["town smith test 1 bad", "town smith test 1 average", "town smith test 1 good"],
-                getSuccessText: function(context) {
-                    if(context.character.getTotalSkillLevel("Forging") > 26) {
-                        return this.success_texts[2];
-                    } else if(context.character.getTotalSkillLevel("Forging") > 17){
-                        return this.success_texts[1];
-                    } else {
-                        return this.success_texts[0];
-                    }
-                },
-                start_conditions: {
-                    skills: {
-                        "Forging": 8,
-                    }
-                },
-                success_conditions: [
-                    {
-                        skills: {
-                            "Forging": 8,
-                        }
-                    },
-                    {
-                        skills: {
-                            "Forging": 15,
-                        }
-                    }
-                ],
-                attempt_duration: 0,
-                success_chances: [0.1,1],
-                rewards: {
-                    textlines: [{dialogue: "town smith", lines: ["teach 2"]}],
-                },
-            }),
-        }
     });
 
     dialogues["suspicious man"] = new DialogueComponent({
@@ -3169,16 +3151,25 @@ const money_condition_sets = {
                     }
                 }),
             }),
-            "pray": new Textline({
-                name: "altar 2 pray",
-                text: "altar 2 pray answ",
+        },
+        actions: {
+            "pray": new DialogueAction({
+                action_id: "pray",
+                is_unlocked: true,
+                repeatable: true,
+                starting_text: "altar 2 pray",
+                description: "",
+                action_text: "",
+                success_text: "altar 2 pray answ",
+                attempt_duration: 0,
+                success_chances: [1],
                 rewards: new Rewards({
                     active_effects: {
                         "Blessing of speed": 30,
                     }
                 }),
             }),
-        },
+        }
     });
     dialogues["altar 3"] = new DialogueComponent({
         name: "altar 3",
@@ -3259,16 +3250,25 @@ const money_condition_sets = {
                     }
                 }),
             }),
-            "pray": new Textline({
-                name: "altar 4 pray",
-                text: "altar 4 pray answ",
+        },
+        actions: {
+            "pray": new DialogueAction({
+                action_id: "pray",
+                is_unlocked: true,
+                repeatable: true,
+                starting_text: "altar 4 pray",
+                description: "",
+                action_text: "",
+                success_text: "altar 4 pray answ",
+                attempt_duration: 0,
+                success_chances: [1],
                 rewards: new Rewards({
                     active_effects: {
                         "Blessing of protection": 30,
                     }
                 }),
             }),
-        },
+        }
     });
     dialogues["altar 5"] = new DialogueComponent({
         name: "altar 5",
@@ -3329,9 +3329,18 @@ const money_condition_sets = {
                     purge_debuffs: true,
                 }),
             }),
-            "pray": new Textline({
-                name: "altar 5 pray",
-                text: "altar 5 pray answ",
+        },
+        actions: {
+            "pray": new DialogueAction({
+                action_id: "pray",
+                is_unlocked: true,
+                repeatable: true,
+                starting_text: "altar 5 pray",
+                description: "",
+                action_text: "",
+                success_text: "altar 5 pray answ",
+                attempt_duration: 0,
+                success_chances: [1],
                 rewards: new Rewards({
                     active_effects: {
                         "Blessing of healing": 30,
@@ -3339,7 +3348,7 @@ const money_condition_sets = {
                     purge_debuffs: true,
                 }),
             }),
-        },
+        }
     });
     dialogues["altar 6"] = new DialogueComponent({
         name: "altar 6",
@@ -3396,23 +3405,32 @@ const money_condition_sets = {
                     }
                 }),
             }),
-            "pray": new Textline({
-                name: "altar 6 pray",
-                text: "altar 6 pray answ",
+        },
+        actions: {
+            "pray": new DialogueAction({
+                action_id: "pray",
+                is_unlocked: true,
+                repeatable: true,
+                starting_text: "altar 6 pray",
+                description: "",
+                action_text: "",
+                success_text: "altar 6 pray answ",
+                attempt_duration: 0,
+                success_chances: [1],
                 rewards: new Rewards({
                     active_effects: {
                         "Blessing of strength": 30,
-                    }
+                    },
                 }),
             }),
-        },
+        }
     });
 })();
 
 //setup ids in case they might be needed for something
 Object.keys(dialogues).forEach(dialogue_key => {
     const dial = dialogues[dialogue_key];
-    dialogues[dialogue_key].id = dialogue_key;
+    dial.id = dialogue_key;
 
     Object.keys(dial.textlines).forEach(textline_key => {
         const textline = dial.textlines[textline_key];
@@ -3422,6 +3440,12 @@ Object.keys(dialogues).forEach(dialogue_key => {
             }
             textline.rewards.locks.textlines[dialogue_key].push(...textline.locks_lines);
         }
+    });
+
+    Object.keys(dial.actions || {}).forEach(action_key => {
+        dial.actions[action_key].action_id = action_key;
+
+        availabilities["action"][dialogue_key+"-"+action_key] = dial.actions[action_key].getAvailabilityComponent();
     });
 });
 
