@@ -126,9 +126,10 @@ const dialogues = {
     "craftsman leave": "I'm not interested.",
     "craftsman leave answ": "Ahh, I see. Maybe some other time then, when you change your mind, hmm?",
     "craftsman remind 1": "Could you remind me how to create equipment for myself?",
-    "craftsman remind 1 answ":  "Ahh, of course. Unless you are talking about something simple like basic clothing, then you will first need to create components that can then be assembled together. "+
-            "For weapons, you generally need a part that you use to hit an enemy and a part that you hold in your hand. For armor, you will need some actual armor and then something softer to wear underneath, "+
-            "which would mostly mean some clothes.",
+    "craftsman remind 1 answ":  "Ahh, of course. Unless you are talking about something simple like basic clothing, then you will first need to create components "
+                               +"that can then be assembled together. For weapons, you generally need a part that you use to hit an enemy and a part that you hold "
+                               +"in your hand. For armor, you will need some actual armor and then something softer to wear underneath, "
+                               +"which would mostly mean some clothes.",
     "craftsman remind 2": "Could you remind me how to improve my creations?",
     "craftsman remind 2 answ": "Ahh, that's simple, you just need more experience. This alone will be a great boon to your efforts. For equipment, you might also want to start with better components. "+
             "After all, even with the most perfect assembling you can't turn a bent blade into a legendary sword.",
@@ -139,7 +140,16 @@ const dialogues = {
     "craftsman about guard": "So what's the story of that village guard girl?",
     "craftsman about guard answ": "Ahhh, our little warrioress... She once wanted to be an adventurer, but I believe it didn't work out for her. Hard work is not enough when talent is lacking nor can it allow one to conquer fate, I'm afraid. Still, she's a good girl and keeps us safe now.",
     "mofu#craftsman about guard answ": "Ahhh, our fierce she-wolf... She once wanted to be an adventurer, but I believe it didn't work out for her. Hard work is not enough when talent is lacking nor can it allow one to conquer fate. Still, she's a good girl and keeps us safe now.",
-    
+    "craftsman about craftsman": "Can you tell me about yourself",
+    "craftsman about craftsman answ": "Ahhh, a curious youngster, aren't you? There is not much to say about someone like me. My whole life was just crafting this, "
+                                     +"crafting that, and so on. I have never mastered a single field, which I do regret still, but on the other hand, I am convinced that "
+                                     +"my outlook on crafting benefited a lot, not being stuck to rigid rules. My imagination is still very sharp as well, despite my age.",
+    "craftsman gauntlets": "I came in possession of these nice gauntlets and I've been thinking on how to upgrade them...",
+    "craftsman gauntlets answ": "Ooooh, interesting. Not a weapon in a normal sense, very peculiar. Mhm, yes. The answer is violence. Or maybe the question is violence and the "
+                               +"answer is yes? I don't remember how the saying went... Either way, add something sharp. Maybe you could turn some sharp bear claws into nice "
+                               +"spikes? And once that is done, some additional metal plates for an even heavier punch. But you will want high quality metal for that... "
+                               +"Oh, how great it would go with some black steel.",
+
     //VILLAGE GUARD
     "guard description": "You see a woman in a set of light armor, with a spear in her hand and two daggers on her belt. There's a scar across her face. She's got her hair in a wolfcut.",
     "mofu#guard description": "You see a tall woman in light armor, with a spear in her hand and two daggers on her belt. "

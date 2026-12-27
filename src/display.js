@@ -435,7 +435,6 @@ function create_item_tooltip_content({item, options={}, is_trade = false}) {
 
     //different function used depending if its in trade (oh the horror...)
     const value_function = is_trade?"getValue":"getBaseValue";
-    
     item_tooltip = `<b>${item.getName()}</b>`;
     if(item.description) {
         item_tooltip += `<br>${item.description}`;
@@ -2383,7 +2382,7 @@ function create_location_choices({location, category, is_combat = false}) {
         }
     } else if (category === "work") {
         Object.keys(location.activities).forEach(key => {
-            if(!activities[location.activities[key].activity_name]?.isUnlocked() 
+            if(!activities[location.activities[key].activity_name]?.canBeDisplayed(get_context()) 
                 || !location.activities[key]?.canBeDisplayed(get_context()) 
                 || activities[location.activities[key].activity_name].type !== "JOB") 
             {
@@ -2961,6 +2960,7 @@ function add_crafting_recipe_to_display({ category, subcategory, recipe_id }) {
     }
 
     const recipe = recipes[category][subcategory][recipe_id];
+
     if(!recipe.canBeDisplayed(get_context())) {
         return;
     }
@@ -3210,7 +3210,7 @@ function update_item_recipe_tooltips() {
         Object.keys(recipes[recipe_category]).forEach(recipe_subcategory => {
             if(recipe_subcategory === "items") {
                 Object.keys(recipes[recipe_category][recipe_subcategory]).forEach(recipe => {
-                    if(recipes[recipe_category][recipe_subcategory][recipe].isUnlocked()){
+                    if(recipes[recipe_category][recipe_subcategory][recipe].canBeDisplayed(get_context())){
                         update_recipe_tooltip({category: recipe_category, subcategory: "items", recipe_id: recipe});
                     }
                 });

@@ -313,7 +313,7 @@ const money_condition_sets = {
                 is_unlocked: false,
                 locks_lines: ["bridge materials", "bridge finished"],
                 rewards: {
-                    //todo: rep from task
+                    //rep is from task
                     money: 4000,
                     textlines: [{dialogue: "village elder", lines: ["other work 3"]}],
                     quest_progress: [
@@ -524,7 +524,7 @@ const money_condition_sets = {
                 name: "craftsman hello",
                 text: "craftsman hello answ",
                 rewards: {
-                    textlines: [{dialogue: "old craftsman", lines: ["learn", "leave", "about guard"]}],
+                    textlines: [{dialogue: "old craftsman", lines: ["learn", "leave", "about guard", "about craftsman"]}],
                 },
                 locks_lines: ["hello"],
             }),
@@ -544,13 +544,42 @@ const money_condition_sets = {
                 text: "craftsman leave answ",
                 is_unlocked: false,
             }),
+
+            "about craftsman": new Textline({
+                name: "craftsman about craftsman",
+                text: "craftsman about craftsman answ",
+                is_unlocked: false,
+                locks_lines: ["about craftsman"],
+                rewards: {
+                    textlines: [{dialogue: "old craftsman", lines: ["gauntlets"]}],
+                },
+            }),
+            "gauntlets": new Textline({
+                name: "craftsman gauntlets",
+                text: "craftsman gauntlets answ",
+                is_unlocked: false,
+                locks_lines: ["gauntlets"],
+                rewards: new Rewards({
+                    recipes: [
+                        {category: "crafting", subcategory: "items", recipe_id: "Spiked metal gauntlets"},
+                    ]
+                }),
+                display_conditions: {
+                    items_by_id: {
+                        "Metal gauntlets": {
+                            count: 1,
+                            remove: false,
+                        }
+                    }
+                }
+            }),
             
             "remind1": new Textline({
                 name: "craftsman remind 1",
                 text: "craftsman remind 1 answ",
                 is_unlocked: false,
                 rewards: {
-                    textlines: [{dialogue: "old craftsman", lines: ["remind4"]}],
+                    textlines: [{dialogue: "old craftsman", lines: ["remind4", "about craftsman"]}],
                 },
             }),
             "remind2": new Textline({
@@ -558,7 +587,7 @@ const money_condition_sets = {
                 text: "craftsman remind 2 answ",
                 is_unlocked: false,
                 rewards: {
-                    textlines: [{dialogue: "old craftsman", lines: ["remind4"]}],
+                    textlines: [{dialogue: "old craftsman", lines: ["remind4", "about craftsman"]}],
                 },
             }),
             "remind3": new Textline({
@@ -566,13 +595,16 @@ const money_condition_sets = {
                 text: "craftsman remind 3 answ",
                 is_unlocked: false,
                 rewards: {
-                    textlines: [{dialogue: "old craftsman", lines: ["remind4"]}],
+                    textlines: [{dialogue: "old craftsman", lines: ["remind4", "about craftsman"]}],
                 },
             }),
             "remind4": new Textline({
                 name: "craftsman remind 4",
                 text: "craftsman remind 4 answ",
                 is_unlocked: false,
+                rewards: {
+                    textlines: [{dialogue: "old craftsman", lines: ["about craftsman"]}],
+                },
             }),
             "about guard": new Textline({
                 name: "craftsman about guard",

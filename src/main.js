@@ -2717,6 +2717,11 @@ function use_recipe(target, ammount_wanted_to_craft = 1) {
                     update_item_recipe_visibility();
                     update_item_recipe_tooltips();
                 }
+
+                if(selected_recipe.rewards) {
+                    process_rewards({rewards: selected_recipe.rewards});
+                    create_displayed_crafting_recipes();
+                }
                 
                 if(leveled) {
                     //reload all recipe tooltips of matching category, except it's kinda pointless if reload happens anyway?

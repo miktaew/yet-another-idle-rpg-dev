@@ -8,6 +8,7 @@ import { game_options } from "./main.js";
 import { availabilities, availability_havers } from "./data/component_references.js";
 import AvailabilityComponent from "./components/availability_component.js";
 import { config } from "./config.js";
+import { Rewards } from "./rewards.js";
 
 availabilities["recipe"] = {};
 
@@ -55,6 +56,7 @@ class Recipe {
         recipe_level = [1,1],
         recipe_skill,
         locks_itself,
+        rewards,
         scale_results = true, //only matters for recipes rewarding multiple of an item, checked in use_recipe to scale result count with skill;
                               //false will mean that recipe can only succeed or fail, true will mean it can succeed partially
     }) {
@@ -62,7 +64,6 @@ class Recipe {
         this.id = id;
 
         this.#availability = new AvailabilityComponent({is_unlocked});
-        availabilities["recipe"][this.id] = this.#availability;
         this.recipe_type = recipe_type;
         this.result = result;
         this.scale_results = scale_results;
@@ -71,6 +72,7 @@ class Recipe {
         this.recipe_skill = recipe_skill;
         this.quality_precision = config.item_crafting_quality_precision;
         this.locks_itself = locks_itself;
+        this.rewards = rewards;
     }
 
     getAvailabilityComponent() {
@@ -114,8 +116,10 @@ class ItemRecipe extends Recipe {
         recipe_level,
         recipe_skill,
         success_chance = [1,1],
+        locks_itself,
+        rewards,
     }) {
-        super({name, id, is_unlocked, recipe_type, result, getResult, recipe_level, recipe_skill});
+        super({name, id, is_unlocked, recipe_type, result, getResult, recipe_level, recipe_skill, locks_itself, rewards});
         this.materials = materials;
         this.success_chance = success_chance;
         if(this.success_chance[0]==0){
@@ -943,6 +947,39 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
         ],
         item_type: "Cape",
         recipe_skill: "Crafting",
+    });
+
+    crafting_recipes.items["Spiked metal gauntlets"] = new ItemRecipe({
+        name: "Spiked metal gauntlets",
+        materials: [
+            {material_id: "Metal gauntlets", count: 1},
+            {material_id: "Sharp bear claw", count: 8},
+        ],
+        result: {result_id: "Spiked metal gauntlets", count: 1},
+        success_chance: [1,1],
+        locks_itself: true,
+        is_unlocked: false,
+        rewards: new Rewards({
+            recipes: [
+                {category: "crafting", subcategory: "items", recipe_id: "Fists of Justice"},
+            ]
+        }),
+        recipe_skill: "Crafting",
+        recipe_level: [15,20],
+    });
+
+    crafting_recipes.items["Fists of Justice"] = new ItemRecipe({
+        name: "Fists of Justice",
+        materials: [
+            {material_id: "Spiked metal gauntlets", count: 1},
+            {material_id: "Black steel ingot", count: 4},
+        ],
+        result: {result_id: "Fists of Justice", count: 1},
+        success_chance: [1,1],
+        is_unlocked: false,
+        locks_itself: true,
+        recipe_skill: "Crafting",
+        recipe_level: [20,30],
     });
 })();
 
@@ -2248,7 +2285,9 @@ const recipes = {
 Object.keys(recipes).forEach(recipe_category => {
     Object.keys(recipes[recipe_category]).forEach(recipe_subcategory => {
         Object.keys(recipes[recipe_category][recipe_subcategory]).forEach(recipe_key => {
-            recipes[recipe_category][recipe_subcategory][recipe_key].id = recipe_key;
+            const recipe = recipes[recipe_category][recipe_subcategory][recipe_key];
+            recipe.id = recipe_key;
+            availabilities["recipe"][recipe_category + "-" + recipe_subcategory + "-" + recipe_key] = recipe.getAvailabilityComponent();
         });
     });
 });

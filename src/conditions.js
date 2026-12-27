@@ -29,24 +29,22 @@
         hero_level: Number //required hero level
 
         items_by_id: 
-        [
-            {
-                "item_id": {
-                    count: Number,
-                    remove: Boolean
-            }
-        ],
+        {
+            "item_id": {
+                count: Number,
+                remove: Boolean
+        },
 
         tools_by_slot: [
             
-        ]
+        ],
 
         location_clears: {
             location_key: {
                 at_least: Number,
                 at_most: Number
             }
-        }
+        },
 
         location: String //for things like dialogues, because NPC can be assigned to multiple locations
 

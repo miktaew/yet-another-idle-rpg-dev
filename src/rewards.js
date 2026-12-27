@@ -106,12 +106,12 @@ class Rewards {
         /*
         [
             {
-                item: String //item key
+                item: String //item id
                 count: Number //item count
                 quality: //item quality, skipped if it's not gear/component/fish
             }
             //OR
-            String // item key; 
+            String // item id; 
             // just that, count will be defaulted to 1; can be mixed, e.g. items: ["Fresh bread", {item: "Stale bread", count:5 }]
             
             semi-important: rewards listed as strings instead of objects will never be grouped in display, applies also to what's defined in mixed rewards
