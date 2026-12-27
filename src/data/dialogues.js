@@ -1019,33 +1019,79 @@ const money_condition_sets = {
                 is_unlocked: false,
                 locks_lines: ["teach 1"],
             }),
-            "test result": new Textline({
-                name: "town smith test result",
-                text: "town smith test result answ",
-                rewards: new Rewards({
-                    
-                }),
-                is_unlocked: false,
-                locks_lines: ["test result"],
-            }),
 
             "teach 2": new Textline({
+                //unlocked by action in Smithy
                 name: "town smith teach 2",
                 text: "town smith teach 2 answ",
                 rewards: new Rewards({
-                    recipes: [
-                        {category: "smelting", subcategory: "items", recipe_id: "Steel ingot"},
-                    ],
-                    locks: {
-                        recipes: [
-                            {category: "smelting", subcategory: "items", recipe_id: "Steel ingot (inefficient)"},
-                        ],
-                    }
+                    actions: [{dialogue: "town smith", action: "pay fee"}],
                 }),
                 is_unlocked: false,
                 locks_lines: ["teach 2"],
             }),
+            "teach 3": new Textline({
+                name: "town smith teach 3",
+                text: "town smith teach 3 answ",
+                rewards: new Rewards({
+                    recipes: [
+                        {category: "smelting", subcategory: "items", recipe_id: "Steel ingot"},
+                    ],
+                    textlines: [{dialogue: "town smith", lines: ["work", "teach 4"]}],
+                    locks: {
+                        recipes: [
+                            {category: "smelting", subcategory: "items", recipe_id: "Steel ingot (inefficient)"},
+                        ],
+                    },
+                }),
+                is_unlocked: false,
+                locks_lines: ["teach 3"],
+            }),
+            "work": new Textline({
+                name: "town smith work",
+                text: "town smith work answ",
+                rewards: new Rewards({
+                    activities: [{location: "Smithy", activity: "forge work"}],
+                }),
+                is_unlocked: false,
+                locks_lines: ["work"],
+            }),
+            "teach 4": new Textline({
+                name: "town smith teach 4",
+                text: "town smith teach 4 answ",
+                rewards: new Rewards({
+                    actions: [{location: "Smithy", action: "second test"}], //todo!
+                }),
+                is_unlocked: false,
+                locks_lines: ["teach 4"],
+            }),
         },
+        actions: {
+            "pay fee": new DialogueAction({
+                action_id: "pay fee",
+                is_unlocked: false,
+                starting_text: "town smith fee",
+                description: "",
+                action_text: "",
+                success_text: "town smith fee answ",
+                display_conditions: {
+                    money: {
+                        number: 10000
+                    },
+                },
+                success_conditions: [{
+                    money: {
+                        number: 10000,
+                        remove: true,
+                    },
+                }],
+                attempt_duration: 0,
+                success_chances: [1],
+                rewards: {
+                    textlines: [{dialogue: "town smith", lines: ["teach 3"]}],
+                },
+            }),
+        }
     });
 
     dialogues["suspicious man"] = new DialogueComponent({

@@ -726,8 +726,8 @@ inventory_templates["Blacksmith"] =
 [
     new TradeItemGroup({
         items: [
-            new TradeItem({item_name: "Short steel blade", count: [1, 3], quality: [110, 150], chance: 0.7}),
-            new TradeItem({item_name: "Long steel blade", count: [1, 3], quality: [110, 150], chance: 0.7}),
+            new TradeItem({item_name: "Steel short blade", count: [1, 3], quality: [110, 150], chance: 0.7}),
+            new TradeItem({item_name: "Steel long blade", count: [1, 3], quality: [110, 150], chance: 0.7}),
             new TradeItem({item_name: "Steel hammer head", count: [1, 3], quality: [110, 150], chance: 0.7}),
             new TradeItem({item_name: "Steel axe head", count: [1, 3], quality: [110, 150], chance: 0.7}),
 
@@ -748,8 +748,8 @@ inventory_templates["Blacksmith"] =
     new TradeItemGroup({
         start_conditions: item_conditions.registered_adventurer,
         items: [
-            new TradeItem({item_name: "Short black iron blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
-            new TradeItem({item_name: "Long black iron blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
+            new TradeItem({item_name: "Black iron short blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
+            new TradeItem({item_name: "Black iron long blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
             new TradeItem({item_name: "White iron hammer head", count: [1, 3], quality: [110, 150], chance: 0.5}),
             new TradeItem({item_name: "White iron axe head", count: [1, 3], quality: [110, 150], chance: 0.5}),
 
@@ -769,8 +769,8 @@ inventory_templates["Blacksmith"] =
     new TradeItemGroup({
         start_conditions: item_conditions.rank_1_adventurer,
         items: [
-            new TradeItem({item_name: "Short black blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
-            new TradeItem({item_name: "Long black blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
+            new TradeItem({item_name: "Black short blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
+            new TradeItem({item_name: "Black long blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
             new TradeItem({item_name: "White hammer head", count: [1, 3], quality: [110, 150], chance: 0.5}),
             new TradeItem({item_name: "White axe head", count: [1, 3], quality: [110, 150], chance: 0.5}),
 

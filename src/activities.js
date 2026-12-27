@@ -94,6 +94,13 @@ class Gathering extends Training {
         description: "Nothing ever happens",
         base_skills_names: ["Spatial awareness"],
         is_unlocked: true,
+    });
+    activities["forge work"] = new Job({
+        name: "forge work",
+        action_text: "Doing things",
+        description: "Swing a hammer, hand an ingot, adjust the mold...",
+        base_skills_names: ["Forging", "Smelting", "Crafting"],
+        is_unlocked: true,
     })
 })();
 

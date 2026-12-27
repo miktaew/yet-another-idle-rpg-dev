@@ -593,7 +593,27 @@ const dialogues = {
     "town smith test 1 not": "You give up before you even start. Your knowledge of forging is so basic that no ammount of creativity or willpower could help you here, "
                             +"you just need more practical experience first.",
     "town smith test 1 loss": "You try your best, but soon it's clear that it is a total failure, not even worth showing to the smith",
-
+    "town smith test 1 bad": "The moment you finish, you hear a disappointed grumble from behind, the smith must have approached when you were busy. He mumbles something "
+                            +"about you being so criminally bad that he has a moral duty to correct you",
+    "town smith test 1 average": "The moment you finish, you hear a quiet grumble from behind, the smith must have approached when you were busy. He mumbles something "
+                                +"about you barely meeting the lowest requirements and having a lot more to learn",
+    "town smith test 1 good": "The moment you finish, you hear a disappointed grumble from behind, the smith must have approached when you were busy. He hesitantly "
+                             +"calls your results acceptable.",
+    "town smith teach 2": "So you will teach me now?",
+    "town smith teach 2 answ": "Bah, I will try, though I doubt I can put much knowledge into that tiny head of yours. Just one thing, I'm not legally allowed to "
+                              +"teach any random fool who comes to my workshop, so I will need to register you as my apprentice. Stupid formality, costs 10 silver coins.",
+    "town smith pay": "Here's the money, can I call you senpai now?",
+    "town smith pay answ": "Oi, don't push it too far, you {%dynamic(dwarven offensive)%}",
+    "town smith teach 3": "So... will you teach me now?",
+    "town smith teach 3 answ": "Yes, yes, I guess I have no choice. Sigh, why did I get myself into this this... Alright, do you know how to make steel? I mean "
+                              +"proper process, not whatever some fool might call efficient after wasting twice as much coal and atratan as needed... No? Thought so, "
+                              +"no way someone like you would know. Alright, watch and listen...\n *[The grumpy dwarf spends some time explaining the smelting process, "
+                              +"talking about proper temperature, cooling methods and speed, metal quality, and so, giving you a new understanding of how to refine iron]*",
+    "town smith work": "Now that I know smelting methods and have shown some forging experience, can I take part in proper work?",
+    "town smith work answ": "Tch, sure. I'll let you work and then I'll have to deal with customers angry at low quality. As if I would... Fine, you can help with basic work "
+                           +"around here, but don't make me regret it! And don't expect to learn much from it.",
+    "town smith teach 4": "Can you teach me something more?",
+    "town smith teach 4 answ": "I sure as rats can try. Whether you will understand it is a different story...",
     //SWAMPCHIEF
     "swampchief description 1": "Looking around the encampment, you see a large hut framed by banners and lit torches. You approach the hut, calling out in greeting, but getting no response. "
                             +"As you step closer, you see a large man in thick scaly armor wielding a great trident emerge. He points the trident at you as he takes a firm stance.",
@@ -947,7 +967,12 @@ const dynamic = {
     "dynamic short": "short",
     "dynamic sharp-eared": "sharp-eared",
     "dynamic cute": "cute",
-
+    "dynamic idiot": "idiot",
+    "dynamic knife-ear": "knife-ear",
+    "dynamic fleabag": "fleabag",
+    "dynamic taildragger": "taildragger", 
+    "dynamic mutt": "mutt",
+    "dynamic hairless ape": "hairless ape",
 }
 
 const misc_texts = {

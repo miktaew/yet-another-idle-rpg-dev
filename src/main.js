@@ -643,6 +643,20 @@ function get_dynamic_translation(key) {
             } else {
                 return "cute";
             }
+        case "dwarven offensive":
+            if(race.tags.scaly) {
+                return "taildragger";
+            } else if(race.tags.kemonomimi) {
+                return "fleabag";
+            } else if(race.race_id === "half-dwarf" || race.race_id === "half-elf") {
+                return "mutt";
+            } else if(race.race_id === "elf") {
+                return "knife-ear";
+            } else if(race.race_id === "human") {
+                return "hairless ape";
+            } else {
+                return "idiot";
+            }
     }
 }
 
@@ -972,7 +986,7 @@ function finish_game_action({action_key, conditions_status, dialogue_source}){
         if(action_result > Math.random()) {
             //win
 
-            result_message = action.getSuccessText({character});
+            result_message = translate(action.getSuccessText({character}));
             if(!action.getAvailabilityComponent().isRepeatable()) {
                 lock_action({dialogue_key: dialogue_id, location_key: current_location.id, action_key});
             } else {
@@ -1117,7 +1131,6 @@ function unlock_action(action_data) {
             
         if(!action_data.skip_message) {
             let message = "";
-            console.log(action_data.action)
             if(action_data.location) {
                 if(action_data.action.unlock_text) {
                     message = action_data.action.unlock_text+":\n";

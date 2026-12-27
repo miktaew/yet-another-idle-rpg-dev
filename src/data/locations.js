@@ -1576,6 +1576,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
         is_under_roof: true,
         temperature_modifier: 6,
         temperature_range_modifier: 0.1,
+        market_region: "Town",
     });
 
     locations["Artisans' quarter"].connected_locations.push(
@@ -2790,6 +2791,27 @@ There's another gate on the wall in front of you, but you have a strange feeling
                 skill_required: [10, 25]
             },
             require_tool: true,
+        }),
+    }
+
+    locations["Smithy"].activities = {
+        "forge work": new LocationActivity({
+            activity_name: "forge work",
+            starting_text: "Work in the workshop",
+            get_payment: () => {
+                return 40 + 4*Math.round(
+                    (
+                        (Math.min(40,character.getTotalSkillLevel("Forging")))
+                        *
+                        (Math.min(40,character.getTotalSkillLevel("Smelting")))
+                        *
+                        (Math.min(40,character.getTotalSkillLevel("Crafting")))
+                    )**(1/3)
+                );
+            },
+            is_unlocked: false,
+            working_period: 60*2,
+            skill_xp_per_tick: 1,
         }),
     }
 })();
@@ -4242,7 +4264,7 @@ You almost muster the courage to venture in, but hesitate at the last moment`],
                     }
                 }
             ],
-            attempt_duration: 30,
+            attempt_duration: 0,
             success_chances: [0.1,1],
             rewards: {
                 textlines: [{dialogue: "town smith", lines: ["teach 2"]}],
