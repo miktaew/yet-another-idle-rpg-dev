@@ -2258,7 +2258,6 @@ There's another gate on the wall in front of you, but you have a strange feeling
         }),
     };
 
-
     locations["Nearby cave"].activities = {
         "weightlifting": new LocationActivity({
             activity_name: "weightlifting",
@@ -2329,6 +2328,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
             unlock_text: "As you finish the fight and get a time to look around, you notice a metal vein of different color than iron. You recall another ore called Atratan, this must be it.",
         }),
     };
+
     locations["Forest road"].activities = {
         "running": new LocationActivity({
             activity_name: "running",
@@ -2375,6 +2375,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
             require_tool: true,
         }),
     };
+
     locations["Carya Canyon"].activities = {
         "woodcutting": new LocationGatheringActivity({
             activity_name: "woodcutting",
@@ -2406,6 +2407,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
             unlock_text: "You notice clusters of dark-green disinfectant leaves growing around the canyon's edge",
         }),
     };
+
     locations["Town outskirts"].activities = {
         "herbalism": new LocationGatheringActivity({
             activity_name: "herbalism",
@@ -2423,6 +2425,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
             unlock_text: "You learned that some useful herbs can be found right under your nose"
         }),
     };
+
     locations["Town farms"].activities = {
         "fieldwork": new LocationActivity({
             activity_name: "fieldwork",
@@ -2465,6 +2468,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
             },
         }),
     };
+
     locations["Mountain path"].activities = {
         "balancing": new LocationActivity({
             activity_name: "balancing",
@@ -2473,6 +2477,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
             is_unlocked: true,
         }),
     };
+
     locations["Mountain camp"].activities = {
         "herbalism": new LocationGatheringActivity({
             activity_name: "herbalism",
@@ -2728,6 +2733,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
         }),
 
     };
+
     locations["Swampland tribe"].activities = {
         "herbalism": new LocationGatheringActivity({
             activity_name: "herbalism",
@@ -2811,7 +2817,7 @@ There's another gate on the wall in front of you, but you have a strange feeling
             },
             is_unlocked: false,
             working_period: 60*2,
-            skill_xp_per_tick: 1,
+            skill_xp_per_tick: [1,1,1],
         }),
     }
 })();
@@ -4264,7 +4270,7 @@ You almost muster the courage to venture in, but hesitate at the last moment`],
                     }
                 }
             ],
-            attempt_duration: 0,
+            attempt_duration: 30,
             success_chances: [0.1,1],
             rewards: {
                 textlines: [{dialogue: "town smith", lines: ["teach 2"]}],

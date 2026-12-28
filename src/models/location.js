@@ -408,6 +408,11 @@ class LocationActivity {
 
     #availability;
 
+    /**
+     * 
+     * @param {Object} data
+     * @param {*} skill_xp_per_tick either Number, if one skill, or [Numbers] if multiple skills (one value for each skill)
+     */
     constructor({activity_name, 
                  starting_text, 
                  get_payment = ()=>{return 1},

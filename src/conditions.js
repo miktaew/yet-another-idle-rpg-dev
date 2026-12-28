@@ -90,7 +90,7 @@
      * @param {Object} context for any data for conditions to be checked against (do not import anything in conditions.js)
      * @param {Object} condition 
     **/
-const check_conditions = (conditions, context) => {
+const check_conditions = (conditions, context, reverse_on_empty) => {
     const character = context.character;
 
     const full_stats = character.getFullStats();
@@ -98,9 +98,9 @@ const check_conditions = (conditions, context) => {
     let met = 1;
 
 
-    if(conditions.length == 0) {
+    if(conditions.length == 0 || Object.keys(conditions[0]).length == 0) {
         //no conditions mean nothing to fail
-        return 1;
+        return reverse_on_empty ? 0 : 1;
     }
 
     //check money

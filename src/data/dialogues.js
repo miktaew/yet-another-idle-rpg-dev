@@ -6,6 +6,7 @@ import {DialogueComponent, Textline} from "../components/dialogue_component.js";
 import { Rewards } from "../rewards.js";
 import { branch_behaviors } from "../enums.js";
 import { availabilities } from "./component_references.js";
+import { condition_sets } from "./condition_sets.js";
 
 const dialogues = {};
 
@@ -1060,10 +1061,27 @@ const money_condition_sets = {
                 name: "town smith teach 4",
                 text: "town smith teach 4 answ",
                 rewards: new Rewards({
-                    actions: [{location: "Smithy", action: "second test"}], //todo!
+                    actions: [{dialogue: "town smith", action: "learn plate"}],
                 }),
                 is_unlocked: false,
                 locks_lines: ["teach 4"],
+            }),
+            "teach 5": new Textline({
+                name: "town smith teach 5",
+                text: "town smith teach 5 answ",
+                is_unlocked: false,
+                locks_lines: ["teach 5"],
+                hide_conditions: condition_sets.registered_adventurer,
+            }),
+            "teach 6": new Textline({
+                name: "town smith teach 6",
+                text: "town smith teach 6 answ",
+                rewards: new Rewards({
+                    actions: [{dialogue: "town smith", action: "learn special"}],
+                }),
+                is_unlocked: false,
+                locks_lines: ["teach 6"],
+                display_conditions: condition_sets.registered_adventurer,
             }),
         },
         actions: {
@@ -1089,6 +1107,25 @@ const money_condition_sets = {
                 success_chances: [1],
                 rewards: {
                     textlines: [{dialogue: "town smith", lines: ["teach 3"]}],
+                },
+            }),
+            "learn plate": new DialogueAction({
+                action_id: "learn plate",
+                is_unlocked: false,
+                starting_text: "town smith learn plate",
+                description: "",
+                action_text: "",
+                success_text: "town smith learn plate answ",
+                success_conditions: [{
+                    skills: {
+                        "Forging": 20,
+                    }
+                }],
+                attempt_duration: 0,
+                success_chances: [1],
+                rewards: {
+                    recipes: {category: "smelting", subcategory: "items", recipe_id: "Steel ingot (inefficient)"},
+                    textlines: [{dialogue: "town smith", lines: ["teach 5", "teach 6"]}],
                 },
             }),
         }

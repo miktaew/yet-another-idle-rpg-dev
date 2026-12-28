@@ -1,38 +1,7 @@
 "use strict";
 
 import { TradeItem, TradeItemGroup } from "../models/trade_item.js";
-
-
-const item_conditions = { //key: conditions, for easier assignment
-    gang_cleared: {
-        location_clears: {
-            "Gang hideout": {
-                at_least: 1,
-            }
-        }
-    },
-    gang_not_cleared: {
-        location_clears: {
-            "Gang hideout": {
-                at_most: 0,
-            }
-        }
-    },
-    swamp_quest_not_done: {
-        quests_not_finished: ["In Times of Need"],
-    },
-    swamp_quest_done: {
-        quests_finished: ["In Times of Need"],
-    },
-    registered_adventurer: {
-        flags: ["is_registered_adventurer"],
-    },
-    rank_1_adventurer: {
-        guild_ranks: {
-            "Adventurer": 1,
-        }
-    }
-}
+import { condition_sets } from "./condition_sets.js";
 
 const inventory_templates = {};
 
@@ -299,7 +268,7 @@ inventory_templates["Intermediate"] =
 
 inventory_templates["Slums"] = [
     new TradeItemGroup({
-        start_conditions: item_conditions.gang_not_cleared,
+        start_conditions: condition_sets.gang_not_cleared,
         items: [
             new TradeItem({item_name: "Iron spear", count: [1], quality: [70, 90], chance: 0.8}),
             new TradeItem({item_name: "Iron dagger", count: [1], quality: [70, 90], chance: 0.8}),
@@ -384,7 +353,7 @@ inventory_templates["Slums"] = [
         ]
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.gang_cleared,
+        start_conditions: condition_sets.gang_cleared,
         items: [
             new TradeItem({item_name: "Iron spear", count: [1], quality: [100, 120], chance: 0.8}),
             new TradeItem({item_name: "Iron dagger", count: [1], quality: [100, 120], chance: 0.8}),
@@ -479,7 +448,7 @@ inventory_templates["Slums"] = [
 inventory_templates["Swamp"] = 
 [
     new TradeItemGroup({
-        start_conditions: item_conditions.swamp_quest_not_done,
+        start_conditions: condition_sets.swamp_quest_not_done,
         items: [
             new TradeItem({item_name: "Alligator jerky", count: [1,2]}),
             new TradeItem({item_name: "Snake jerky", count: [1,2]}),
@@ -492,7 +461,7 @@ inventory_templates["Swamp"] =
         ]
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.swamp_quest_done,
+        start_conditions: condition_sets.swamp_quest_done,
         items: [
             new TradeItem({item_name: "Alligator jerky", count: [2,5]}),
             new TradeItem({item_name: "Snake jerky", count: [2,5]}),
@@ -565,7 +534,7 @@ inventory_templates["Resource trader"] =
         ],
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.registered_adventurer,
+        start_conditions: condition_sets.registered_adventurer,
         items: [
             new TradeItem({item_name: "White iron ore", count: [120,200]}),
             new TradeItem({item_name: "Black iron ore", count: [120,200]}),
@@ -598,7 +567,7 @@ inventory_templates["Processed resource trader"] =
         ],
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.registered_adventurer,
+        start_conditions: condition_sets.registered_adventurer,
         items: [
             new TradeItem({item_name: "White iron ingot", count: [60,100]}),
             new TradeItem({item_name: "Black iron ingot", count: [60,100]}),
@@ -611,7 +580,7 @@ inventory_templates["Processed resource trader"] =
         ],
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.rank_1_adventurer,
+        start_conditions: condition_sets.rank_1_adventurer,
         items: [
             new TradeItem({item_name: "White steel ingot", count: [40,70]}),
             new TradeItem({item_name: "Black steel ingot", count: [40,70]}),
@@ -635,7 +604,7 @@ inventory_templates["Alchemist"] =
         ],
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.registered_adventurer,
+        start_conditions: condition_sets.registered_adventurer,
         items: [
             new TradeItem({item_name: "Silver thistle", count: [120,200]}),
             new TradeItem({item_name: "Potent healing powder", count: [40,80]}),
@@ -655,7 +624,7 @@ inventory_templates["Weapon trader"] =
         ],
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.registered_adventurer,
+        start_conditions: condition_sets.registered_adventurer,
         items: [
             new TradeItem({item_name: "Black iron dagger", count: [1,3], quality: [100,140], chance: 0.9}),
             new TradeItem({item_name: "White iron dagger", count: [1,3], quality: [100,140], chance: 0.3}),
@@ -670,7 +639,7 @@ inventory_templates["Weapon trader"] =
         ],
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.rank_1_adventurer,
+        start_conditions: condition_sets.rank_1_adventurer,
         items: [
 
         ],
@@ -693,7 +662,7 @@ inventory_templates["Armor trader"] =
         ],
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.registered_adventurer,
+        start_conditions: condition_sets.registered_adventurer,
         items: [
             new TradeItem({item_name: "Black iron chainmail armor", count: [1,3], quality: [100,140]}),
             new TradeItem({item_name: "Black iron chainmail helmet", count: [1,3], quality: [100,140]}),
@@ -707,7 +676,7 @@ inventory_templates["Armor trader"] =
         ],
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.rank_1_adventurer,
+        start_conditions: condition_sets.rank_1_adventurer,
         items: [
             new TradeItem({item_name: "Black chainmail armor", count: [1,3], quality: [100,140]}),
             new TradeItem({item_name: "Black chainmail helmet", count: [1,3], quality: [100,140]}),
@@ -746,7 +715,7 @@ inventory_templates["Blacksmith"] =
         ],
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.registered_adventurer,
+        start_conditions: condition_sets.registered_adventurer,
         items: [
             new TradeItem({item_name: "Black iron short blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
             new TradeItem({item_name: "Black iron long blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
@@ -767,7 +736,7 @@ inventory_templates["Blacksmith"] =
         ],
     }),
     new TradeItemGroup({
-        start_conditions: item_conditions.rank_1_adventurer,
+        start_conditions: condition_sets.rank_1_adventurer,
         items: [
             new TradeItem({item_name: "Black short blade", count: [1, 3], quality: [110, 150], chance: 0.5}),
             new TradeItem({item_name: "Black long blade", count: [1, 3], quality: [110, 150], chance: 0.5}),

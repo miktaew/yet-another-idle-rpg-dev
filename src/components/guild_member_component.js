@@ -52,7 +52,7 @@ class GuildMemberComponent {
     }
 
     getGuildRank({guild_id}) {
-        return this.guild_ranks[guild_id];
+        return this.guild_ranks[guild_id] ?? 0;
     }
 }
 
