@@ -3667,6 +3667,33 @@ function add_gear() {
         value: 180,
         material_type: "chainmail",
     });
+
+    item_templates["Steel plate"] = new Material({
+        description: "Thin plates of forged steel. Nowhere near a wearable form, turning it into armor will still take a lot of effort and focus",
+        value: 120,
+        material_type: "plate",
+    });
+    item_templates["White iron plate"] = new Material({
+        description: "Thin plates of forged white iron, very heavy. Nowhere near a wearable form, turning it into armor will still take a lot of effort and focus",
+        value: 210,
+        material_type: "plate",
+    });
+    item_templates["Black iron plate"] = new Material({
+        description: "Thin plates of forged black iron. Nowhere near a wearable form, turning it into armor will still take a lot of effort and focus",
+        value: 210,
+        material_type: "plate",
+    });
+
+    item_templates["White steel plate"] = new Material({
+        description: "Thin plates of forged white steel, very heavy. Nowhere near a wearable form, turning it into armor will still take a lot of effort and focus",
+        value: 360,
+        material_type: "plate",
+    });
+    item_templates["Black steel plate"] = new Material({
+        description: "Thin plates of forged black steel. Nowhere near a wearable form, turning it into armor will still take a lot of effort and focus",
+        value: 360,
+        material_type: "plate",
+    });
 	
     item_templates["Scraps of wolf rat meat"] = new Material({
         description: "Ignoring where they come from and all the attached diseases, they actually look edible. Just remember to cook it first",

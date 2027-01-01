@@ -450,7 +450,7 @@ const dialogues = {
                                +"we do have other services after all and most of preparations for the ritual don't require my presence.",
 
     "temple priest remind": "Please remind me what we discussed about the ritual",
-    "temple priest remind answ": "Oh my, issues with your memory seem serious. As I said earlier, it will cost you 40 silver coins and then you will have to wait "
+    "temple priest remind answ": "Oh my, your memory issues seem serious. As I said earlier, it will cost you 40 silver coins and then you will have to wait "
                                 +"for the preparations to be completed. I will make an oath to keep secret any memory I might happen to glance at.",
     "temple priest ready": "Is the ritual ready?",
     "temple priest ready answ": "My my, so impatient. Yes, it is ready. It also doesn't take long, maybe a quarter-hour, so we can perform it whenever you wish~",

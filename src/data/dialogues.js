@@ -1116,15 +1116,22 @@ const money_condition_sets = {
                 description: "",
                 action_text: "",
                 success_text: "town smith learn plate answ",
-                success_conditions: [{
-                    skills: {
-                        "Forging": 20,
+                success_conditions: [
+                    {
+                        skills: {
+                            "Forging": 14,
+                        }
+                    },
+                    {
+                        skills: {
+                            "Forging": 22,
+                        }
                     }
-                }],
+                ],
                 attempt_duration: 0,
                 success_chances: [1],
                 rewards: {
-                    recipes: {category: "smelting", subcategory: "items", recipe_id: "Steel ingot (inefficient)"},
+                    flags: ["is_plate_armor_unlocked"],
                     textlines: [{dialogue: "town smith", lines: ["teach 5", "teach 6"]}],
                 },
             }),
@@ -1671,7 +1678,7 @@ const money_condition_sets = {
             }),
             "hi 2": new Textline({
                 name: "gallows guard hi 2",
-                text: "gallows guard hi 2",
+                text: "gallows guard hi 2 answ",
                 is_unlocked: false,
             }),
         }
@@ -1746,6 +1753,9 @@ const money_condition_sets = {
                     }
                 ],
                 locks_lines: ["agree"],
+                hide_conditions: {
+                    location: "Private alcove",
+                },
             }),
             "ready": new Textline({
                 name: "temple priest ready",
@@ -1755,6 +1765,9 @@ const money_condition_sets = {
                 rewards: new Rewards({
                     actions: {dialogue: "temple priest", action: "restore"},
                 }),
+                hide_conditions: {
+                    location: "Private alcove",
+                },
             }),
             "fate": new Textline({
                 name: "temple priest fate",

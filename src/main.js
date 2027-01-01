@@ -150,6 +150,7 @@ const global_flags = {
     are_temple_blessings_unlocked: false, //in case new blessings are added, easier to keep them available without redoing some dialogue
     does_know_about_ritual: false,
     is_memory_restored: false,
+    is_plate_armor_unlocked: false,
 };
 const flag_unlock_texts = {
     is_gathering_unlocked: "You have gained the ability to gather new materials! Remember to equip your tools first <br>[Note: equipped tools do not appear in inventory as you will be swapping them very rarely]",

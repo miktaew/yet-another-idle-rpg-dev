@@ -11,7 +11,6 @@ const content_stack_removal_options = {
     ALL: "all",
 };
 
-
 export { 
     branch_behaviors,
     content_stack_removal_options

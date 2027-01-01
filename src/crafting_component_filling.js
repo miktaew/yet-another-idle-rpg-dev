@@ -1,21 +1,26 @@
 "use strict";
 import { Armor, ArmorComponent, item_templates, ShieldComponent, WeaponComponent } from "./items.js";
 import { capitalize_first_letter } from "./display.js";
+import { recipes, weapon_handle_names } from "./crafting_recipes.js";
 
 /*
     GENERATES CRAFTING COMPONENTS BASED ON PROVIDED PROPERTIES AND PARAMETERS
     EACH MATERIAL CAN SPECIFY WHICH COMPONENT TYPES TO CREATE, USE THAT TO SKIP ONES YOU WANT TO FILL YOURSELF
     DOES NOT (YET?) SUPPORT CUSTOM DESCRIPTIONS FOR EACH TYPE
 
-    DOES NOT AUTO-FILL CRAFTING RECIPES, DO IT MANUALLY AND MAKE SURE NAMES MATCH
+    CRAFTING RECIPES ARE AUTOFILLED, AS LONG AS CRAFTING CATEGORY IS PROVIDED
 
-    PROVIDED DATA HAS NO DIRECT RELATION TO MATERIALS DEFINED IN items.js, ALLOWING SLIGHTLY INCREASED DEGREE OF FREEDOM,
-    e.g. YOU CAN SPLIT SOME MATERIAL INTO MULTIPLE SEPARATE ENTRIES USED FOR DIFFERENT COMPONENTS
+    PROVIDED DATA IS ONLY LOOSELY TIED TO MATERIALS DEFINED IN items.js, ALLOWING SLIGHTLY INCREASED DEGREE OF FREEDOM,
+    e.g. YOU CAN SPLIT SOME MATERIAL INTO MULTIPLE SEPARATE ENTRIES USED FOR DIFFERENT COMPONENTS, WITH DIFFERENT PROPERTIES
 
     CAPES ARE SKIPPED, AS THEY ARE EXPECTED TO BE MUCH MORE VARIED IN STATS
 
+    ==============================================================
+
     THIS IS ONLY A TOOL TO MAKE ADDING NEW MATERIALS TAKE LESS WORK,
-    IF NEEDED ANYTHING CAN BE SKIPPED IN FAVOUR OF ADDING IT MANUALLY IN items.js
+    IF NEEDED, ANYTHING CAN BE SKIPPED IN FAVOUR OF ADDING IT MANUALLY IN items.js
+
+    ==============================================================
 
     STATS:
         tier - affects multiple stats and value
@@ -25,6 +30,9 @@ import { capitalize_first_letter } from "./display.js";
         warmth - affects cold resistance
 
     "name": {
+        material_id: String, actual existing item that's used for crafting
+        recipe_category: String,
+        material_cost_multiplier: Number, if the intended crafting cost does not match the value in material_count_per_type
         tier: Number,
         weight: Number,
         strength: Number,
@@ -39,6 +47,35 @@ import { capitalize_first_letter } from "./display.js";
     },
 */
 
+class MaterialEntry {
+    constructor({
+        material_id,
+        recipe_category,
+        tier,
+        weight,
+        strength,
+        handling,
+        warmth,
+        name,
+        group,
+        types,
+        value,
+        material_cost_multiplier = 1,
+    }) {
+        this.material_id =  material_id;
+        this.recipe_category = recipe_category;
+        this.tier = tier;
+        this.weight = weight;
+        this.strength = strength;
+        this.handling = handling;
+        this.warmth = warmth;
+        this.name = name;
+        this.group = group;
+        this.types = types;
+        this.value = value;
+        this.material_cost_multiplier = material_cost_multiplier;
+    }
+}
 
 
 const base_value = 35; // * tier * mat_count
@@ -97,7 +134,9 @@ const component_groups = {
  * 
  */
 const material_properties = {
-    "rough wood": {
+    "rough wood": new MaterialEntry({
+        material_id: "Processed rough wood",
+        recipe_category: "woodworking",
         tier: 1,
         weight: 60,
         strength: 60,
@@ -107,8 +146,10 @@ const material_properties = {
             ...ALL_WEAPON_HANDLES,
             ...ALL_SHIELD_COMPS
         ],
-    },
-    "cheap iron": {
+    }),
+    "cheap iron": new MaterialEntry({
+        material_id: "Low quality iron ingot",
+        recipe_category: "forging",
         tier: 1,
         weight: 100,
         strength: 100,
@@ -119,8 +160,10 @@ const material_properties = {
             component_types.SHIELD_BASE,
         ],
         value: 35,
-    },
-    "cheap leather": {
+    }),
+    "cheap leather": new MaterialEntry({
+        material_id: "Piece of wolf rat leather",
+        recipe_category: "crafting",
         tier: 1,
         weight: 60,
         strength: 70,
@@ -131,8 +174,10 @@ const material_properties = {
             component_types.HELMET_INTERIOR, component_types.CHESTPLATE_INTERIOR, component_types.LEG_ARMOR_INTERIOR, component_types.SHOE_INTERIOR
             //no glove, material implied to be too crappy for them
         ]
-    },
-    "wood": {
+    }),
+    "wood": new MaterialEntry({
+        material_id: "Processed wood",
+        recipe_category: "woodworking",
         tier: 2,
         weight: 60,
         strength: 60,
@@ -142,8 +187,10 @@ const material_properties = {
             ...ALL_SHIELD_COMPS,
         ],
         name: "wooden",
-    },
-    "iron": {
+    }),
+    "iron": new MaterialEntry({
+        material_id: "Iron ingot",
+        recipe_category: "forging",
         tier: 2,
         weight: 100,
         strength: 100,
@@ -154,8 +201,10 @@ const material_properties = {
             component_types.SHIELD_BASE,
         ],
         value: 80,
-    },
-    "iron chainmail": {
+    }),
+    "iron chainmail": new MaterialEntry({
+        material_id: "Iron chainmail",
+        recipe_category: "forging",
         tier: 2,
         weight: 100,
         strength: 100,
@@ -165,8 +214,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         base_value: 120,
-    },
+    }),
     "wolf leather": {
+        material_id: "Piece of wolf leather",
+        recipe_category: "crafting",
         tier: 2,
         weight: 60,
         strength: 60,
@@ -176,7 +227,9 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
     },
-    "leather": { //this is wolf leather too, but different stats for interiors
+    "leather": new MaterialEntry({ //this is wolf leather too, but different stats for interiors
+        material_id: "Piece of wolf leather",
+        recipe_category: "crafting",
         tier: 2,
         weight: 60,
         strength: 70,
@@ -186,8 +239,10 @@ const material_properties = {
         types: [
             ...ALL_INTERIORS,
         ],
-    },
-    "wool": {
+    }),
+    "wool": new MaterialEntry({
+        material_id: "Wool cloth",
+        recipe_category: "crafting",
         tier: 2,
         weight: 40,
         strength: 50,
@@ -197,8 +252,10 @@ const material_properties = {
         types: [
             ...ALL_INTERIORS,
         ],
-    },
-    "ash wood": {
+    }),
+    "ash wood": new MaterialEntry({
+        material_id: "Processed ash wood",
+        recipe_category: "woodworking",
         tier: 3,
         weight: 60,
         strength: 60,
@@ -207,8 +264,10 @@ const material_properties = {
             ...ALL_WEAPON_HANDLES,
             ...ALL_SHIELD_COMPS,
         ]
-    },
-    "weak bone": {
+    }),
+    "weak bone": new MaterialEntry({
+        material_id: "Processed weak monster bone",
+        recipe_category: "crafting",
         tier: 3,
         weight: 80,
         strength: 80,
@@ -216,8 +275,10 @@ const material_properties = {
         types: [
             ...ALL_WEAPON_HANDLES,
         ]
-    },
-    "steel": {
+    }),
+    "steel": new MaterialEntry({
+        material_id: "Steel ingot",
+        recipe_category: "forging",
         tier: 3,
         weight: 100,
         strength: 100,
@@ -228,8 +289,10 @@ const material_properties = {
             component_types.SHIELD_BASE,
         ],
         value: 120,
-    },
-    "steel chainmail": {
+    }),
+    "steel chainmail": new MaterialEntry({
+        material_id: "Steel chainmail",
+        recipe_category: "forging",
         tier: 3,
         weight: 100,
         strength: 100,
@@ -239,8 +302,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 240,
-    },
-    "steel plate": {
+    }),
+    "steel plate": new MaterialEntry({
+        material_id: "Steel plate",
+        recipe_category: "forging",
         tier: 3,
         weight: 160,
         strength: 160,
@@ -250,8 +315,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 360,
-    },
-    "boar leather": {
+    }),
+    "boar leather": new MaterialEntry({
+        material_id: "Piece of boar leather",
+        recipe_category: "crafting",
         tier: 3,
         weight: 60,
         strength: 60,
@@ -260,8 +327,10 @@ const material_properties = {
         types: [
             ...ALL_EXTERIORS,
         ]
-    },
-    "goat leather": {
+    }),
+    "goat leather": new MaterialEntry({
+        material_id: "Piece of goat leather",
+        recipe_category: "crafting",
         tier: 3,
         weight: 60,
         strength: 100,
@@ -271,8 +340,10 @@ const material_properties = {
         types: [
             ...ALL_INTERIORS,
         ]
-    },
-    "hickory": {
+    }),
+    "hickory": new MaterialEntry({
+        material_id: "Processed hickory wood",
+        recipe_category: "woodworking",
         tier: 4,
         weight: 60,
         strength: 60,
@@ -281,8 +352,11 @@ const material_properties = {
             ...ALL_WEAPON_HANDLES,
             ...ALL_SHIELD_COMPS
         ]
-    },
-    "turtleshell": {
+    }),
+    "turtleshell": new MaterialEntry({
+        material_id: "Turtle shellplate",
+        recipe_category: "forging",
+        material_cost_multiplier: 2,
         tier: 4,
         weight: 80,
         strength: 80,
@@ -295,8 +369,11 @@ const material_properties = {
                 multiplier: 1.1,
             }
         }
-    },
-    "turtleshell plate": {
+    }),
+    "turtle shellplate": new MaterialEntry({
+        material_id: "Turtle shellplate",
+        recipe_category: "forging",
+        material_cost_multiplier: 2,
         tier: 4,
         weight: 80,
         strength: 80,
@@ -305,18 +382,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         name: "turtleshell"
-    },
-    "turtle shellplate": {
-        tier: 4,
-        weight: 100,
-        strength: 140,
-        warmth: 100,
-        group: "plate",
-        types: [
-            ...ALL_EXTERIORS,
-        ]
-    },
-    "gryphonfeather": {
+    }),
+    "gryphonfeather": new MaterialEntry({
+        material_id: "Gryphonfeather mail",
+        recipe_category: "forging",
         tier: 4,
         weight: 80,
         strength: 100,
@@ -326,14 +395,33 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 360,
-    },
-    "a monster bodypart": {
+    }),
+    "frumious": new MaterialEntry({
+        material_id: "Frumious claw",
+        material_cost_multiplier: 0.5,
+        recipe_category: "forging",
         tier: 4,
         weight: 80,
         strength: 80,
         group: "bone",
         types: [
             component_types.SHORT_BLADE,
+        ],
+        additional_stats: {
+            armor_penetration: {
+                flat: 100,
+            }
+        }
+    }),
+    "beak": new MaterialEntry({
+        material_id: "Monster beak",
+        material_cost_multiplier: 0.25,
+        recipe_category: "forging",
+        tier: 4,
+        weight: 80,
+        strength: 80,
+        group: "bone",
+        types: [
             component_types.HAMMER_HEAD,
         ],
         additional_stats: {
@@ -341,8 +429,10 @@ const material_properties = {
                 flat: 100,
             }
         }
-    },
-    "white iron": {
+    }),
+    "white iron": new MaterialEntry({
+        material_id: "White iron ingot",
+        recipe_category: "forging",
         tier: 4,
         weight: 130,
         strength: 100,
@@ -353,8 +443,10 @@ const material_properties = {
             component_types.SHIELD_BASE,
         ],
         value: 640,
-    },
-    "white iron chainmail": {
+    }),
+    "white iron chainmail": new MaterialEntry({
+        material_id: "White iron chainmail",
+        recipe_category: "forging",
         tier: 4,
         weight: 130,
         strength: 100,
@@ -364,8 +456,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 960,
-    },
-    "white iron plate": {
+    }),
+    "white iron plate": new MaterialEntry({
+        material_id: "White iron plate",
+        recipe_category: "forging",
         tier: 4,
         weight: 200,
         strength: 200,
@@ -375,8 +469,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 1280,
-    },
-    "black iron": {
+    }),
+    "black iron": new MaterialEntry({
+        material_id: "Black iron ingot",
+        recipe_category: "forging",
         tier: 4,
         weight: 80,
         strength: 110,
@@ -387,8 +483,10 @@ const material_properties = {
             component_types.SHIELD_BASE,
         ],
         value: 640,
-    },
-    "black iron chainmail": {
+    }),
+    "black iron chainmail": new MaterialEntry({
+        material_id: "Black iron chainmail",
+        recipe_category: "forging",
         tier: 4,
         weight: 80,
         strength: 110,
@@ -398,8 +496,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 960,
-    },
-    "black iron plate": {
+    }),
+    "black iron plate": new MaterialEntry({
+        material_id: "Black iron plate",
+        recipe_category: "forging",
         tier: 4,
         weight: 140,
         strength: 180,
@@ -409,8 +509,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 1280,
-    },
-    "bear leather": {
+    }),
+    "bear leather": new MaterialEntry({
+        material_id: "Piece of bear leather",
+        recipe_category: "crafting",
         tier: 4,
         weight: 60,
         strength: 60,
@@ -419,8 +521,10 @@ const material_properties = {
         types: [
             ...ALL_EXTERIORS,
         ]
-    },
-    "linen": {
+    }),
+    "linen": new MaterialEntry({
+        material_id: "Linen cloth",
+        recipe_category: "crafting",
         tier: 4,
         weight: 50,
         strength: 50,
@@ -430,8 +534,10 @@ const material_properties = {
         types: [
             ...ALL_INTERIORS,
         ],
-    },
-    "silk": {
+    }),
+    "silk": new MaterialEntry({
+        material_id: "Silk cloth",
+        recipe_category: "crafting",
         tier: 5,
         weight: 40,
         strength: 40,
@@ -441,8 +547,10 @@ const material_properties = {
         types: [
             ...ALL_INTERIORS,
         ],
-    },
-    "alchemical wood": {
+    }),
+    "alchemical wood": new MaterialEntry({
+        material_id: "Alchemical Wood",
+        recipe_category: "woodworking",
         tier: 5,
         weight: 60,
         strength: 60,
@@ -451,8 +559,10 @@ const material_properties = {
             ...ALL_WEAPON_HANDLES,
             ...ALL_SHIELD_COMPS,
         ]
-    },
-    "white steel": {
+    }),
+    "white steel": new MaterialEntry({
+        material_id: "White steel ingot",
+        recipe_category: "forging",
         tier: 5,
         weight: 130,
         strength: 100,
@@ -465,8 +575,10 @@ const material_properties = {
             component_types.SHIELD_BASE,
         ],
         value: 1280,
-    },
-    "white chainmail": {
+    }),
+    "white chainmail": new MaterialEntry({
+        material_id: "White steel chainmail",
+        recipe_category: "forging",
         tier: 5,
         weight: 100,
         strength: 120,
@@ -476,8 +588,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 1920,
-    },
-    "white plate": {
+    }),
+    "white plate": new MaterialEntry({
+        material_id: "White steel plate",
+        recipe_category: "forging",
         tier: 5,
         weight: 200,
         strength: 240,
@@ -487,8 +601,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 2560,
-    },
-    "black steel": {
+    }),
+    "black steel": new MaterialEntry({
+        material_id: "Black steel ingot",
+        recipe_category: "forging",
         tier: 5,
         weight: 80,
         strength: 120,
@@ -501,8 +617,10 @@ const material_properties = {
             component_types.SHIELD_BASE,
         ],
         value: 1280,
-    },
-    "black chainmail": {
+    }),
+    "black chainmail": new MaterialEntry({
+        material_id: "Black steel chainmail",
+        recipe_category: "forging",
         tier: 5,
         weight: 80,
         strength: 120,
@@ -512,8 +630,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 1920,
-    },
-    "black plate": {
+    }),
+    "black plate": new MaterialEntry({
+        material_id: "Black steel plate",
+        recipe_category: "forging",
         tier: 5,
         weight: 140,
         strength: 180,
@@ -523,8 +643,10 @@ const material_properties = {
             ...ALL_EXTERIORS,
         ],
         value: 2560
-    },
-    "alligator": {
+    }),
+    "alligator": new MaterialEntry({
+        material_id: "Piece of alligator leather",
+        recipe_category: "crafting",
         tier: 5,
         weight: 60,
         strength: 60,
@@ -533,8 +655,10 @@ const material_properties = {
         types: [
             ...ALL_EXTERIORS,
         ]
-    },
-    "snakeskin": {
+    }),
+    "snakeskin": new MaterialEntry({
+        material_id: "Piece of snakeskin leather",
+        recipe_category: "crafting",
         tier: 5,
         weight: 60, //a bit heavier than usual but with separate atk spd bonus
         strength: 100,
@@ -549,8 +673,10 @@ const material_properties = {
                 multiplier: 1.02,
             }
         }
-    },
-    "bone": {
+    }),
+    "bone": new MaterialEntry({
+        material_id: "Processed monster bone",
+        recipe_category: "crafting",
         tier: 5,
         weight: 80,
         strength: 80,
@@ -558,7 +684,7 @@ const material_properties = {
         types: [
             ...ALL_WEAPON_HANDLES,
         ]
-    },
+    }),
 };
 
 
@@ -572,8 +698,7 @@ custom_names["wool"][component_types.CHESTPLATE_INTERIOR] = "Wool shirt";
 custom_names["silk"][component_types.CHESTPLATE_INTERIOR] = "Silk shirt";
 custom_names["snakeskin"][component_types.LEG_ARMOR_INTERIOR] = "Snakeskin leggings";
 custom_names["snakeskin"][component_types.SHOE_INTERIOR] = "Snakeskin boots";
-custom_names["a monster bodypart"][component_types.SHORT_BLADE] = "Frumious blade";
-custom_names["a monster bodypart"][component_types.HAMMER_HEAD] = "Beak hammer head";
+custom_names["frumious"][component_types.SHORT_BLADE] = "Frumious blade";
 
 const rename_chestpiece_to_vest = [
     "iron chainmail", "steel chainmail", "white iron chainmail", "black iron chainmail", "white chainmail", "black chainmail", 
@@ -683,6 +808,25 @@ const type_to_name = (comp_type)=>{
     }
 }
 
+const type_to_recipe_name = (comp_type)=>{
+    switch(comp_type) {
+        case "chestplate interior": 
+            return "shirt";
+        case "helmet exterior":
+            return "helmet exterior";
+        case "chestplate exterior": 
+            return "chestplate exterior";
+        case "leg armor exterior":
+            return "leg armor exterior";
+        case "shoes exterior":
+            return "shoes exterior";
+        case "glove exterior":
+            return "glove exterior";
+        default:
+            return type_to_name(comp_type);
+    }
+}
+
 const base_attack = 3;
 
 
@@ -714,9 +858,10 @@ const add_properties = (target, properties) => {
 const crafting_component_manager = {
 
     /**
-     * Fills components for item_templates; does NOT create crafting recipes
+     * Fills components for item_templates, creates recipes if recipes category is provided
      */
     fill_components: () => {
+        let redundant_recipes = 0;
         Object.keys(material_properties).forEach(material_key => {
             const material = material_properties[material_key];
             
@@ -988,8 +1133,38 @@ const crafting_component_manager = {
                     console.error(`Item templates already include something with an id of "${item_id}",`
                         + ` please either remove it or remove "${material.types[i]}" from component types for material "${material_key}"`);
                 }
+
+
+                if(material.recipe_category) {
+                    let recipe_id = material.types[i];
+                    
+                    if(ALL_WEAPON_HANDLES.includes(material.types[i])) {
+                        recipe_id = weapon_handle_names[recipe_id];
+                    } else if(type_to_recipe_name(recipe_id)) {
+                        recipe_id = type_to_recipe_name(recipe_id);
+                    }
+                    
+                    recipe_id = capitalize_first_letter(recipe_id);
+
+                    const recipe_category = material.recipe_category;
+
+                    const subcategory = ALL_INTERIORS.includes(material.types[i]) ? "equipment" : "components";
+
+                    const data = {material_id: material.material_id, count: material_count * material.material_cost_multiplier, result_id: item_id};
+                    if(recipes[recipe_category][subcategory][recipe_id].materials.filter(
+                        row => row.material_id === material.material_id
+                    ).length > 0) {
+                        redundant_recipes++;
+                        console.error(`Tried to generate recipe ${recipe_category} - ${subcategory} - ${recipe_id} for "${material.material_id}", but it already exists!`);
+                    }
+                    
+                    recipes[recipe_category][subcategory][recipe_id].materials.push(data);
+                }                
             }
         });
+        if(redundant_recipes) {
+            console.warn("Redundant recipes: " + redundant_recipes);
+        }
     }
 };
 

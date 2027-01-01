@@ -9,6 +9,7 @@ import { availabilities, availability_havers } from "./data/component_references
 import AvailabilityComponent from "./components/availability_component.js";
 import { config } from "./config.js";
 import { Rewards } from "./rewards.js";
+import { condition_sets } from "./data/condition_sets.js";
 
 availabilities["recipe"] = {};
 
@@ -50,6 +51,7 @@ class Recipe {
         name,
         id,
         is_unlocked = true,
+        display_conditions,
         recipe_type,
         result, //{name, count}
         getResult,
@@ -63,7 +65,7 @@ class Recipe {
         this.name = name;
         this.id = id;
 
-        this.#availability = new AvailabilityComponent({is_unlocked});
+        this.#availability = new AvailabilityComponent({is_unlocked, display_conditions});
         this.recipe_type = recipe_type;
         this.result = result;
         this.scale_results = scale_results;
@@ -449,146 +451,101 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
     return Math.round(10*exp_value)/10;
 }
 
+const weapon_handle_names = {
+     "short handle": "Short hilt",
+     "medium handle": "Medium handle", 
+     "long handle": "Long shaft",
+};
+
 //weapon components
 (()=>{
     forging_recipes.components["Short blade"] = new ComponentRecipe({
         name: "Short blade",
         materials: [
-            {material_id: "Low quality iron ingot", count: 2, result_id: "Cheap iron short blade"},
-            {material_id: "Iron ingot", count: 2, result_id: "Iron short blade"},
-            {material_id: "Steel ingot", count: 2, result_id: "Steel short blade"},
-            {material_id: "Frumious claw", count: 1, result_id: "Frumious blade"},
+            //left as example since it's the top recipe
+            //{material_id: "Low quality iron ingot", count: 2, result_id: "Cheap iron short blade"},
         ],
         item_type: "Component",
         recipe_skill: "Forging"
     });
     forging_recipes.components["Long blade"] = new ComponentRecipe({
         name: "Long blade",
-        materials: [
-            {material_id: "Low quality iron ingot", count: 3, result_id: "Cheap iron long blade"},
-            {material_id: "Iron ingot", count: 3, result_id: "Iron long blade"},
-            {material_id: "Steel ingot", count: 3, result_id: "Steel long blade"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
     });
     forging_recipes.components["Axe head"] = new ComponentRecipe({
         name: "Axe head",
-        materials: [
-            {material_id: "Low quality iron ingot", count: 4, result_id: "Cheap iron axe head"}, 
-            {material_id: "Iron ingot", count: 4, result_id: "Iron axe head"},
-            {material_id: "Steel ingot", count: 4, result_id: "Steel axe head"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging"
     });
     forging_recipes.components["Hammer head"] = new ComponentRecipe({
         name: "Hammer head",
-        materials: [
-            {material_id: "Low quality iron ingot", count: 4, result_id: "Cheap iron hammer head"}, 
-            {material_id: "Iron ingot", count: 4, result_id: "Iron hammer head"},
-            {material_id: "Steel ingot", count: 4, result_id: "Steel hammer head"},
-            {material_id: "Monster beak", count: 1, result_id: "Beak hammer head"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
     });
 
     forging_recipes.components["Short hilt"] = new ComponentRecipe({
         name: "Short hilt",
-        materials: [
-            {material_id: "Low quality iron ingot", count: 1, result_id: "Cheap iron short handle"},
-            {material_id: "Iron ingot", count: 1, result_id: "Iron short handle"},
-            {material_id: "Steel ingot", count: 1, result_id: "Steel short handle"},
-            {material_id: "Turtle shellplate", count: 2, result_id: "Turtleshell short handle"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
     });
     forging_recipes.components["Medium handle"] = new ComponentRecipe({
         name: "Medium handle",
-        materials: [
-            {material_id: "Low quality iron ingot", count: 2, result_id: "Cheap iron medium handle"},
-            {material_id: "Iron ingot", count: 2, result_id: "Iron medium handle"},
-            {material_id: "Steel ingot", count: 2, result_id: "Steel medium handle"},
-            {material_id: "Turtle shellplate", count: 4, result_id: "Turtleshell medium handle"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
     });
     forging_recipes.components["Long shaft"] = new ComponentRecipe({
         name: "Long shaft",
-        materials: [
-            {material_id: "Low quality iron ingot", count: 4, result_id: "Cheap iron long handle"},
-            {material_id: "Iron ingot", count: 4, result_id: "Iron long handle"},
-            {material_id: "Steel ingot", count: 4, result_id: "Steel long handle"},
-            {material_id: "Turtle shellplate", count: 8, result_id: "Turtleshell long handle"},
-        ],
+        materials: [],
+        item_type: "Component",
+        recipe_skill: "Forging",
+    });
+    forging_recipes.components["Shield handle"] = new ComponentRecipe({
+        name: "Shield handle",
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
     });
 
     crafting_recipes.components["Short hilt"] = new ComponentRecipe({
         name: "Short hilt",
-        materials: [
-            {material_id: "Processed weak monster bone", count: 1, result_id: "Weak bone short handle"},
-            {material_id: "Processed monster bone", count: 1, result_id: "Bone short handle"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Crafting",
     });
     crafting_recipes.components["Medium handle"] = new ComponentRecipe({
         name: "Medium handle",
-        materials: [
-            {material_id: "Processed weak monster bone", count: 2, result_id: "Weak bone medium handle"},
-            {material_id: "Processed monster bone", count: 2, result_id: "Bone medium handle"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Crafting",
     });
     crafting_recipes.components["Long shaft"] = new ComponentRecipe({
         name: "Long shaft",
-        materials: [
-            {material_id: "Processed weak monster bone", count: 4, result_id: "Weak bone long handle"},
-            {material_id: "Processed monster bone", count: 4, result_id: "Bone long handle"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Crafting",
     });
 
     woodworking_recipes.components["Short hilt"] = new ComponentRecipe({
         name: "Short hilt",
-        materials: [
-            {material_id: "Processed rough wood", count: 1, result_id: "Simple wooden short handle"},
-            {material_id: "Processed wood", count: 1, result_id: "Wooden short handle"},
-            {material_id: "Processed ash wood", count: 1, result_id: "Ash wood short handle"},
-			{material_id: "Processed hickory wood", count: 1, result_id: "Hickory short handle"},
-			{material_id: "Alchemical Wood", count: 1, result_id: "Alchemical wood short handle"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Woodworking",
     });
     woodworking_recipes.components["Medium handle"] = new ComponentRecipe({
         name: "Medium handle",
-        materials: [
-            {material_id: "Processed rough wood", count: 2, result_id: "Simple wooden medium handle"},
-            {material_id: "Processed wood", count: 2, result_id: "Wooden medium handle"},
-            {material_id: "Processed ash wood", count: 2, result_id: "Ash wood medium handle"},
-			{material_id: "Processed hickory wood", count: 2, result_id: "Hickory medium handle"},
-			{material_id: "Alchemical Wood", count: 2, result_id: "Alchemical wood medium handle"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Woodworking",
     });
     woodworking_recipes.components["Long shaft"] = new ComponentRecipe({
         name: "Long shaft",
-        materials: [
-            {material_id: "Processed rough wood", count: 4, result_id: "Simple wooden long handle"},
-            {material_id: "Processed wood", count: 4, result_id: "Wooden long handle"},
-            {material_id: "Processed ash wood", count: 4, result_id: "Ash wood long handle"},
-			{material_id: "Processed hickory wood", count: 4, result_id: "Hickory long handle"},
-			{material_id: "Alchemical Wood", count: 4, result_id: "Alchemical wood long handle"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Woodworking",
     });
@@ -598,13 +555,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 (()=>{
     woodworking_recipes.components["Shield base"] = new ComponentRecipe({
         name: "Shield base",
-        materials: [
-            {material_id: "Processed rough wood", count: 6, result_id: "Simple wooden shield base"}, 
-            {material_id: "Processed wood", count: 6, result_id: "Wooden shield base"},
-            {material_id: "Processed ash wood", count: 6, result_id: "Ash wood shield base"},
-			{material_id: "Processed hickory wood", count: 6, result_id: "Hickory shield base"},
-			{material_id: "Alchemical Wood", count: 6, result_id: "Alchemical wood shield base"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Woodworking",
         component_type: "shield base",
@@ -612,13 +563,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 
     woodworking_recipes.components["Shield handle"] = new ComponentRecipe({
         name: "Shield handle",
-        materials: [
-            {material_id: "Processed rough wood", count: 4, result_id: "Simple wooden shield handle"}, 
-            {material_id: "Processed wood", count: 4, result_id: "Wooden shield handle"},
-            {material_id: "Processed ash wood", count: 4, result_id: "Ash wood shield handle"},
-			{material_id: "Processed hickory wood", count: 4, result_id: "Hickory shield handle"},
-			{material_id: "Alchemical Wood", count: 4, result_id: "Alchemical wood shield handle"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Woodworking",
         component_type: "shield handle",
@@ -626,12 +571,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 
     forging_recipes.components["Shield base"] = new ComponentRecipe({
         name: "Shield base",
-        materials: [
-            {material_id: "Low quality iron ingot", count: 5, result_id: "Cheap iron shield base"},
-            {material_id: "Iron ingot", count: 5, result_id: "Iron shield base"},
-            {material_id: "Steel ingot", count: 5, result_id: "Steel shield base"},
-            {material_id: "Turtle shellplate", count: 10, result_id: "Turtleshell shield base"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
         component_type: "shield base",
@@ -643,12 +583,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 (()=>{
     crafting_recipes.components["Helmet exterior"] = new ComponentRecipe({
         name: "Helmet exterior",
-        materials: [
-            {material_id: "Piece of wolf leather", count: 3, result_id: "Wolf leather helmet armor"}, 
-            {material_id: "Piece of boar leather", count: 3, result_id: "Boar leather helmet armor"},
-            {material_id: "Piece of bear leather", count: 3, result_id: "Bear leather helmet armor"},
-            {material_id: "Piece of alligator leather", count: 3, result_id: "Alligator helmet armor"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Crafting",
         component_type: "helmet exterior",
@@ -656,12 +591,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 
     forging_recipes.components["Helmet exterior"] = new ComponentRecipe({
         name: "Helmet exterior",
-        materials: [
-            {material_id: "Iron chainmail", count: 3, result_id: "Iron chainmail helmet armor"},
-            {material_id: "Steel chainmail", count: 3, result_id: "Steel chainmail helmet armor"},
-            {material_id: "Turtle shellplate", count: 6, result_id: "Turtleshell helmet armor"},
-            {material_id: "Gryphonfeather mail", count: 3, result_id: "Gryphonfeather helmet armor"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
         component_type: "helmet exterior",
@@ -669,12 +599,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
     
     crafting_recipes.components["Chestplate exterior"] = new ComponentRecipe({
         name: "Chestplate exterior",
-        materials: [
-            {material_id: "Piece of wolf leather", count: 5, result_id: "Wolf leather chestplate armor"}, 
-            {material_id: "Piece of boar leather", count: 5, result_id: "Boar leather chestplate armor"},
-            {material_id: "Piece of bear leather", count: 5, result_id: "Bear leather chestplate armor"},
-            {material_id: "Piece of alligator leather", count: 5, result_id: "Alligator chestplate armor"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Crafting",
         component_type: "chestplate exterior",
@@ -682,12 +607,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 
     forging_recipes.components["Chestplate exterior"] = new ComponentRecipe({
         name: "Chestplate exterior",
-        materials: [
-            {material_id: "Iron chainmail", count: 5, result_id: "Iron chainmail vest"},
-            {material_id: "Steel chainmail", count: 5, result_id: "Steel chainmail vest"},
-            {material_id: "Turtle shellplate", count: 10, result_id: "Turtleshell chestplate armor"},
-            {material_id: "Gryphonfeather mail", count: 5, result_id: "Gryphonfeather chestplate armor"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
         component_type: "chestplate exterior",
@@ -695,12 +615,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 
     crafting_recipes.components["Leg armor exterior"] = new ComponentRecipe({
         name: "Leg armor exterior",
-        materials: [
-            {material_id: "Piece of wolf leather", count: 4, result_id: "Wolf leather greaves"}, 
-            {material_id: "Piece of boar leather", count: 4, result_id: "Boar leather greaves"},
-            {material_id: "Piece of bear leather", count: 4, result_id: "Bear leather greaves"},
-            {material_id: "Piece of alligator leather", count: 4, result_id: "Alligator greaves"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Crafting",
         component_type: "leg armor exterior",
@@ -708,12 +623,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 
     forging_recipes.components["Leg armor exterior"] = new ComponentRecipe({
         name: "Leg armor exterior",
-        materials: [
-            {material_id: "Iron chainmail", count: 4, result_id: "Iron chainmail greaves"},
-            {material_id: "Steel chainmail", count: 4, result_id: "Steel chainmail greaves"},
-            {material_id: "Turtle shellplate", count: 8, result_id: "Turtleshell greaves"},
-            {material_id: "Gryphonfeather mail", count: 4, result_id: "Gryphonfeather mail"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
         component_type: "leg armor exterior",
@@ -722,10 +632,6 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
     crafting_recipes.components["Glove exterior"] = new ComponentRecipe({
         name: "Glove exterior",
         materials: [
-            {material_id: "Piece of wolf leather", count: 3, result_id: "Wolf leather glove armor"}, 
-            {material_id: "Piece of boar leather", count: 3, result_id: "Boar leather glove armor"},
-            {material_id: "Piece of bear leather", count: 3, result_id: "Bear leather glove armor"},
-            {material_id: "Piece of alligator leather", count: 3, result_id: "Alligator glove armor"},
         ],
         item_type: "Component",
         recipe_skill: "Crafting",
@@ -734,12 +640,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 
     forging_recipes.components["Glove exterior"] = new ComponentRecipe({
         name: "Glove exterior",
-        materials: [
-            {material_id: "Iron chainmail", count: 3, result_id: "Iron chainmail glove armor"},
-            {material_id: "Steel chainmail", count: 3, result_id: "Steel chainmail glove armor"},
-            {material_id: "Turtle shellplate", count: 6, result_id: "Turtleshell glove armor"},
-            {material_id: "Gryphonfeather mail", count: 3, result_id: "Gryphonfeather glove armor"},    //I feel like these and turtleshells would make more sense in butchering or crafting rather than here?
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
         component_type: "Glove exterior",
@@ -747,12 +648,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 
     crafting_recipes.components["Shoes exterior"] = new ComponentRecipe({
         name: "Shoes exterior",
-        materials: [
-            {material_id: "Piece of wolf leather", count: 3, result_id: "Wolf leather shoe armor"}, 
-            {material_id: "Piece of boar leather", count: 3, result_id: "Boar leather shoe armor"},
-            {material_id: "Piece of bear leather", count: 3, result_id: "Bear leather shoe armor"},
-            {material_id: "Piece of alligator leather", count: 3, result_id: "Alligator shoe armor"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Crafting",
         component_type: "shoes exterior",
@@ -760,12 +656,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
 
     forging_recipes.components["Shoes exterior"] = new ComponentRecipe({
         name: "Shoes exterior",
-        materials: [
-            {material_id: "Iron chainmail", count: 3, result_id: "Iron chainmail shoe armor"},
-            {material_id: "Steel chainmail", count: 3, result_id: "Steel chainmail shoe armor"},
-            {material_id: "Turtle shellplate", count: 6, result_id: "Turtleshell shoe armor"},
-            {material_id: "Gryphonfeather mail", count: 3, result_id: "Gryphonfeather shoe armor"},
-        ],
+        materials: [],
         item_type: "Component",
         recipe_skill: "Forging",
         component_type: "shoes exterior",
@@ -843,14 +734,8 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
     crafting_recipes.equipment["Hat"] = new ComponentRecipe({
         name: "Hat",
         materials: [
-            {material_id: "Piece of wolf leather", count: 3, result_id: "Leather hat"},
-            {material_id: "Wool cloth", count: 3, result_id: "Wool hat"},
             {material_id: "Wicker", count: 3, result_id: "Sun hat"},
-            {material_id: "Piece of goat leather", count: 3, result_id: "Goat leather hat"},
-            {material_id: "Linen cloth", count: 3, result_id: "Linen bandanna"},
             {material_id: "Piece of frog leather", count: 3, result_id: "Batrachian hat"},
-            {material_id: "Piece of snakeskin leather", count: 3, result_id: "Snakeskin hat"},
-            {material_id: "Silk cloth", count: 3, result_id: "Silk bandanna"}
         ],
         item_type: "Armor",
         component_type: "helmet interior",
@@ -860,14 +745,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
     crafting_recipes.equipment["Shirt"] = new ComponentRecipe({
         name: "Shirt",
         materials: [
-            {material_id: "Piece of wolf rat leather", count: 5, result_id: "Cheap leather vest"},
-            {material_id: "Piece of wolf leather", count: 5, result_id: "Leather vest"},
-            {material_id: "Wool cloth", count: 5, result_id: "Wool shirt"},
-            {material_id: "Piece of goat leather", count: 5, result_id: "Goat leather vest"},
-            {material_id: "Linen cloth", count: 5, result_id: "Linen vest"},
             {material_id: "Piece of frog leather", count: 5, result_id: "Batrachian vest"},
-            {material_id: "Piece of snakeskin leather", count: 5, result_id: "Snakeskin vest"},
-            {material_id: "Silk cloth", count: 5, result_id: "Silk shirt"}
         ],
         item_type: "Armor",
         component_type: "chestplate interior",
@@ -877,14 +755,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
     crafting_recipes.equipment["Pants"] = new ComponentRecipe({
         name: "Pants",
         materials: [
-            {material_id: "Piece of wolf rat leather", count: 3, result_id: "Cheap leather pants"},
-            {material_id: "Piece of wolf leather", count: 3, result_id: "Leather pants"},
-            {material_id: "Wool cloth", count: 3, result_id: "Wool pants"},
-            {material_id: "Piece of goat leather", count: 3, result_id: "Goat leather pants"},
-            {material_id: "Linen cloth", count: 3, result_id: "Linen leggings"},
             {material_id: "Piece of frog leather", count: 3, result_id: "Batrachian pants"},
-            {material_id: "Piece of snakeskin leather", count: 3, result_id: "Snakeskin leggings"},
-            {material_id: "Silk cloth", count: 3, result_id: "Silk pants"}
         ],
         item_type: "Armor",
         component_type: "leg armor interior",
@@ -894,13 +765,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
     crafting_recipes.equipment["Gloves"] = new ComponentRecipe({
         name: "Gloves",
         materials: [
-            {material_id: "Piece of wolf leather", count: 2, result_id: "Leather gloves"},
-            {material_id: "Wool cloth", count: 2, result_id: "Wool gloves"},
-            {material_id: "Piece of goat leather", count: 2, result_id: "Goat leather gloves"},
-            {material_id: "Linen cloth", count: 2, result_id: "Linen gloves"},
             {material_id: "Piece of frog leather", count: 2, result_id: "Batrachian gloves"},
-            {material_id: "Piece of snakeskin leather", count: 2, result_id: "Snakeskin gloves"},
-            {material_id: "Silk cloth", count: 2, result_id: "Silk gloves"}
         ],
         item_type: "Armor",
         component_type: "glove interior",
@@ -910,11 +775,7 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
     crafting_recipes.equipment["Shoes"] = new ComponentRecipe({
         name: "Shoes",
         materials: [
-            {material_id: "Piece of wolf rat leather", count: 2, result_id: "Cheap leather shoes"},
-            {material_id: "Piece of wolf leather", count: 2, result_id: "Leather shoes"},
-            {material_id: "Piece of goat leather", count: 2, result_id: "Goat leather shoes"},
             {material_id: "Piece of frog leather", count: 2, result_id: "Batrachian shoes" },
-            {material_id: "Piece of snakeskin leather", count: 2, result_id: "Snakeskin boots"}
         ],
         item_type: "Armor",
         component_type: "shoes interior",
@@ -1190,12 +1051,103 @@ function get_recipe_xp_value({category, subcategory, recipe_id, material_count, 
     forging_recipes.items["Steel chainmail"] = new ItemRecipe({
         name: "Steel chainmail",
         recipe_type: "material",
-        materials: [{material_id: "Steel ingot", count: 2}], 
+        materials: [{material_id: "Steel ingot", count: 2}],
         result: {result_id: "Steel chainmail", count: 1},
         success_chance: [0.1,1],
         recipe_skill: "Forging",
         recipe_level: [10,20],
     });
+    forging_recipes.items["White iron chainmail"] = new ItemRecipe({
+        name: "White iron chainmail",
+        recipe_type: "material",
+        materials: [{material_id: "White iron ingot", count: 2}],
+        result: {result_id: "White iron chainmail", count: 1},
+        success_chance: [0.1,1],
+        recipe_skill: "Forging",
+        recipe_level: [16,24],
+        display_conditions: condition_sets.plate_unlocked,
+    });
+    forging_recipes.items["Black iron chainmail"] = new ItemRecipe({
+        name: "Black iron chainmail",
+        recipe_type: "material",
+        materials: [{material_id: "Black iron ingot", count: 2}],
+        result: {result_id: "Black iron chainmail", count: 1},
+        success_chance: [0.1,1],
+        recipe_skill: "Forging",
+        recipe_level: [16,24],
+        display_conditions: condition_sets.plate_unlocked,
+    });
+    forging_recipes.items["White steel chainmail"] = new ItemRecipe({
+        name: "White steel chainmail",
+        recipe_type: "material",
+        materials: [{material_id: "White steel ingot", count: 2}],
+        result: {result_id: "White steel chainmail", count: 1},
+        success_chance: [0.1,1],
+        recipe_skill: "Forging",
+        recipe_level: [22,30],
+        display_conditions: condition_sets.plate_unlocked,
+    });
+    forging_recipes.items["Black steel chainmail"] = new ItemRecipe({
+        name: "Black chainmail",
+        recipe_type: "material",
+        materials: [{material_id: "Black steel ingot", count: 2}],
+        result: {result_id: "Black steel chainmail", count: 1},
+        success_chance: [0.1,1],
+        recipe_skill: "Forging",
+        recipe_level: [22,30],
+        display_conditions: condition_sets.plate_unlocked,
+    });
+    forging_recipes.items["Steel plate"] = new ItemRecipe({
+        name: "Steel plate",
+        recipe_type: "material",
+        materials: [{material_id: "Steel ingot", count: 4}],
+        result: {result_id: "Steel plate", count: 1},
+        success_chance: [0.1,1],
+        recipe_skill: "Forging",
+        recipe_level: [12,20],
+        display_conditions: condition_sets.plate_unlocked,
+    });
+    forging_recipes.items["White iron plate"] = new ItemRecipe({
+        name: "White iron plate",
+        recipe_type: "material",
+        materials: [{material_id: "White iron ingot", count: 4}],
+        result: {result_id: "White iron plate", count: 1},
+        success_chance: [0.1,1],
+        recipe_skill: "Forging",
+        recipe_level: [18,26],
+        display_conditions: condition_sets.plate_unlocked,
+    });
+    forging_recipes.items["Black iron plate"] = new ItemRecipe({
+        name: "Black iron plate",
+        recipe_type: "material",
+        materials: [{material_id: "Black iron ingot", count: 4}],
+        result: {result_id: "Black iron plate", count: 1},
+        success_chance: [0.1,1],
+        recipe_skill: "Forging",
+        recipe_level: [18,26],
+        display_conditions: condition_sets.plate_unlocked,
+    });
+    forging_recipes.items["White steel plate"] = new ItemRecipe({
+        name: "White steel plate",
+        recipe_type: "material",
+        materials: [{material_id: "White steel ingot", count: 4}],
+        result: {result_id: "White steel plate", count: 1},
+        success_chance: [0.1,1],
+        recipe_skill: "Forging",
+        recipe_level: [24,32],
+        display_conditions: condition_sets.plate_unlocked,
+    });
+    forging_recipes.items["Black steel plate"] = new ItemRecipe({
+        name: "Black steel plate",
+        recipe_type: "material",
+        materials: [{material_id: "Black steel ingot", count: 4}],
+        result: {result_id: "Black steel plate", count: 1},
+        success_chance: [0.1,1],
+        recipe_skill: "Forging",
+        recipe_level: [24,32],
+        display_conditions: condition_sets.plate_unlocked,
+    });
+
     forging_recipes.items["Metal fishing hook"] = new ItemRecipe({
         name: "Metal fishing hook",
         recipe_type: "material",
@@ -2305,4 +2257,4 @@ Object.keys(recipes).forEach(recipe_category => {
 
 availability_havers.push(Recipe);
 
-export { recipes, find_recipe_material, get_recipe_xp_value, get_crafting_quality_caps, get_component_stats, ItemRecipe }
+export { recipes, find_recipe_material, get_recipe_xp_value, get_crafting_quality_caps, get_component_stats, ItemRecipe, weapon_handle_names }

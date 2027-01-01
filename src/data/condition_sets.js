@@ -29,6 +29,9 @@ const condition_sets = {
         guild_ranks: {
             "Adventurer": 1,
         }
+    },
+    plate_unlocked: {
+        flags: ["is_plate_armor_unlocked"],
     }
 }
 
